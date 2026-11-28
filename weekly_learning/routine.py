@@ -99,14 +99,7 @@ def settle(store, run_id, now):
             ).all()
         ):
             raise ValueError("Captured prediction was not before actual T-60")
-        context = path / "experimental_context.parquet"
-        if context.exists():
-            extra = pd.read_parquet(context)
-            keys = ["game_id", "player_id", "market"]
-            columns = keys + [c for c in extra if c not in frame and c not in keys]
-            frame = frame.merge(
-                extra[columns], on=keys, how="left", validate="one_to_one"
-            )
+        frame = add_context(frame, path / "experimental_context.parquet")
         observed = datetime.now(UTC)
         result = reconcile(frame, players, games, teams, pd.Timestamp(observed))
         cycle = (
@@ -152,6 +145,20 @@ def settle(store, run_id, now):
         "waiting_for_authorised_cutoff": waiting,
         "private_settlement": private,
     }
+
+
+def add_context(frame, path):
+    """Join only frozen pregame diagnostics, using the same nine market identities."""
+    if not path.exists():
+        return frame
+    from scripts.build_slate import MARKETS
+
+    extra = pd.read_parquet(path).copy()
+    reverse = {v: k for k, v in MARKETS.items()}
+    extra["market"] = extra.market.map(lambda value: reverse.get(value, value))
+    keys = ["game_id", "player_id", "market"]
+    columns = keys + [c for c in extra if c not in frame and c not in keys]
+    return frame.merge(extra[columns], on=keys, how="left", validate="one_to_one")
 
 
 def settle_private(store):

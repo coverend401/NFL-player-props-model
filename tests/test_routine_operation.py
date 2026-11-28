@@ -281,3 +281,25 @@ class PrivatePartitionTests(unittest.TestCase):
             self.assertEqual(read.call_count, 4)
         with self.assertRaises(ValueError):
             a.prior_state(5)
+
+
+class FrozenContextJoinTests(unittest.TestCase):
+    def test_actual_capture_volume_context_matches_all_complete_market_rows(self):
+        from scripts.build_slate import MARKETS
+        from weekly_learning.routine import add_context
+        from weekly_learning.store import ROOT
+
+        folder = ROOT / "weekly_learning_state/captures/weekly-routine-initial-20261127"
+        frame = pd.read_parquet(folder / "forecasts.parquet")
+        frame = frame[frame.projection_status.eq("complete")].copy()
+        reverse = {v: k for k, v in MARKETS.items()}
+        frame["market"] = frame.market.map(lambda v: reverse.get(v, v))
+        result = add_context(frame, folder / "experimental_context.parquet")
+        self.assertEqual(len(result), 457)
+        self.assertTrue(result.expected_attempts.notna().all())
+        self.assertTrue(result.expected_carries.notna().all())
+        pd.testing.assert_series_equal(
+            frame.projection.reset_index(drop=True),
+            result.projection.reset_index(drop=True),
+        )
+        self.assertEqual(result.market.nunique(), 9)
