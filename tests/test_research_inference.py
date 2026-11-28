@@ -305,7 +305,7 @@ class CertifiedInferenceTests(unittest.TestCase):
             patch.dict(
                 os.environ,
                 {
-                    "NFL_RESEARCH_INFERENCE_POINTER": "",
+                    "NFL_RESEARCH_INFERENCE_POINTER": "tests/fixtures/week11_research_pointer.json",
                     "RESEARCH_PREVIEW_PASSWORD": "synthetic_inference_test",
                     "SPORTSGAMEODDS_API_KEY": "",
                     "SGO_RESEARCH_STORE": str(Path(tmp) / "cache.sqlite"),
