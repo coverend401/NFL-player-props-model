@@ -107,8 +107,20 @@ def run(baseline=False, verify=False, profile=PROFILE, directory=None):
         if current != old["checks"]:
             raise ValueError("Cross-runtime numerical replay differs")
         if not verify:
+            # Materialise only after exact original/Cloud replay agrees. Serving
+            # checks every source/model hash and the identical frame signature,
+            # without reconstructing years of history in a web worker.
+            import pandas as pd
+
+            frame, fixtures = build(directory, profile)
+            for name, value in [("served_frame", frame), ("served_fixtures", fixtures)]:
+                path = profile / (name + ".parquet")
+                value.to_parquet(path, index=False)
+                if signature(pd.read_parquet(path)) != signature(value):
+                    raise ValueError("Serving snapshot round-trip changed values")
             certificate = {
-                "schema": 1,
+                "schema": 2,
+                "fixtures_signature": signature(fixtures),
                 "status": "passed",
                 "release_id": read_json(directory / "manifest.json")["release_id"],
                 "manifest_sha256": sha256(directory / "manifest.json"),

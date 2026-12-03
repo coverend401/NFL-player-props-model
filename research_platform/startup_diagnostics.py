@@ -58,9 +58,9 @@ def deployment():
         "repository": expected_repo
         if repository_matches
         else "unverified or different repository",
-        "expected_branch": "sportsgameodds-free-feasibility",
+        "expected_branch": "research-serving",
         "expected_entrypoint": "odds_value_research.py",
-        "expected_release": "research-week11-frozen-20261120-r2",
+        "expected_release": selected_identity(),
         "uv_constraint_present": (ROOT / "uv.toml").is_file(),
         "certifi_installer": installer
         if installer in {"uv", "pip", "conda"}
@@ -69,6 +69,16 @@ def deployment():
             os.environ.get("NFL_RESEARCH_INFERENCE_POINTER")
         ),
     }
+
+
+def selected_identity():
+    try:
+        value = json.loads((ROOT / "research_weekly_serving_active.json").read_text())[
+            "release_id"
+        ]
+        return value if re.fullmatch(r"[A-Za-z0-9_-]{1,120}", value) else "unavailable"
+    except (OSError, ValueError, KeyError, TypeError):
+        return "unavailable"
 
 
 def safe_failure(error):
@@ -125,6 +135,7 @@ def safe_failure(error):
         "release_utils.py",
         "research_platform/inference_release.py",
         "research_platform/cloud_runtime.py",
+        "research_platform/weekly_serving.py",
     ]:
         try:
             tree = ast.parse((ROOT / filename).read_text())

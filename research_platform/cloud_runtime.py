@@ -56,6 +56,7 @@ def binding_paths():
             "research_platform/enhanced_ui.py",
             "research_platform/r8.py",
             "research_platform/startup_diagnostics.py",
+            "research_platform/startup_events.py",
             "research_access.py",
             "research_platform/selection_integrity.py",
         ]

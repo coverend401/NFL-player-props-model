@@ -20,6 +20,51 @@ REMAINING_PROFILE = (
 CANDIDATES = {REMAINING_PROFILE: REMAINING_RELEASE, PROFILE: RELEASE}
 
 
+def validation_inputs(directory):
+    """Bind the complete transitive inputs of the expensive certification gates."""
+    from weekly_learning.admission import time_gate
+
+    from .cloud_runtime import binding_paths
+
+    policy = read_json(ROOT / "weekly_learning/policy.json")
+    manifest = read_json(directory / "manifest.json")
+    time_gate(
+        policy,
+        manifest["fixture_slate"]["season"],
+        manifest["fixture_slate"]["week"] - 1,
+    )
+    files = set(binding_paths().values())
+    files.update(ROOT / name for name in manifest["source_sha256"])
+    files.add(ROOT / "weekly_learning/policy.json")
+    seen = set()
+
+    def admission(path):
+        if path in seen:
+            return
+        seen.add(path)
+        files.add(path)
+        receipt = read_json(path)
+        source = (ROOT / receipt["source_path"]).resolve()
+        source.relative_to(ROOT / "weekly_learning_state/sources")
+        files.add(source / "sources.json")
+        files.update(
+            source / (name + ".parquet") for name in read_json(source / "sources.json")
+        )
+        capture = (ROOT / receipt["capture_path"]).resolve()
+        capture.relative_to(ROOT / "weekly_learning_state/captures")
+        files.add(capture / "manifest.json")
+        files.update(
+            capture / name for name in read_json(capture / "manifest.json")["files"]
+        )
+        for previous in receipt["previous_admissions"]:
+            previous_path = (ROOT / previous["path"]).resolve()
+            previous_path.relative_to(ROOT / "weekly_learning_state/sources")
+            admission(previous_path)
+
+    admission(directory / "admission.json")
+    return files
+
+
 def inputs(profile=PROFILE, directory=RELEASE):
     files = [
         "research_platform/weekly_serving.py",
@@ -32,6 +77,7 @@ def inputs(profile=PROFILE, directory=RELEASE):
         "research_platform/cloud_runtime.py",
         "research_platform/cloud_dashboard.py",
         "research_access.py",
+        "research_platform/startup_events.py",
         "weekly_learning_state/readiness/week12-independent-fixtures-20261124/fixture_verification.json",
         "weekly_learning_state/readiness/week12-independent-fixtures-20261124/manifest.json",
         "season_intelligence/data.py",
@@ -42,6 +88,11 @@ def inputs(profile=PROFILE, directory=RELEASE):
         "research_inputs/script_adjustment/pbp-20261121-v2/games.parquet",
         "docs/season-intelligence-probability-uncertainty.csv",
         "research_runtime_profiles/week11-certifi-20261120-v1/requirements.lock",
+    ]
+    files += [
+        str(p.relative_to(ROOT))
+        for p in [profile / "served_frame.parquet", profile / "served_fixtures.parquet"]
+        if p.exists()
     ]
     if (profile / "authority.json").exists():
         files += [
@@ -64,6 +115,9 @@ def inputs(profile=PROFILE, directory=RELEASE):
         manifest = read_json(folder / "manifest.json")
         files.append(str((folder / "manifest.json").relative_to(ROOT)))
         files += [str((folder / name).relative_to(ROOT)) for name in manifest["files"]]
+    files.extend(str(p.relative_to(ROOT)) for p in validation_inputs(directory))
+    if any((ROOT / name).is_symlink() for name in files):
+        raise ValueError("Serving provenance input must not be a symlink")
     return {name: sha256(ROOT / name) for name in sorted(set(files))}
 
 
@@ -83,7 +137,7 @@ def admit(profile=PROFILE, directory=RELEASE):
     certificate = read_json(profile / "certificate.json")
     baseline = read_json(profile / "baseline.json")
     if (
-        certificate["schema"] != 1
+        certificate["schema"] not in {1, 2}
         or certificate["status"] != "passed"
         or certificate["release_id"]
         != read_json(directory / "manifest.json")["release_id"]
@@ -132,15 +186,35 @@ def admit(profile=PROFILE, directory=RELEASE):
         or certificate["runtime"]["python_minor"] != "3.14"
     ):
         raise ValueError("Serving timestamp/runtime provenance mismatch")
-    checks = validate(directory)
     recorded = certificate["checks"]["inference"]
-    if not recorded.get("exact_replay") or {
-        k: v for k, v in checks.items() if k != "exact_replay"
-    } != {k: v for k, v in recorded.items() if k != "exact_replay"}:
+    # Schema 2 serves the output of both genuine certification environments.
+    # All transitive inputs above must still be byte-identical. Reconstructing
+    # the training/research histories in a web worker caused a 1.8 GiB cold peak.
+    # Certification still runs validate(..., replay=True); no gate is skipped there.
+    checks = validate(directory) if certificate["schema"] == 1 else recorded
+    if (
+        not recorded.get("exact_replay")
+        or recorded.get("models_verified") != 9
+        or {k: v for k, v in checks.items() if k != "exact_replay"}
+        != {k: v for k, v in recorded.items() if k != "exact_replay"}
+    ):
         raise ValueError("Weekly serving population/replay proof mismatch")
-    from .weekly_frame import build
+    if certificate["schema"] == 2:
+        import pandas as pd
 
-    frame, fixtures = build(directory, profile)
+        required = [
+            profile / "served_frame.parquet",
+            profile / "served_fixtures.parquet",
+        ]
+        if any(str(p.relative_to(ROOT)) not in certificate["files"] for p in required):
+            raise ValueError("Certified serving snapshot missing")
+        frame, fixtures = [pd.read_parquet(p) for p in required]
+        if signature(fixtures) != certificate["fixtures_signature"]:
+            raise ValueError("Certified fixture snapshot mismatch")
+    else:
+        from .weekly_frame import build
+
+        frame, fixtures = build(directory, profile)
     if signature(frame) != certificate["checks"]["frame_signature"]:
         raise ValueError("Weekly selection-frame replay mismatch")
     release = read_json(directory / "manifest.json")

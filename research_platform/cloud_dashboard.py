@@ -5,22 +5,30 @@ import streamlit as st
 
 from .cloud_runtime import admit
 from .r8 import render
+from .startup_events import event
 
 
 def render_authenticated():
     from .weekly_serving import selected
 
     try:
+        event("selected_release_admission_started")
         weekly = selected()
-    except (OSError, ValueError, KeyError, TypeError, AssertionError):
+    except (OSError, ValueError, KeyError, TypeError, AssertionError) as error:
+        event("selected_release_admission_failed", error)
+        from .startup_diagnostics import safe_failure
+
+        st.json({"status": "FAIL", **safe_failure(error)})
         st.error(
             "Selected weekly serving release failed admission. No stale slate is substituted."
         )
         st.stop()
     if weekly is not None:
+        event("selected_release_admitted")
         from .weekly_ui import render as render_weekly
 
         render_weekly(*weekly)
+        event("selected_release_rendered")
         st.stop()
     try:
         directory, release = admit()

@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-03T11:28:22.065208+00:00",
+  "details": {
+    "id": "startup-20261203",
+    "kind": "serving_recertifications",
+    "manifest_sha256": "6cc2da6a43c02025420a11d7cd8bdcfbdbdd9e979faac8df65dc014337f74888"
+  },
+  "previous_sha256": "a8b1e9e65a372ea72bc8e9f9b46158baf8c5fa63a75bfeeb2f1d06639e31fd96"
+}

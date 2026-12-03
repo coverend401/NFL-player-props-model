@@ -8,6 +8,10 @@ from pathlib import Path
 
 import streamlit as st
 
+from research_platform.startup_events import event
+
+event("script_import_started")
+
 
 def secret(name):
     value = os.environ.get(name)
@@ -20,6 +24,7 @@ def secret(name):
 
 
 def require_access(*, diagnostic_preflight=None):
+    event("authentication_ui_reached")
     password = secret("RESEARCH_PREVIEW_PASSWORD")
     if not password:
         st.warning(
@@ -53,7 +58,12 @@ def require_access(*, diagnostic_preflight=None):
             from research_platform.cloud_runtime import preflight
 
             render(preflight_check=preflight)
-            render_authenticated()
+            event("authenticated_serving_started")
+            try:
+                render_authenticated()
+            except Exception as error:
+                event("authenticated_serving_failed", error)
+                raise
             st.stop()
         render(preflight_check=diagnostic_preflight)
         return
