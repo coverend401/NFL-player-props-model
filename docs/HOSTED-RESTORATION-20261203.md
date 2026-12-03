@@ -3,7 +3,8 @@
 The owner's hosted configuration is `sportsgameodds-free-feasibility` /
 `odds_value_research.py`. Both research branches were verified at f007c6a;
 changing the branch name alone cannot repair that checkout. `research-serving`
-is the intended automation destination and must be selected in Community Cloud.
+is the automation checkout. The mandate update now atomically fast-forwards
+both research branches, so the working hosted branch can remain unchanged.
 No setting of the separate production application is changed.
 
 The approved research serving lock already requires certifi 2026.11.20 and
@@ -64,9 +65,9 @@ Do not assume Community Cloud's ordinary settings dialog offers a branch editor:
 the official app-settings documentation describes URL, sharing and secrets, not
 a deployment-source change. Branch migration remains a separate owner-controlled
 cutover; do not delete/recreate the working deployment just to rename its branch.
-Before scheduling is activated, the publication destination and deployed branch
-must be aligned. Merely creating `research-serving` does not update Cloud's saved
-deployment configuration.
+Before scheduling is activated, both research refs must be equal and their
+non-force atomic update must pass. The mandate update implements this; merely
+creating `research-serving` would not change Cloud's saved configuration.
 
 The default-branch scheduler PR #9 remains unmerged: its previously required
 production preflight was blocked by production's separate certifi mismatch.

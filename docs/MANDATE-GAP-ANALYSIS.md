@@ -17,26 +17,54 @@ passed both workflows. Preserve that deployment and the Week 13 release.
 
 ## One consolidated owner checklist
 
-1. **Private recording:** create private `coverend401/nfl-props-research-selections`
-   (free, README only). Create a fine-grained GitHub token limited to that repo,
-   Contents read/write. Set `NFL_SELECTION_GITHUB_REPOSITORY` and
+1. **Private recording:** repository creation was attempted using the existing
+   GitHub integration but GitHub rejected `POST /user/repos` with HTTP 403
+   (`Resource not accessible by integration`). No repository or token was created.
+   In GitHub, click **+ → New repository**, name it
+   `nfl-props-research-selections`, select **Private**, enable README, then
+   **Create repository** under `coverend401` (free, README only).
+   Create a fine-grained GitHub token limited to that repo,
+   Contents read/write (**Settings → Developer settings → Personal access
+   tokens → Fine-grained tokens → Generate new token → Only select repositories**). Set `NFL_SELECTION_GITHUB_REPOSITORY` and
    `NFL_SELECTION_GITHUB_TOKEN` in **research Streamlit Secrets and model-repo
    Actions secrets**. Never put the token in chat or GitHub files. Existing
    quota and production repositories are explicitly forbidden as journal stores.
    In Streamlit, add these as top-level TOML entries before any `[table]`, keeping
-   all existing secrets. In GitHub Actions, use plain secret values without TOML
+   all existing secrets (**Manage app → Settings → Secrets**). In the model
+   repository, use **Settings → Secrets and variables → Actions → New repository
+   secret** for each value. In GitHub Actions, use plain secret values without TOML
    quotes. Optional: add the same two Codex environment secrets to permit a
    zero-selection CAS/readback probe here. No token should be pasted into chat.
+
+   Research Streamlit top-level TOML (replace the placeholder privately):
+
+   ```toml
+   NFL_SELECTION_GITHUB_REPOSITORY = "coverend401/nfl-props-research-selections"
+   NFL_SELECTION_GITHUB_TOKEN = "<your fine-grained token>"
+   ```
+
 2. **Automatic scheduling:** approve the final exact one-file main registration,
-   pinned to green research code, with research-only writes. The previous
+   pinned to green research code, with research-only writes. The exact proposal is
+   [ops/proposed-main-registration-20261203.yml](../ops/proposed-main-registration-20261203.yml):
+   Tuesday 12:00/14:00, Thursday/Friday 10:00 and Sunday 07:00 UTC full
+   refreshes; Wednesday 16:00, Saturday 14:00, Sunday 16:35/19:35 and
+   Monday/Thursday 23:35 UTC availability-only updates. All windows are
+   best effort; no provider polling or bookmaker requests. The only new optional
+   forwarded secret is the existing research-app password for hosted verification. The previous
    production preflight remains blocked by production's separate certifi issue.
    Either approve research scheduler registration despite that documented,
    unchanged baseline failure, or separately authorise a coordinated production
    runtime correction. No production correction or main merge is implied here.
+   Any main commit may be observed by Community Cloud; the proposal contains no
+   reboot command, but cannot promise that Cloud ignores a main-branch commit.
 3. **Authenticated verification:** optionally configure a separate Actions secret
    `NFL_RESEARCH_APP_PASSWORD` with the existing research password. It is used
    only for the approved research URL in an ephemeral browser; no traces or
-   screenshots are uploaded. Without this, hosted acceptance remains manual.
+   screenshots are uploaded. Its value is the existing `RESEARCH_PREVIEW_PASSWORD`,
+   copied securely to the differently named Actions secret; do not change the
+   research or production password. Without this, hosted acceptance remains manual.
+   This task also receives a proxy CONNECT 403 for the hosted research domain,
+   so it cannot independently verify your signed-in browser session.
 4. **Bookmaker security:** obtain a replacement free SportsGameOdds key, or
    authoritative evidence resolving the historical possible credential echo and
    retention conditions. Until then preserve the halt, 81 reservations and 11
@@ -86,6 +114,9 @@ The public scheduler is confirmed absent from main. Protected production files
 are unchanged (non-interference PASS); production's separate certifi compatibility
 check still fails under the observed Cloud runtime. No main merge was made.
 The app remains usable in forecast-only mode while private storage is absent.
+Roof-only fixtures remain excluded from actionable pricing. Scenario-robust
+eligibility requires separately validated cross-scenario probabilities; no
+reliable genuine quote sample currently justifies changing that safeguard.
 
 Current standing model/admission authority covers the remaining 2026 regular
 season only. Season rollover and any new automatic model-promotion policy require
@@ -113,3 +144,14 @@ occurred. The documented 2,500-object free allowance is not a claim to know the
 account's live remaining usage. Manual/bulk imports require permitted retention.
 Account billing balances and Codex usage balances are not available; no paid
 compute or account upgrade was requested or provisioned.
+
+## Release evidence
+
+Operational code `de55f3cec5b2bdce745ca3da284ef669233309d1` passed
+`cycle`, `regression (3.12)` and `regression (3.14)` on GitHub, including
+artifact replay and the separately certified Cloud-runtime entrypoint checks.
+Local target-runtime integration passed 79 tests. The actual authenticated
+localhost browser journey passed all nine workspaces and 14 fixture headings at
+390px; its localhost report is not stored as hosted evidence. Both research refs
+advance atomically. The owner confirmed the previous hosted version works, but
+this task cannot verify the new hosted commit through its proxy.
