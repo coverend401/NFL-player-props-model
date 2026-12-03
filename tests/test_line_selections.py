@@ -324,6 +324,9 @@ class OperationalIntegrationTests(unittest.TestCase):
             def write(self, before, after, version):
                 self.state = after
 
+            def performance_states(self):
+                return []
+
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "weekly_learning").mkdir()

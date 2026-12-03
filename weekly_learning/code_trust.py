@@ -25,6 +25,8 @@ def code_paths():
         "requirements-production.lock",
         "research_runtime_profiles/week11-certifi-20261120-v1/requirements.lock",
         "weekly_learning/standing_authority.json",
+        "weekly_learning/performance_protocol.json",
+        "scripts/verify_hosted_research.cjs",
         ".github/workflows/routine_learning.yml",
         ".github/workflows/weekly_learning.yml",
         ".github/workflows/tests.yml",

@@ -22,6 +22,9 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m pip check
       - run: python -m unittest discover -s tests -v
+      - name: Verify hosted acceptance credential safeguards without network
+        if: matrix.python-version == '3.14'
+        run: node tests/hosted_verifier.cjs
       - name: Validate committed candidate bundles on the production target
         if: matrix.python-version == '3.14'
         run: |

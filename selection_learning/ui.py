@@ -285,6 +285,78 @@ def render(frame, fixtures, release, mode, *, admitted_current=None):
         )
         if ids:
             st.json(ticket([choices[i] for i in ids], quoted_ticket))
+            st.caption(
+                "Freeze a paper ticket only with an actual combined quote for these exact legs from one bookmaker. Joint probability and EV remain withheld where dependence is unsupported."
+            )
+            observed = st.text_input(
+                "Combined quote observed at (ISO 8601 with timezone)",
+                key="ticket_at_" + mode,
+            )
+            source = st.text_input(
+                "Combined quote source (no credentials/account links)",
+                key="ticket_source_" + mode,
+            )
+            confirmed = st.checkbox(
+                "I verified this exact combined price and legs. Paper settlement is automatic only when every leg is decisive; pushes/voids require verified bookmaker settlement.",
+                key="ticket_confirm_" + mode,
+            )
+            if st.button(
+                "Freeze actual quoted paper ticket",
+                disabled=not durable or not confirmed or quoted_ticket is None,
+                key="ticket_freeze_" + mode,
+            ):
+                try:
+                    if admitted_current is not None:
+                        current_frame = admitted_current()
+                        available = set(
+                            zip(
+                                current_frame.game_id,
+                                current_frame.player_id,
+                                current_frame.market,
+                                strict=True,
+                            )
+                        )
+                        if any(
+                            (
+                                choices[i]["game_id"],
+                                choices[i]["player_id"],
+                                choices[i]["market"],
+                            )
+                            not in available
+                            for i in ids
+                        ):
+                            raise ValueError("Ticket availability changed")
+                    from .tickets import freeze_ticket
+
+                    books = {choices[i]["bookmaker"] for i in ids}
+                    if len(books) != 1:
+                        raise ValueError(
+                            "Cross-book singles are not an available combined quote"
+                        )
+                    journal = backend()
+                    before, version = journal.read()
+                    after = freeze_ticket(
+                        before,
+                        ids,
+                        {
+                            "quote_ids": sorted(ids),
+                            "bookmaker": next(iter(books)),
+                            "quoted_at": observed,
+                            "source": source,
+                            "decimal_odds": quoted_ticket,
+                            "confirmed_available": confirmed,
+                            "settlement_policy": "all_decisive_only",
+                        },
+                    )
+                    journal.write(before, after, version)
+                    st.session_state["line_journal"] = after
+                    st.success(
+                        "Actual quoted paper ticket persisted and verified. No real bet placed."
+                    )
+                except (OSError, ValueError, KeyError, TypeError):
+                    st.error(
+                        "Ticket not frozen: check exact combined quote, same bookmaker, timestamps, current legs and private storage. No success is inferred."
+                    )
 
 
 def show(records):

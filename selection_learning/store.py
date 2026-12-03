@@ -35,7 +35,14 @@ def validate(state):
         body = {k: v for k, v in e.items() if k != "sha256"}
         if (
             set(body) != {"kind", "id", "at", "payload", "previous_sha256"}
-            or e["kind"] not in ["freeze", "settlement", "weekly_report"]
+            or e["kind"]
+            not in [
+                "freeze",
+                "settlement",
+                "weekly_report",
+                "ticket_freeze",
+                "ticket_settlement",
+            ]
             or body["previous_sha256"] != previous
             or e["sha256"] != digest(body)
             or (e["kind"], e["id"]) in ids
@@ -185,6 +192,11 @@ class GitHubJournal:
                             raise StorageError(
                                 "Selection belongs to another weekly partition"
                             )
+                elif event["kind"] == "ticket_freeze" and any(
+                    "-".join(g.split("_")[:2]) != self.week
+                    for g in event["payload"]["game_ids"]
+                ):
+                    raise StorageError("Ticket belongs to another weekly partition")
 
     def write(self, before, after, sha):
         validate(before)
@@ -233,3 +245,25 @@ class GitHubJournal:
             state, _ = journal.read()
             events.extend(state["events"])
         return {"schema": 1, "events": events}
+
+    def performance_states(self):
+        """At most 17 earlier in-season files; validate each chain independently.
+
+        Calibration's four-week bound is unchanged. This separate read is only
+        for cumulative performance, never a merged write or model fitting.
+        """
+        if self.week is None:
+            return []
+        season, current = map(int, self.week.split("-"))
+        states = []
+        for week in range(1, current):
+            journal = GitHubJournal(
+                self.repository,
+                self._token,
+                request=self._request,
+                week=f"{season}-{week:02d}",
+            )
+            state, _ = journal.read()
+            if state["events"]:
+                states.append(state)
+        return states

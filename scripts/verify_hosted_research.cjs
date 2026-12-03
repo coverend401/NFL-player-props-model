@@ -1,0 +1,91 @@
+/* Bounded, credential-free-output acceptance test for the existing research app. */
+const fs = require('node:fs');
+const path = require('node:path');
+const HOST = 'https://nfl-props-research.streamlit.app';
+
+async function verify({browserType, password, release, output, baseUrl = HOST}) {
+  const report = {schema: 1, release_id: release.release_id, host: baseUrl,
+    status: 'UNVERIFIED', code: 'PASSWORD_NOT_CONFIGURED', attempts: 0};
+  const save = () => {
+    report.checked_at = new Date().toISOString();
+    fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n', {mode: 0o600});
+  };
+  if (!password) { save(); return report; }
+  // A localhost URL is available only to tests. Never send the configured host
+  // credential to an arbitrary URL, redirected login page or third-party frame.
+  if (baseUrl !== HOST && !/^http:\/\/127\.0\.0\.1:\d+$/.test(baseUrl)) throw new Error('UNAPPROVED_HOST');
+  let browser;
+  try {
+    browser = await browserType.launch({headless: true});
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      report.attempts = attempt;
+      const context = await browser.newContext({viewport: {width: 390, height: 844}});
+      const page = await context.newPage();
+      page.setDefaultTimeout(15000);
+      try {
+        await page.goto(baseUrl, {timeout: 45000, waitUntil: 'domcontentloaded'});
+        if (new URL(page.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
+        const field = page.getByLabel('Research preview password', {exact: true});
+        await field.waitFor();
+        if (new URL(page.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
+        await field.fill(password);
+        if (new URL(page.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
+        await page.getByRole('button', {name: 'Unlock research preview', exact: true}).click();
+        const heading = page.getByRole('heading', {name: `Week ${release.fixture_slate.week} · NFL research selections`, exact: true});
+        await heading.waitFor({timeout: 45000});
+        if (!(await page.getByTestId('stCaptionContainer').filter({hasText: release.release_id}).count())) throw new Error('WRONG_RELEASE');
+        const control = page.getByTestId('stSelectbox').filter({hasText: 'Workspace'});
+        const workspaces = ['Top Picks', 'Top 2 by Game', 'Player Intelligence', 'Game Intelligence',
+          'Market Intelligence', 'Model Performance', 'Weekly Learning', 'Accumulator Candidate Pool', 'Data & Safety'];
+        for (const workspace of workspaces) {
+          await control.scrollIntoViewIfNeeded();
+          await control.getByRole('button', {name: 'Open', exact: true}).click();
+          await page.getByRole('option', {name: workspace, exact: true}).click();
+          await page.waitForTimeout(500);
+          await heading.waitFor();
+          if (await page.getByTestId('stException').count()) throw new Error('APP_EXCEPTION');
+          if (workspace === 'Top 2 by Game') {
+            for (const game of Object.keys(release.game_kickoffs)) {
+              const [away, home] = game.split('_').slice(-2);
+              await page.getByRole('heading', {name: `${away} at ${home}`, exact: true}).waitFor();
+            }
+          }
+        }
+        report.status = 'PASS'; report.code = 'AUTHENTICATED_RELEASE_VERIFIED';
+        report.fixtures = Object.keys(release.game_kickoffs).length;
+        report.workspaces = workspaces.length;
+        await context.close(); break;
+      } catch (error) {
+        const text = await page.locator('body').innerText().catch(() => '');
+        const rejected = text.includes('Incorrect research password.');
+        const runtimeBlocked = text.includes('SERVING_RUNTIME_MISMATCH') || text.includes('RUNTIME_PACKAGE_MISMATCH') || text.includes('PYTHON_RUNTIME_MISMATCH');
+        const admissionBlocked = text.includes('Selected weekly serving release failed admission') || text.includes('Approved Cloud serving release unavailable');
+        const allowed = new Set(['UNEXPECTED_AUTH_REDIRECT', 'WRONG_RELEASE', 'APP_EXCEPTION']);
+        report.code = rejected ? 'AUTHENTICATION_REJECTED' : runtimeBlocked ? 'RUNTIME_COMPATIBILITY_BLOCKED' : admissionBlocked ? 'RELEASE_ADMISSION_BLOCKED' : allowed.has(error.message) ? error.message : error.name === 'TimeoutError' ? 'HOST_RENDER_TIMEOUT' : 'HOST_CHECK_FAILED';
+        report.status = 'FAIL';
+        await context.close();
+        if (report.code !== 'HOST_RENDER_TIMEOUT' || attempt === 2) break;
+        await new Promise(resolve => setTimeout(resolve, 15000));
+      }
+    }
+  } catch (_) { report.status = 'FAIL'; report.code = 'BROWSER_START_FAILED'; }
+  finally { if (browser) await browser.close(); save(); }
+  return report;
+}
+
+module.exports = {verify, HOST};
+if (require.main === module) {
+  (async () => {
+    const root = process.cwd();
+    const pointer = JSON.parse(fs.readFileSync(path.join(root, 'weekly_learning_state/selected_research.json')));
+    const directory = path.resolve(root, pointer.path);
+    if (!directory.startsWith(path.join(root, 'research_inference_releases') + path.sep)) throw new Error('INVALID_RELEASE_PATH');
+    const release = JSON.parse(fs.readFileSync(path.join(directory, 'manifest.json')));
+    if (release.release_id !== pointer.release_id) throw new Error('WRONG_RELEASE');
+    const {chromium} = require(process.env.NFL_PLAYWRIGHT_ROOT || 'playwright');
+    const report = await verify({browserType: chromium, password: process.env.NFL_RESEARCH_APP_PASSWORD,
+      release, output: process.argv[2]});
+    console.log(JSON.stringify(report)); // Only the fixed safe schema above.
+    process.exitCode = report.status === 'FAIL' ? 1 : 0;
+  })().catch(() => { console.error('Hosted verification could not start; no credentials logged.'); process.exitCode = 1; });
+}

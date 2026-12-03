@@ -138,12 +138,44 @@ def settle(store, run_id, now):
         completed.append(cycle)
         from .learning import evaluate
 
-        evaluate(store, result, cycle)
+        try:
+            evaluate(store, result, cycle)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            # A failed experimental report cannot promote a model or disable
+            # otherwise independently admitted champion inference.
+            with store.transaction():
+                store.audit(
+                    "shadow_evaluation_failed",
+                    {
+                        "cycle": cycle,
+                        "exception_type": type(error).__name__,
+                        "champion_retained": True,
+                    },
+                )
     private = settle_private(store)
+    from .performance import consolidate
+
+    try:
+        baseline, measured = consolidate(store)
+        performance_status = {
+            "status": "updated",
+            "path": str(baseline.relative_to(ROOT)),
+            "scored_rows": measured["overall"].get("n", 0),
+            "commercial_scope": "Private quote journal required; forecast accuracy is not betting hit rate",
+        }
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        performance_status = {
+            "status": "blocked",
+            "exception_type": type(error).__name__,
+            "champion_retained": True,
+        }
+        with store.transaction():
+            store.audit("cumulative_performance_failed", performance_status)
     return {
         "completed_cycles": completed,
         "waiting_for_authorised_cutoff": waiting,
         "private_settlement": private,
+        "performance_baseline": performance_status,
     }
 
 
@@ -247,6 +279,10 @@ def cohort_metrics(result):
 def recent_candidate(store, now, max_age):
     from .contract import validate_operational
 
+    rejected = set()
+    for p in (store.root / "automatic_recoveries").glob("*/report.json"):
+        store.validate(p.parent)
+        rejected.add(json.loads(p.read_text())["failed_release_id"])
     choices = []
     for path in (store.root / "readiness").glob("*/readiness.json"):
         info = json.loads(path.read_text())
@@ -258,6 +294,8 @@ def recent_candidate(store, now, max_age):
             continue
         try:
             m = json.loads((directory / "manifest.json").read_text())
+            if m["release_id"] in rejected:
+                continue
             stamp = pd.Timestamp(m["prediction_at"])
             if stamp > pd.Timestamp(now) or pd.Timestamp(now) - stamp > pd.Timedelta(
                 hours=max_age
@@ -338,6 +376,9 @@ def prepare(store, run_id, *, reuse=True):
         "settlement": result,
         "status": "prepared_not_published",
     }
+    from .schedule_status import inspect
+
+    plan["scheduler"] = inspect()
     with store.transaction():
         target = store.publish("routine_plans", run_id, documents={"plan.json": plan})
     return target
@@ -355,6 +396,9 @@ def publish(store, plan_path):
     from scripts.certify_weekly_serving import run
 
     run(profile=profile, directory=directory)
+    from .performance import consolidate
+
+    consolidate(store)  # Same admitted outcomes; paired serving-method evidence.
     from .code_trust import approved_code
 
     revision = approved_code(store)

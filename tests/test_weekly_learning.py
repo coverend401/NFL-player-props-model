@@ -285,6 +285,24 @@ class PromotionContractTests(unittest.TestCase):
             store = Store(temp)
             with store.transaction():
                 candidate, baseline, challenger = self.fixture(store)
+                candidate["owner_approval_id"] = "synthetic-owner-review"
+                store.publish(
+                    "promotion_approvals",
+                    "synthetic-owner-review",
+                    documents={
+                        "approval.json": {
+                            "status": "approved",
+                            "scope": "material_champion_promotion",
+                            "candidate_release_sha256": candidate[
+                                "candidate_release_sha256"
+                            ],
+                            "plan_sha256": candidate["plan_sha256"],
+                            "champion_models": baseline,
+                            "owner_instruction_reference": "Synthetic unit-test approval only",
+                            "approved_at": "2026-11-20T00:00:00+00:00",
+                        }
+                    },
+                )
                 manifest = {"release_id": "synthetic-certified", "models": challenger}
                 release = (
                     Path(temp) / "research_inference_releases" / "synthetic-certified"

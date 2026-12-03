@@ -16,6 +16,8 @@ on:
         required: false
       NFL_SELECTION_GITHUB_TOKEN:
         required: false
+      NFL_RESEARCH_APP_PASSWORD:
+        required: false
 permissions:
   contents: read
   checks: read
@@ -35,6 +37,7 @@ jobs:
       OMP_NUM_THREADS: '1'
       RESEARCH_BRANCH: research-serving
       GH_TOKEN: ${{ github.token }}
+      NFL_HOST_VERIFICATION_CONFIGURED: ${{ secrets.NFL_RESEARCH_APP_PASSWORD != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -108,4 +111,42 @@ jobs:
           git config user.name 'NFL routine research publication'
           git config user.email 'research-learning@users.noreply.github.com'
           git commit -m 'Publish validated routine research state'
-          git push origin "HEAD:refs/heads/$RESEARCH_BRANCH"
+          # Both existing research refs must advance together; a divergent or
+          # concurrent ref rejects the entire push. Never force or write main.
+          git push --atomic origin "HEAD:refs/heads/$RESEARCH_BRANCH" HEAD:refs/heads/sportsgameodds-free-feasibility
+      - name: Prepare the pinned free hosted verifier without app credentials
+        if: success() && inputs.mode != 'availability' && env.NFL_HOST_VERIFICATION_CONFIGURED == 'true'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nfl-host-verifier" --no-audit --no-fund --ignore-scripts playwright@1.57.0
+          "$RUNNER_TEMP/nfl-host-verifier/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify the authenticated research deployment with bounded retry
+        if: success() && inputs.mode != 'availability'
+        env:
+          NFL_RESEARCH_APP_PASSWORD: ${{ secrets.NFL_RESEARCH_APP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/research-host-verification.json"
+          if [ -n "$NFL_RESEARCH_APP_PASSWORD" ]; then
+            export NFL_PLAYWRIGHT_ROOT="$RUNNER_TEMP/nfl-host-verifier/node_modules/playwright"
+            node scripts/verify_hosted_research.cjs "$report" || true
+          else
+            python - <<'PY'
+          import json,os
+          from datetime import UTC,datetime
+          from pathlib import Path
+          p=json.loads(Path('weekly_learning_state/selected_research.json').read_text())
+          Path(os.environ['RUNNER_TEMP'],'research-host-verification.json').write_text(json.dumps({'host':'https://nfl-props-research.streamlit.app','release_id':p['release_id'],'status':'UNVERIFIED','code':'PASSWORD_NOT_CONFIGURED','attempts':0,'checked_at':datetime.now(UTC).isoformat()}))
+          PY
+          fi
+          python -m weekly_learning.host_status "$report" "host-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git add weekly_learning_state/deployment_verifications
+          git add weekly_learning_state/audit research_weekly_serving_active.json weekly_learning_state/selected_research.json
+          if [ -d weekly_learning_state/automatic_recoveries ]; then git add weekly_learning_state/automatic_recoveries; fi
+          git commit -m 'Record safe hosted research acceptance status'
+          git push --atomic origin "HEAD:refs/heads/$RESEARCH_BRANCH" HEAD:refs/heads/sportsgameodds-free-feasibility
+          python - "$report" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          print('Hosted deployment status:',r['status'],r['code'])
+          if r['status']=='FAIL':raise SystemExit('Hosted acceptance failed; rollback is preserved, no automatic model promotion')
+          PY

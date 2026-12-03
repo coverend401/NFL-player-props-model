@@ -10,6 +10,79 @@ from .store import ROOT, Store
 
 def render():
     st.markdown("### Weekly Learning")
+    from .performance import latest, selection_performance
+
+    with st.expander("Measured performance and recurring weaknesses", expanded=True):
+        try:
+            baseline = latest(Store(ROOT / "weekly_learning_state"))
+            if baseline:
+                st.caption(
+                    "Original frozen Stage 1A champion: non-duplicated pregame forecasts. Enhanced research is compared separately below; forecast errors are not sportsbook win rates."
+                )
+                st.write(baseline["overall"])
+                st.dataframe(
+                    pd.DataFrame(baseline["by"].get("market", [])), hide_index=True
+                )
+                st.dataframe(
+                    pd.DataFrame(baseline["by"].get("week", [])), hide_index=True
+                )
+                comparison = baseline.get("research_comparison", {})
+                if comparison.get("by_market"):
+                    st.caption(comparison["scope"])
+                    st.dataframe(pd.DataFrame(comparison["by_market"]), hide_index=True)
+                st.caption(
+                    "Recurring-bias hypotheses: future shadow tests only; no automatic promotion. Four weeks and adequate player-game samples are required before a pattern is considered testable."
+                )
+                st.dataframe(
+                    pd.DataFrame(
+                        [
+                            {
+                                k: h[k]
+                                for k in ["market", "n", "weeks", "bias", "status"]
+                            }
+                            for h in baseline["hypotheses"]
+                        ]
+                    ),
+                    hide_index=True,
+                )
+            else:
+                st.info(
+                    "Cumulative baseline will appear after the next admitted learning cycle."
+                )
+            from research_access import secret
+
+            if (
+                secret("NFL_SELECTION_GITHUB_REPOSITORY")
+                and secret("NFL_SELECTION_GITHUB_TOKEN")
+                and st.session_state.get("line_week")
+                and st.button("Load season-to-date private performance")
+            ):
+                from selection_learning.ui import backend
+
+                journal = backend()
+                current, _ = journal.read()
+                st.session_state["private_performance_states"] = [
+                    *journal.performance_states(),
+                    current,
+                ]
+                st.session_state["private_performance_week"] = st.session_state[
+                    "line_week"
+                ]
+            private = st.session_state.get("line_journal")
+            if st.session_state.get("private_performance_week") == st.session_state.get(
+                "line_week"
+            ):
+                private = st.session_state.get("private_performance_states", private)
+            if private is not None:
+                st.json(selection_performance(private))
+            else:
+                st.info(
+                    "Quoted Top Picks/Top 2 hit rates, returns and accumulator wins are unestablished: no private journal loaded. Forecast-only rankings are not settled bookmaker selections."
+                )
+        except (OSError, ValueError, KeyError, TypeError):
+            st.error(
+                "Cumulative performance evidence failed validation; forecasts remain independently available."
+            )
     from selection_learning.settlement import performance
 
     journal = st.session_state.get("line_journal")
@@ -24,6 +97,37 @@ def render():
     with st.expander(
         "Routine operation and prospective challenger status", expanded=True
     ):
+        plans = list((root / "routine_plans").glob("*/plan.json"))
+        if plans:
+            p = max(plans, key=lambda p: json.loads(p.read_text())["prepared_at"])
+            Store(root).validate(p.parent)
+            plan = json.loads(p.read_text())
+            st.caption(
+                "Scheduler: "
+                + plan.get("scheduler", {}).get("status", "not verified by this run")
+            )
+            if plan.get("scheduler", {}).get("next_window_utc"):
+                st.caption(
+                    "Next scheduled window (UTC, best effort): "
+                    + plan["scheduler"]["next_window_utc"]
+                )
+        checks = list((root / "deployment_verifications").glob("*/report.json"))
+        if checks:
+            p = max(checks, key=lambda p: json.loads(p.read_text())["checked_at"])
+            Store(root).validate(p.parent)
+            checked = json.loads(p.read_text())
+            st.caption(
+                "Last hosted check: "
+                + checked["status"]
+                + " · "
+                + checked["code"]
+                + " · "
+                + checked["checked_at"]
+            )
+        else:
+            st.caption(
+                "No automated authenticated deployment check recorded. Owner-confirmed availability is separate from machine verification."
+            )
         active = root / "selected_research.json"
         if active.exists():
             selected = json.loads(active.read_text())

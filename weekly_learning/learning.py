@@ -15,12 +15,13 @@ from .store import ROOT, sha
 
 FEATURES = ["projection", "career_avg", "recent_form", "games_played_prior"]
 POLICY = {
-    "version": "prospective-corrections-v1",
+    "version": "prospective-corrections-v2-deterministic-evidence",
     "families": ["shrunk_market_bias", "role_residual_ridge"],
     "minimum_training_weeks": 2,
     "minimum_training_rows": 100,
     "bias_prior_rows": 100,
     "ridge_alpha": 10,
+    "shadow_precision_decimals": 8,
     "promotion": "Never automatic; requires >=8 prospectively frozen test weeks, paired uncertainty, multiplicity control, probability/selection validation and no important-market regression",
 }
 
@@ -59,7 +60,9 @@ def fit_predict(history, future):
             ),
         }
         for method, delta in values.items():
-            future.loc[g.index, method] = g.projection.to_numpy() + delta
+            future.loc[g.index, method] = np.round(
+                g.projection.to_numpy() + delta, POLICY["shadow_precision_decimals"]
+            )
             if "yards" not in market:
                 future.loc[g.index, method] = future.loc[g.index, method].clip(lower=0)
         out.append({**row, "status": "shadow_only", "features": columns})
@@ -90,13 +93,15 @@ def prior(store, before):
         d = pd.read_parquet(p.parent / "reconciled.parquet")
         d = d[d.status.eq("scored")].copy()
         d["settled_at"] = r["completed_at"]
+        d["evidence_cycle"] = p.parent.name
         rows.append(d)
     if not rows:
         return pd.DataFrame()
     return (
         pd.concat(rows, ignore_index=True)
-        .sort_values("prediction_at")
+        .sort_values(["prediction_at", "settled_at", "evidence_cycle"], kind="stable")
         .drop_duplicates(["game_id", "player_id", "market"], keep="last")
+        .reset_index(drop=True)
     )
 
 
@@ -133,12 +138,14 @@ def capture(store, directory):
         "champion_changed": False,
     }
     with store.transaction():
-        return store.publish(
+        target = store.publish(
             "learning_shadows",
             identity,
-            frames={"predictions.parquet": frame},
+            frames={"predictions.parquet": frame, "training.parquet": history},
             documents={"protocol.json": report},
         )
+    replay(store, target)
+    return target
 
 
 def evaluate(store, actuals, cycle):
@@ -146,6 +153,10 @@ def evaluate(store, actuals, cycle):
     for p in (store.root / "learning_shadows").glob("*/protocol.json"):
         store.validate(p.parent)
         meta = json.loads(p.read_text())
+        if (p.parent / "training.parquet").exists() and meta["code_sha256"] == sha(
+            Path(__file__)
+        ):
+            replay(store, p.parent)
         f = pd.read_parquet(p.parent / "predictions.parquet")
         g = f.merge(
             actuals[actuals.status.eq("scored")][
@@ -167,6 +178,8 @@ def evaluate(store, actuals, cycle):
                 output.append(
                     {
                         "release_id": meta["release_id"],
+                        "policy_version": meta["policy"]["version"],
+                        "prediction_code_sha256": meta["code_sha256"],
                         "market": market,
                         "method": method,
                         "n": len(paired),
@@ -190,3 +203,37 @@ def evaluate(store, actuals, cycle):
                 }
             },
         )
+
+
+def replay(store, directory):
+    """Exact replay for new captures; old v1 predictions remain immutable."""
+    directory = Path(directory)
+    store.validate(directory)
+    meta = json.loads((directory / "protocol.json").read_text())
+    if (
+        meta["code_sha256"] != sha(Path(__file__))
+        or not (directory / "training.parquet").exists()
+    ):
+        raise ValueError(
+            "Archived shadow requires its original code/evidence; do not relabel it as a current replay"
+        )
+    history = pd.read_parquet(directory / "training.parquet")
+    identity = (
+        __import__("hashlib")
+        .sha256(history.to_json(orient="records", double_precision=15).encode())
+        .hexdigest()
+    )
+    if identity != meta["training_sha256"]:
+        raise ValueError("Frozen shadow training evidence changed")
+    saved = pd.read_parquet(directory / "predictions.parquet")
+    actual, details = fit_predict(
+        history, saved.drop(columns=[c for c in POLICY["families"] if c in saved])
+    )
+    pd.testing.assert_frame_equal(actual, saved, check_exact=True)
+    if details != meta["details"]:
+        raise ValueError("Shadow sample/protocol replay changed")
+    return {
+        "exact_replay": True,
+        "policy_version": meta["policy"]["version"],
+        "rows": len(saved),
+    }

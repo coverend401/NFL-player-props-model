@@ -1,0 +1,17 @@
+{
+  "version": "cumulative-performance-v1",
+  "forecast_population": "Earliest genuine T-60 forecast per game/player/market; latest immutable reconciliation per release, selected by report time, never error",
+  "minimum_pattern_weeks": 4,
+  "minimum_pattern_rows": 100,
+  "minimum_pattern_player_games": 50,
+  "familywise_alpha": 0.05,
+  "bootstrap_replicates": 2000,
+  "seed": 3122026,
+  "top_picks_objective": "Weekly hit-rate consistency, calibration and paper return at genuine comparable prices; not projection size or EV alone",
+  "top2_objective": "Fixture-level leg reliability and downside risk; no forced legs, no unvalidated joint probability",
+  "minimum_promotion_prospective_weeks": 8,
+  "decimal_odds_band_edges": [1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0],
+  "automatic_promotion_authorised": false,
+  "failure_attribution": "Observed arithmetic components are diagnostics, not causal injury/game-script explanations",
+  "commercial_evidence": "Only frozen authentic quotes qualify; synthetic thresholds and forecast-only picks are separate"
+}

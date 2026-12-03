@@ -58,6 +58,9 @@ def binding_paths():
             "research_platform/startup_diagnostics.py",
             "research_platform/startup_events.py",
             "research_access.py",
+            "weekly_learning/performance.py",
+            "weekly_learning/performance_protocol.json",
+            "weekly_learning/ui.py",
             "research_platform/selection_integrity.py",
         ]
     )

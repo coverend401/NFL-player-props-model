@@ -10,7 +10,31 @@ import pandas as pd
 from research_platform.inference_release import validate_inference
 from stage1b.data import MARKETS
 
-from .store import ROOT, encoded, sha
+from .store import ROOT, encoded, safe_id, sha
+
+
+def owner_approval(store, candidate, current_models):
+    identity = candidate.get("owner_approval_id")
+    if not identity:
+        raise ValueError(
+            "Material champion promotion requires explicit owner approval; automatic policy is not authorised"
+        )
+    safe_id(identity)
+    folder = store.root / "promotion_approvals" / identity
+    store.validate(folder)
+    approval = json.loads((folder / "approval.json").read_text())
+    if (
+        approval.get("status") != "approved"
+        or approval.get("scope") != "material_champion_promotion"
+        or approval.get("candidate_release_sha256")
+        != candidate["candidate_release_sha256"]
+        or approval.get("plan_sha256") != candidate["plan_sha256"]
+        or approval.get("champion_models") != current_models
+        or not approval.get("owner_instruction_reference")
+        or pd.Timestamp(approval["approved_at"]) > pd.Timestamp.now(tz="UTC")
+    ):
+        raise ValueError("Owner promotion approval does not match evaluated candidate")
+    return {"id": identity, "manifest_sha256": sha(folder / "manifest.json")}
 
 
 def promote(store, candidate, release_path, current_models, policy):
@@ -73,6 +97,7 @@ def promote(store, candidate, release_path, current_models, policy):
         raise ValueError("Certified challenger differs from evaluated models")
     if candidate.get("candidate_release_sha256") != sha(path / "manifest.json"):
         raise ValueError("Challenger certification identity mismatch")
+    approval = owner_approval(store, candidate, current_models)
     record = {
         "promoted_at": datetime.now(UTC).isoformat(),
         "release_id": manifest["release_id"],
@@ -82,6 +107,7 @@ def promote(store, candidate, release_path, current_models, policy):
         "checks": checks,
         "plan_sha256": candidate["plan_sha256"],
         "holdout": h,
+        "owner_approval": approval,
     }
     with consumed.open("x") as f:
         f.write(

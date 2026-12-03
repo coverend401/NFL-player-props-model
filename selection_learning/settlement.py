@@ -76,12 +76,15 @@ def freeze(
     ]
     top, games = rankings([*previous, *records], now=now)
     new_ids = {r["quote_id"] for r in records}
+    from .ranking_research import freeze_comparison
+
     payload = {
         "frozen_at": now.isoformat(),
         "capture_tier": "genuine_predecision_capture",
         "release_id": release_id,
         "forecast_manifest_sha256": forecast_manifest_sha256,
         "ranking_version": VERSION,
+        "ranking_shadows": freeze_comparison([*previous, *records], now),
         "capture_policy": "global-current-pool-new-members-v2",
         "records": records,
         "top_picks": [r["quote_id"] for r in top if r["quote_id"] in new_ids],
@@ -335,10 +338,21 @@ def reconcile_cycle(journal, cycle, *, now=None):
     updated = settle_records(
         state, actuals, now=now, policy=policy, receipt_id=report["admission_sha256"]
     )
+    from .tickets import settle_tickets
+
+    updated = settle_tickets(updated, now=now)
     metrics = performance(updated)
+    from weekly_learning.performance import selection_performance
+
+    # Keep all quote/selection details private. Independent weekly hash chains
+    # are read separately, never rebased or merged into a writable journal.
+    objective_performance = selection_performance(
+        [*journal.performance_states(), updated]
+    )
     report_id = digest(
         {
             "cycle": cycle.name,
+            "objective_performance_sha256": digest(objective_performance),
             "settlements": [
                 e["sha256"] for e in updated["events"] if e["kind"] == "settlement"
             ],
@@ -352,6 +366,7 @@ def reconcile_cycle(journal, cycle, *, now=None):
         {
             "cycle": cycle.name,
             "metrics": metrics,
+            "objective_performance": objective_performance,
             "ranking_version": VERSION,
             "promotion": "No automatic ranking adoption; chronological evidence required",
         },
