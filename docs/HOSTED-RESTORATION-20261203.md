@@ -46,17 +46,27 @@ or original model was fitted. Week 13 source and fixture evidence were refreshed
 24 pipeline picks and 24 Top 2 rows cover the 12 complete fixtures. Enhanced
 serving ranking and availability filtering remain the existing methods.
 
-Activation still requires the genuine Cloud certificate and green code checks.
-No Week 13 outcomes were admitted. Historical releases, captures and rollback
+Both workflows passed on 7fa26f65091e8c4512c436bb68a6d7914897dcbd.
+The standing-authority publication function then selected the genuine certified
+Week 13 profile in forecast-only mode. Availability filtering withholds three
+players (nine forecast rows); the existing enhanced ranking supplies 12 model-only
+Top Picks and 24 Top 2 selections. No Week 13 outcomes were admitted. Historical releases, captures and rollback
 branch `rollback/research-before-startup-20261203` are preserved.
 
 ## Hosted acceptance and automation
 
-After the tested branch is pushed, use **only the research app** → Manage app →
-Settings → set branch `research-serving`, retaining `odds_value_research.py`,
-Python 3.14 and all secrets. Save and sign in. Confirm the displayed selected
-release, current Week 13 fixtures and both selection workspaces. Do not change
-the production app or send credentials.
+The fix is pushed to both research branches, so the existing deployment can
+receive it without a settings change. Reload **only the research app** and sign
+in. Confirm the displayed selected release, current Week 13 fixtures and both
+selection workspaces. Do not change the production app or send credentials.
+
+Do not assume Community Cloud's ordinary settings dialog offers a branch editor:
+the official app-settings documentation describes URL, sharing and secrets, not
+a deployment-source change. Branch migration remains a separate owner-controlled
+cutover; do not delete/recreate the working deployment just to rename its branch.
+Before scheduling is activated, the publication destination and deployed branch
+must be aligned. Merely creating `research-serving` does not update Cloud's saved
+deployment configuration.
 
 The default-branch scheduler PR #9 remains unmerged: its previously required
 production preflight was blocked by production's separate certifi mismatch.

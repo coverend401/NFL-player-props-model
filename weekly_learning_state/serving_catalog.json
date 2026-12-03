@@ -14,6 +14,21 @@
         "reason": "Private quoted-selection storage is not configured",
         "verified": false
       }
+    },
+    "research_runtime_profiles/routine-weekly-week13-restore-20261203": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "6c7abaacf426d7911bb5839d7ceabfa8f357d952e192558bbc3d22b97aeefbac",
+      "code_revision": "7fa26f65091e8c4512c436bb68a6d7914897dcbd",
+      "manifest_sha256": "3b062527133c59777136eb3563b4202486d3d3979804363074fa61912f0015ad",
+      "path": "research_inference_releases/weekly-week13-restore-20261203",
+      "profile": "research_runtime_profiles/routine-weekly-week13-restore-20261203",
+      "published_at": "2026-12-03T11:50:49.219123+00:00",
+      "release_id": "weekly-week13-restore-20261203",
+      "storage": {
+        "mode": "forecast_only",
+        "reason": "Private quoted-selection storage is not configured",
+        "verified": false
+      }
     }
   },
   "schema": 1
