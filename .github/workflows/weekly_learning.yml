@@ -5,7 +5,7 @@ on:
       mode:
         description: 'Dry run or automatic capture/results cycle (seal checks still apply)'
         type: choice
-        options: [preflight, capture, prepare, dry-run, auto, verify-storage-host]
+        options: [preflight, capture, prepare, dry-run, auto, verify-storage-host, verify-host]
         default: preflight
       candidate:
         description: 'Reserved compatibility input; activation uses the coordinated serving helper'
@@ -43,7 +43,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   cycle:
-    if: inputs.mode != 'verify-storage-host' && github.event.repository.private == false && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: inputs.mode != 'verify-storage-host' && inputs.mode != 'verify-host' && github.event.repository.private == false && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -156,7 +156,7 @@ jobs:
 # Approval is required before registering manual dispatch or recurring schedules.
 
   verify_storage_host:
-    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-storage-host' && github.event.repository.private == false
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'verify-storage-host' || inputs.mode == 'verify-host') && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -177,6 +177,7 @@ jobs:
           python -m pip install -r research_runtime_profiles/week11-certifi-20261120-v1/requirements.lock
           python -m pip check
       - name: Verify zero-selection private CAS persistence
+        if: inputs.mode == 'verify-storage-host'
         id: storage
         env:
           NFL_SELECTION_GITHUB_REPOSITORY: ${{ secrets.NFL_SELECTION_GITHUB_REPOSITORY }}
@@ -230,10 +231,10 @@ jobs:
           from weekly_learning.store import ROOT,Store
           store=Store(ROOT/'weekly_learning_state')
           reports={}
-          allowed={'status','code','repository_matches_expected','pat_authentication_status_http','private_repository_verified','explicit_selection_pat','successful_health_writes','verified_readbacks','stale_sha_rejected','journal_history_unchanged','selection_records_created','settlement_records_created','checked_at','schema','release_id','host','attempts','fixtures','workspaces','deployed_commit','selection_storage_in_app'}
+          allowed={'status','code','repository_matches_expected','pat_authentication_status_http','private_repository_verified','explicit_selection_pat','successful_health_writes','verified_readbacks','stale_sha_rejected','journal_history_unchanged','selection_records_created','settlement_records_created','checked_at','schema','release_id','host','attempts','fixtures','workspaces','deployed_commit','selection_storage_in_app','stage','http_status','origin_matches','page_state','credentials_submitted'}
           for name,file in [('storage','selection-storage-probe.json'),('hosted','research-host-verification.json')]:
               p=Path(os.environ['RUNNER_TEMP'])/file
-              reports[name]={k:v for k,v in json.loads(p.read_text()).items() if k in allowed} if p.exists() else {'status':'UNVERIFIED','code':'REPORT_UNAVAILABLE'}
+              reports[name]={k:v for k,v in json.loads(p.read_text()).items() if k in allowed} if p.exists() else {'status':'NOT_REQUESTED' if name=='storage' and os.environ['STORAGE_OUTCOME']=='skipped' else 'UNVERIFIED','code':'NO_PROVIDER_OR_STORAGE_RETRY' if name=='storage' and os.environ['STORAGE_OUTCOME']=='skipped' else 'REPORT_UNAVAILABLE'}
           reports['verified_source_commit']=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
           reports['real_selections_created']=False
           reports['real_outcomes_accessed']=False

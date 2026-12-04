@@ -19,22 +19,30 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
     browser = await browserType.launch({headless: true});
     for (let attempt = 1; attempt <= 2; attempt++) {
       report.attempts = attempt;
+      report.stage = 'navigation';
+      delete report.selection_storage_in_app;
+      delete report.deployed_commit;
       const context = await browser.newContext({viewport: {width: 390, height: 844}});
       const page = await context.newPage();
       page.setDefaultTimeout(15000);
       try {
-        await page.goto(baseUrl, {timeout: 45000, waitUntil: 'domcontentloaded'});
+        const response = await page.goto(baseUrl, {timeout: 45000, waitUntil: 'domcontentloaded'});
+        report.http_status = response ? response.status() : null;
+        report.stage = 'password_field';
         if (new URL(page.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
         const field = page.getByLabel('Research preview password', {exact: true});
-        await field.waitFor();
+        await field.waitFor({timeout: 90000});
         if (new URL(page.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
         await field.fill(password);
         if (new URL(page.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
         await page.getByRole('button', {name: 'Unlock research preview', exact: true}).click();
+        report.stage = 'authenticated_heading';
+        report.credentials_submitted = true;
         const heading = page.getByRole('heading', {name: `Week ${release.fixture_slate.week} · NFL research selections`, exact: true});
-        await heading.waitFor({timeout: 45000});
+        await heading.waitFor({timeout: 90000});
         if (!(await page.getByTestId('stCaptionContainer').filter({hasText: release.release_id}).count())) throw new Error('WRONG_RELEASE');
         if (expectedCommit) {
+          report.stage = 'deployment_metadata';
           if (!/^[a-f0-9]{40}$/.test(expectedCommit)) throw new Error('WRONG_DEPLOYED_COMMIT');
           const diagnostics = page.getByTestId('stExpander').filter({hasText: 'Authenticated deployment diagnostics'});
           await diagnostics.locator('summary').click();
@@ -48,6 +56,7 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
         const workspaces = ['Top Picks', 'Top 2 by Game', 'Player Intelligence', 'Game Intelligence',
           'Market Intelligence', 'Model Performance', 'Weekly Learning', 'Accumulator Candidate Pool', 'Data & Safety'];
         for (const workspace of workspaces) {
+          report.stage = 'workspace:' + workspace;
           await control.scrollIntoViewIfNeeded();
           await control.getByRole('button', {name: 'Open', exact: true}).click();
           await page.getByRole('option', {name: workspace, exact: true}).click();
@@ -69,12 +78,20 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
             }
           }
         }
+        report.stage = 'complete';
         report.status = 'PASS'; report.code = 'AUTHENTICATED_RELEASE_VERIFIED';
         report.fixtures = Object.keys(release.game_kickoffs).length;
         report.workspaces = workspaces.length;
         await context.close(); break;
       } catch (error) {
         const text = await page.locator('body').innerText().catch(() => '');
+        report.origin_matches = new URL(page.url()).origin === new URL(baseUrl).origin;
+        report.page_state = /get this app back up|has gone to sleep|app is sleeping/i.test(text) ? 'STREAMLIT_SLEEPING' :
+          /sign in to streamlit|you do not have access|you don't have access/i.test(text) ? 'STREAMLIT_ACCESS_GATE' :
+          /error running app|error loading app|app has encountered an error/i.test(text) ? 'HOSTED_STARTUP_ERROR' :
+          /Research preview locked/.test(text) ? 'RESEARCH_PASSWORD_NOT_CONFIGURED' :
+          /Research preview password/.test(text) ? 'RESEARCH_LOGIN_FORM' :
+          text.trim() ? 'UNCLASSIFIED_CONTENT' : 'EMPTY_DOCUMENT';
         const rejected = text.includes('Incorrect research password.');
         const runtimeBlocked = text.includes('SERVING_RUNTIME_MISMATCH') || text.includes('RUNTIME_PACKAGE_MISMATCH') || text.includes('PYTHON_RUNTIME_MISMATCH');
         const admissionBlocked = text.includes('Selected weekly serving release failed admission') || text.includes('Approved Cloud serving release unavailable');
@@ -82,7 +99,7 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
         report.code = rejected ? 'AUTHENTICATION_REJECTED' : runtimeBlocked ? 'RUNTIME_COMPATIBILITY_BLOCKED' : admissionBlocked ? 'RELEASE_ADMISSION_BLOCKED' : allowed.has(error.message) ? error.message : error.name === 'TimeoutError' ? 'HOST_RENDER_TIMEOUT' : 'HOST_CHECK_FAILED';
         report.status = 'FAIL';
         await context.close();
-        if (report.code !== 'HOST_RENDER_TIMEOUT' || attempt === 2) break;
+        if (!['HOST_RENDER_TIMEOUT', 'WRONG_DEPLOYED_COMMIT'].includes(report.code) || attempt === 2) break;
         await new Promise(resolve => setTimeout(resolve, 15000));
       }
     }
