@@ -17,32 +17,19 @@ passed both workflows. Preserve that deployment and the Week 13 release.
 
 ## One consolidated owner checklist
 
-1. **Private recording:** the repository has been created and the Actions secrets
-   are configured. The 4 December live probe verified the exact repository
-   setting and authenticated the supplied token (HTTP 200), but GitHub returned
-   HTTP 404 for the private repository. No health-file, selection or settlement
-   write occurred. The hosted app also detects its storage configuration but
-   reports `READ_FAILED`.
-   In **GitHub Settings → Developer settings → Personal access tokens →
-   Fine-grained tokens**, edit the token backing `NFL_SELECTION_GITHUB_TOKEN`
-   (not the quota token): resource owner **coverend401**, **Only select
-   repositories → nfl-props-research-selections**, **Contents: read/write**,
-   then save. Editing access need not change the token value. If replacing the
-   token, update its existing Actions and research Streamlit secret values.
-   Confirm both existing app secrets refer to the correct repository and the
-   same working selection token; do not create duplicate entries or expose keys.
-   Keep Streamlit entries at top level, before any `[table]`:
+Only step 2 now requires an owner cutover decision. Private storage and hosted
+verification are resolved. Bookmaker-feed recovery in step 4 is separate and
+remains untouched.
 
-   ```toml
-   NFL_SELECTION_GITHUB_REPOSITORY = "coverend401/nfl-props-research-selections"
-   NFL_SELECTION_GITHUB_TOKEN = "<your fine-grained token>"
-   ```
-
-   Rerun **Research weekly learning cycle → Run workflow → branch
-   sportsgameodds-free-feasibility → mode verify-storage-host** after access
-   is fixed, or confirm here for Codex to run it. The health probe performs two
-   private health-file writes, four readbacks and one stale-SHA rejection test;
-   the real weekly journal must remain byte/version-identical.
+1. **Private recording: resolved live.** On 4 December at 10:27 UK time,
+   Actions run `47315893880` verified the exact private repository
+   `coverend401/nfl-props-research-selections`, explicit selection-token access,
+   read/write permissions, two health-file writes, four verified readbacks and
+   rejection of a stale-SHA update. The real weekly journal's bytes/version were
+   unchanged; zero selection and settlement records were created.
+   The authenticated hosted app now reports `READ_AVAILABLE`.
+   No further token, secret, repository-name or authentication change is needed.
+   Evidence: `weekly_learning_state/operational_checks/verify-47315893880-1/report.json`.
 2. **Automatic scheduling:** approve the final exact one-file main registration,
    pinned to green research code, with research-only writes. The exact proposal is
    [ops/proposed-main-registration-20261203.yml](../ops/proposed-main-registration-20261203.yml):
@@ -57,14 +44,14 @@ passed both workflows. Preserve that deployment and the Week 13 release.
    runtime correction. No production correction or main merge is implied here.
    Any main commit may be observed by Community Cloud; the proposal contains no
    reboot command, but cannot promise that Cloud ignores a main-branch commit.
-3. **Authenticated verification: resolved.** The configured Actions password
-   successfully authenticated to the real research app on 4 December at
-   10:09:26 UK time. Verified hosted source commit `8948aa4`, Week 13 release
+3. **Authenticated verification: resolved live.** The same Actions run passed
+   on 4 December at 10:27:46 UK time against deployed commit `30f061b`, release
    `weekly-week13-restore-20261203`, all nine workspaces and all 14 fixture
-   headings at 390px. Cloud embeds the app in a same-origin iframe; the verifier
-   now uses that trusted frame and refuses different-origin authentication.
-   No password change, disclosure, app recreation or branch change is needed.
-   Actual evidence: `weekly_learning_state/operational_checks/verify-47313019960-1/report.json`.
+   headings at 390px. The app is in a trusted same-origin Cloud iframe; no
+   credentials are submitted to different-origin frames. The existing URL,
+   branch configuration and password work. No app recreation or password change
+   is required. Successful evidence is also preserved under
+   `weekly_learning_state/deployment_verifications/verify-47315893880-1`.
 4. **Bookmaker security:** obtain a replacement free SportsGameOdds key, or
    authoritative evidence resolving the historical possible credential echo and
    retention conditions. Until then preserve the halt, 81 reservations and 11
@@ -235,3 +222,34 @@ see the specified private repo, and the hosted app reports READ_FAILED. The CAS
 health test stops before writing. Existing selection counts are unknown, not
 assumed zero. Synthetic unit tests are isolated from the real private journal;
 no genuine selection or settlement is fabricated to fill this evidence gap.
+
+## Resolved private-repository access — 4 December, 10:27 UK
+
+The owner corrected repository naming/access. The live verification-only run
+`47315893880` passed every executed step: private CAS persistence, isolated
+freeze/settlement/ticket regressions, Week 13 serving admission and actual
+password-authenticated hosted verification. All evidence and audit appends were
+published atomically to both research branches. No production or main change
+occurred, and the approved operational source remains `8948aa4`.
+
+Permanent storage is now verified live. No dummy propositions were inserted to
+claim a settlement test: the only live writes were to the dedicated private
+health-check file. The historical journal remained unchanged. Real settlement
+will operate only on genuinely frozen selections and admitted final results;
+Week 13's results gate remains closed until 8 December at 12:00 UTC and verified
+full-week finality. Missing outcomes remain pending, never zero-imputed.
+
+The deployed UI uses the same GitHubJournal backend for immutable quote freezes
+and readback verification. Routine weekly preparation calls `settle_private`,
+which routes admitted result cycles through `selection_learning.settlement.reconcile_cycle`,
+then leg/ticket settlement and private cumulative selection-performance/ranking
+reports. This integration passed the Actions regression checks; no real postgame
+settlement was fabricated or forced ahead of its authorised gate.
+
+The remaining scheduling action is the existing one-file PR #9 registration at
+head `9380575`, pinned to green operational source `8948aa4`. Production's
+separate certifi compatibility baseline is unchanged; it is not technically
+required by the research scheduler. The owner's earlier approval was conditional
+on production preflight, so explicit disposition of that condition is still
+required before any main merge. Once authorised, no separate PR #8 merge or
+weekly owner approval is required for validated data-only forecast publication.
