@@ -17,9 +17,9 @@ passed both workflows. Preserve that deployment and the Week 13 release.
 
 ## One consolidated owner checklist
 
-Only step 2 now requires an owner cutover decision. Private storage and hosted
-verification are resolved. Bookmaker-feed recovery in step 4 is separate and
-remains untouched.
+Scheduling, private storage and hosted verification are now resolved. No
+remaining setup action is required for approved routine research publication.
+Bookmaker-feed recovery in step 4 is separate and remains untouched.
 
 1. **Private recording: resolved live.** On 4 December at 10:27 UK time,
    Actions run `47315893880` verified the exact private repository
@@ -30,20 +30,19 @@ remains untouched.
    The authenticated hosted app now reports `READ_AVAILABLE`.
    No further token, secret, repository-name or authentication change is needed.
    Evidence: `weekly_learning_state/operational_checks/verify-47315893880-1/report.json`.
-2. **Automatic scheduling:** approve the final exact one-file main registration,
-   pinned to green research code, with research-only writes. The exact proposal is
-   [ops/proposed-main-registration-20261203.yml](../ops/proposed-main-registration-20261203.yml):
-   Tuesday 12:00/14:00, Thursday/Friday 10:00 and Sunday 07:00 UTC full
-   refreshes; Wednesday 16:00, Saturday 14:00, Sunday 16:35/19:35 and
-   Monday/Thursday 23:35 UTC availability-only updates. All windows are
-   best effort; no provider polling or bookmaker requests. The only new optional
-   forwarded secret is the existing research-app password for hosted verification. The previous
-   production preflight remains blocked by production's separate certifi issue.
-   Either approve research scheduler registration despite that documented,
-   unchanged baseline failure, or separately authorise a coordinated production
-   runtime correction. No production correction or main merge is implied here.
-   Any main commit may be observed by Community Cloud; the proposal contains no
-   reboot command, but cannot promise that Cloud ignores a main-branch commit.
+2. **Automatic scheduling: enabled and verified.** The owner explicitly
+   approved the exact one-file main merge and accepted the unchanged production
+   certifi risk for that merge only. PR #9 merged as `b63572d`; main changed only
+   `.github/workflows/scheduled_research.yml`. Workflow ID `440768755` is active.
+   The first manual `refresh`, run `47318273888`, completed successfully and
+   published `weekly-routine-47318273888-1`. Its automatic authenticated check
+   passed; the independent post-refresh host check `47319632001` also passed
+   with private storage `READ_AVAILABLE`.
+   Next UK/UTC windows: 5 December 14:00 availability, 6 December 07:00 full
+   refresh, and 8 December 12:00/14:00 settlement/forecast refresh after finality.
+   Normal scheduled windows are best effort. No further weekly release approval
+   is required within the existing approved data-only authority. Material model
+   promotion and other main/production changes still require separate approval.
 3. **Authenticated verification: resolved live.** The same Actions run passed
    on 4 December at 10:27:46 UK time against deployed commit `30f061b`, release
    `weekly-week13-restore-20261203`, all nine workspaces and all 14 fixture
@@ -253,3 +252,45 @@ required by the research scheduler. The owner's earlier approval was conditional
 on production preflight, so explicit disposition of that condition is still
 required before any main merge. Once authorised, no separate PR #8 merge or
 weekly owner approval is required for validated data-only forecast publication.
+
+## Controlled scheduling cutover completed — 4 December
+
+The exact reviewed PR #9 head `9380575` and its two required checks were
+reconfirmed before a SHA-conditioned merge. Merge `b63572d` changes exactly one
+file: the approved scheduler registration. PR #8 remains open and unmerged. The
+previous production-health preflight condition was overridden by the owner's
+explicit instruction for this specific workflow-only merge; it is not a general
+production or model-promotion permission.
+
+The initial manual research refresh passed all stages: approved-code guard,
+finality-aware preparation, fresh availability, original and Cloud runtime
+validation, exact forecast/selection replay, immutable model provenance,
+private-storage verification, atomic dual-ref publication and authenticated
+hosted acceptance. The new default research release is
+`weekly-routine-47318273888-1`: 678 rows, 592 complete forecasts, 86 roof scenarios,
+13 upcoming fixtures, 12 model-only Top Picks and 22 model-only Top 2 rows.
+The 57 removed rows are exactly the already-started KC–LA fixture. The former
+14-fixture release remains archived with its rollback metadata.
+
+Actual post-refresh hosted verification passed at 10:51:46 UK time on deployed
+commit `1e1a46f`, all nine workspaces and all 13 fixture headings at 390px.
+The app reported private journal READ_AVAILABLE. This was a verification-only
+run, not a second refresh; no selections were fabricated. All nine models retain
+their frozen hashes and methods. The result and schedule are recorded in
+`weekly_learning_state/operational_checks/scheduler-cutover-20261204`.
+
+The existing production pointer/source/models/dependencies/data are unchanged.
+A read-only anonymous production health request returned an authentication
+redirect (303); its private forecast screen was not authenticated or claimed
+verified. The accepted original certifi compatibility mismatch remains separate
+and unresolved. No production settings, dependencies or reboot command were
+changed. The legacy updater remains disabled. No SportsGameOdds request, quota
+reset, paid service, real-money bet or material model promotion occurred.
+
+Routine weekly operation is now enabled for the existing authorised 2026 scope.
+Results finality, source integrity, eligibility, exact replay and runtime gates
+remain mandatory. Failed preparation preserves the last certified release;
+rollback evidence and prior forecasts remain retained. Genuine quotation entry
+or permitted bulk import is still needed while the separately halted bookmaker
+feed is unavailable. No hit-rate, profitability or accumulator-success claim is
+inferred from this operational verification.
