@@ -1,0 +1,54 @@
+{
+  "artifact_sha256": "cc7127903e33a957ca286859d21a2230418d2da99e7efa2b9cc96285393c064a",
+  "fitted_at": "2026-12-04T19:12:48.461139+00:00",
+  "markets": {
+    "completions": {
+      "calibration_season": 2025,
+      "effective_calibration_games": 271,
+      "fit_before": "2026-01-06T13:20:00+00:00"
+    },
+    "passing_attempts": {
+      "calibration_season": 2025,
+      "effective_calibration_games": 271,
+      "fit_before": "2026-01-06T13:20:00+00:00"
+    },
+    "passing_yards": {
+      "calibration_season": 2025,
+      "effective_calibration_games": 271,
+      "fit_before": "2026-01-06T13:20:00+00:00"
+    },
+    "qb_rushing_attempts": {
+      "calibration_season": 2025,
+      "effective_calibration_games": 271,
+      "fit_before": "2026-01-06T13:20:00+00:00"
+    },
+    "qb_rushing_yards": {
+      "calibration_season": 2025,
+      "effective_calibration_games": 271,
+      "fit_before": "2026-01-06T13:20:00+00:00"
+    },
+    "receiving_yards": {
+      "calibration_season": 2025,
+      "effective_calibration_games": 272,
+      "fit_before": "2026-01-06T13:20:00+00:00"
+    },
+    "receptions": {
+      "calibration_season": 2025,
+      "effective_calibration_games": 272,
+      "fit_before": "2026-01-06T13:20:00+00:00"
+    },
+    "rushing_attempts": {
+      "calibration_season": 2025,
+      "effective_calibration_games": 272,
+      "fit_before": "2026-01-06T13:20:00+00:00"
+    },
+    "rushing_yards": {
+      "calibration_season": 2025,
+      "effective_calibration_games": 272,
+      "fit_before": "2026-01-06T13:20:00+00:00"
+    }
+  },
+  "protocol_sha256": "d102ac975f1dddf2ce780039d13ee258b8913809479924fb677b94914208919e",
+  "source_sha256": "917097cf3cd2848d8e4359d4d5b474afec11442e55890ea200214cf11c912091",
+  "status": "failed_historical_promotion_shadow_only"
+}

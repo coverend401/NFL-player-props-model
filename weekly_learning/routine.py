@@ -138,6 +138,19 @@ def settle(store, run_id, now):
                 frames={"reconciled.parquet": result},
                 documents={"report.json": report},
             )
+        from roof_research.prospective import review_cycle as review_roof_probabilities
+
+        try:
+            review_roof_probabilities(store, store.root / "cycles" / cycle)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            store.audit(
+                "roof_probability_review_blocked",
+                {
+                    "cycle": cycle,
+                    "error_type": type(error).__name__,
+                    "champion_retained": True,
+                },
+            )
         completed.append(cycle)
         from .learning import evaluate
 
@@ -348,6 +361,15 @@ def prepare(store, run_id, *, reuse=True):
     from roof_research.integration import capture as capture_roof
 
     roof_status = capture_roof(store, directory)
+    from roof_research.prospective import capture as capture_roof_probabilities
+
+    try:
+        capture_roof_probabilities(store, directory)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        roof_status["probability_shadow"] = {
+            "status": "blocked",
+            "error_type": type(error).__name__,
+        }
     m = json.loads((directory / "manifest.json").read_text())
     profile = ROOT / "research_runtime_profiles" / ("routine-" + m["release_id"])
     profile.mkdir(exist_ok=True)
