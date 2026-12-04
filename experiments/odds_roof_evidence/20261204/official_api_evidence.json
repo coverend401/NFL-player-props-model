@@ -1,0 +1,16 @@
+{
+  "account_details_or_credentials_stored": false,
+  "actual_account_usage_verified": false,
+  "actual_reset_time": null,
+  "documented_amateur_objects_per_month": 2500,
+  "documented_amateur_requests_per_minute": 10,
+  "documented_response_minimum_objects": 1,
+  "openapi_sha256": "ed077ef3c007379f6f4e835098816e43f66cf26e64967a8332f75032e29a353e",
+  "provider_calls": 0,
+  "public_schema_has_reset_fields": false,
+  "rate_docs_sha256": "e4a7fe05c78d46a2575edd1b121afd4fcacfd248172f396fa560ec4e65eef932",
+  "rate_limits_source": "https://sportsgameodds.com/docs/info/rate-limiting",
+  "termination_retention": "Delete Provider Data within 30 days of termination/expiration, subject to stated exceptions; transformed non-reconstructive aggregates separately treated",
+  "terms_read": true,
+  "terms_source": "https://sportsgameodds.com/terms"
+}

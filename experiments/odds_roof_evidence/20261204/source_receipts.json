@@ -1,0 +1,26 @@
+[
+  {
+    "name": "sgo_rate",
+    "url": "https://sportsgameodds.com/docs/info/rate-limiting",
+    "retrieved_at": "2026-12-04T18:36:21.217552+00:00",
+    "sha256": "e4a7fe05c78d46a2575edd1b121afd4fcacfd248172f396fa560ec4e65eef932",
+    "bytes": 199543,
+    "status": 200
+  },
+  {
+    "name": "sgo_openapi",
+    "url": "https://sportsgameodds.com/openapi.json",
+    "retrieved_at": "2026-12-04T18:36:21.771955+00:00",
+    "sha256": "ed077ef3c007379f6f4e835098816e43f66cf26e64967a8332f75032e29a353e",
+    "bytes": 635872,
+    "status": 200
+  },
+  {
+    "name": "nflverse_schedule",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
+    "retrieved_at": "2026-12-04T18:36:22.145392+00:00",
+    "sha256": "a929b89ed816a8be8fd285f06603d6d06e01f7396862e0a8a51cd3518629990c",
+    "bytes": 524888,
+    "status": 200
+  }
+]

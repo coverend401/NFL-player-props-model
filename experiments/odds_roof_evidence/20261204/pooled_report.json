@@ -1,0 +1,646 @@
+{
+  "baseline_restriction_additional_selections": 0,
+  "by_season_roof": [
+    {
+      "brier": 0.2014760126549957,
+      "calibration_gap": 0.0028666561169097857,
+      "fixtures": 31,
+      "log_loss": 0.5895758097745483,
+      "method": "partial_roof",
+      "n": 1442,
+      "roof": "closed",
+      "season": 2023
+    },
+    {
+      "brier": 0.19579509566192932,
+      "calibration_gap": 0.03327647584656963,
+      "fixtures": 11,
+      "log_loss": 0.5761717411901737,
+      "method": "partial_roof",
+      "n": 477,
+      "roof": "open",
+      "season": 2023
+    },
+    {
+      "brier": 0.2015761513402011,
+      "calibration_gap": 0.0034449063342507223,
+      "fixtures": 31,
+      "log_loss": 0.589826931999142,
+      "method": "pooled",
+      "n": 1442,
+      "roof": "closed",
+      "season": 2023
+    },
+    {
+      "brier": 0.19575950264302594,
+      "calibration_gap": 0.033549692044397186,
+      "fixtures": 11,
+      "log_loss": 0.5760704335127044,
+      "method": "pooled",
+      "n": 477,
+      "roof": "open",
+      "season": 2023
+    },
+    {
+      "brier": 0.20451097246323033,
+      "calibration_gap": 0.019342068893938573,
+      "fixtures": 43,
+      "log_loss": 0.5962009109263681,
+      "method": "partial_roof",
+      "n": 1909,
+      "roof": "closed",
+      "season": 2024
+    },
+    {
+      "brier": 0.20460759251602845,
+      "calibration_gap": 0.01945118109660985,
+      "fixtures": 43,
+      "log_loss": 0.5964313207705532,
+      "method": "pooled",
+      "n": 1909,
+      "roof": "closed",
+      "season": 2024
+    },
+    {
+      "brier": 0.20478318008713114,
+      "calibration_gap": 0.014475266232289823,
+      "fixtures": 42,
+      "log_loss": 0.596540724718709,
+      "method": "partial_roof",
+      "n": 1942,
+      "roof": "closed",
+      "season": 2025
+    },
+    {
+      "brier": 0.20483168621073058,
+      "calibration_gap": 0.014108786171739366,
+      "fixtures": 42,
+      "log_loss": 0.5966792442485854,
+      "method": "pooled",
+      "n": 1942,
+      "roof": "closed",
+      "season": 2025
+    }
+  ],
+  "coverage_is_not_accuracy": "Shadow thresholds and donor pooling do not establish genuine sportsbook reliability or returns",
+  "independent_final_test": false,
+  "metrics": [
+    {
+      "baseline": {
+        "brier": 0.1975484766589099,
+        "calibration_gap": 0.026971605177208507,
+        "fixtures": 127,
+        "log_loss": 0.582694431399406,
+        "n": 275
+      },
+      "brier_gain": -0.0016975874863528297,
+      "challenger": {
+        "brier": 0.19924606414526272,
+        "calibration_gap": 0.03422815821477601,
+        "fixtures": 127,
+        "log_loss": 0.585348956085162,
+        "n": 275
+      },
+      "holm_p": 1.0,
+      "market": "completions",
+      "method": "partial_roof",
+      "observed_open_fixtures": 11,
+      "p": 0.6966067864271457,
+      "paired_high95": 0.004926992830225824,
+      "paired_low95": -0.008888835737543599,
+      "promotion": false,
+      "shadow_candidates": 220
+    },
+    {
+      "baseline": {
+        "brier": 0.1975484766589099,
+        "calibration_gap": 0.026971605177208507,
+        "fixtures": 127,
+        "log_loss": 0.582694431399406,
+        "n": 275
+      },
+      "brier_gain": -0.0016743821412207643,
+      "challenger": {
+        "brier": 0.1992228588001307,
+        "calibration_gap": 0.03447133548646739,
+        "fixtures": 127,
+        "log_loss": 0.5852599941361032,
+        "n": 275
+      },
+      "holm_p": 1.0,
+      "market": "completions",
+      "method": "pooled",
+      "observed_open_fixtures": 11,
+      "p": 0.6966067864271457,
+      "paired_high95": 0.004937642830076631,
+      "paired_low95": -0.008936304720010004,
+      "promotion": false,
+      "shadow_candidates": 220
+    },
+    {
+      "baseline": {
+        "brier": 0.18410440736627773,
+        "calibration_gap": 0.008451740772731543,
+        "fixtures": 127,
+        "log_loss": 0.5494082919464556,
+        "n": 275
+      },
+      "brier_gain": -0.002016344118227715,
+      "challenger": {
+        "brier": 0.18612075148450546,
+        "calibration_gap": 0.021380174973005792,
+        "fixtures": 127,
+        "log_loss": 0.5544558897085562,
+        "n": 275
+      },
+      "holm_p": 1.0,
+      "market": "passing_attempts",
+      "method": "partial_roof",
+      "observed_open_fixtures": 11,
+      "p": 0.780439121756487,
+      "paired_high95": 0.0036333331316182353,
+      "paired_low95": -0.007637590314146591,
+      "promotion": false,
+      "shadow_candidates": 206
+    },
+    {
+      "baseline": {
+        "brier": 0.18410440736627773,
+        "calibration_gap": 0.008451740772731543,
+        "fixtures": 127,
+        "log_loss": 0.5494082919464556,
+        "n": 275
+      },
+      "brier_gain": -0.0018929224847948909,
+      "challenger": {
+        "brier": 0.18599732985107262,
+        "calibration_gap": 0.020659285723612718,
+        "fixtures": 127,
+        "log_loss": 0.5541737377811117,
+        "n": 275
+      },
+      "holm_p": 1.0,
+      "market": "passing_attempts",
+      "method": "pooled",
+      "observed_open_fixtures": 11,
+      "p": 0.7664670658682635,
+      "paired_high95": 0.003753518410864835,
+      "paired_low95": -0.007532832613745921,
+      "promotion": false,
+      "shadow_candidates": 208
+    },
+    {
+      "baseline": {
+        "brier": 0.17985965721881336,
+        "calibration_gap": 0.005427869048564708,
+        "fixtures": 127,
+        "log_loss": 0.5393216077042288,
+        "n": 275
+      },
+      "brier_gain": -0.007775963476958694,
+      "challenger": {
+        "brier": 0.18763562069577208,
+        "calibration_gap": 0.009628942808407485,
+        "fixtures": 127,
+        "log_loss": 0.5599269751864232,
+        "n": 275
+      },
+      "holm_p": 1.0,
+      "market": "passing_yards",
+      "method": "partial_roof",
+      "observed_open_fixtures": 11,
+      "p": 0.998003992015968,
+      "paired_high95": -0.0024041127157831705,
+      "paired_low95": -0.01395669344969938,
+      "promotion": false,
+      "shadow_candidates": 196
+    },
+    {
+      "baseline": {
+        "brier": 0.17985965721881336,
+        "calibration_gap": 0.005427869048564708,
+        "fixtures": 127,
+        "log_loss": 0.5393216077042288,
+        "n": 275
+      },
+      "brier_gain": -0.007969318856514272,
+      "challenger": {
+        "brier": 0.18782897607532764,
+        "calibration_gap": 0.009306453025249486,
+        "fixtures": 127,
+        "log_loss": 0.5604514714822834,
+        "n": 275
+      },
+      "holm_p": 1.0,
+      "market": "passing_yards",
+      "method": "pooled",
+      "observed_open_fixtures": 11,
+      "p": 0.998003992015968,
+      "paired_high95": -0.0024120423651731145,
+      "paired_low95": -0.014199894612938715,
+      "promotion": false,
+      "shadow_candidates": 196
+    },
+    {
+      "baseline": {
+        "brier": 0.17930513808638796,
+        "calibration_gap": 0.07052580501240177,
+        "fixtures": 127,
+        "log_loss": 0.5376377735286548,
+        "n": 275
+      },
+      "brier_gain": -0.002799119503441283,
+      "challenger": {
+        "brier": 0.18210425758982926,
+        "calibration_gap": 0.06361749822802266,
+        "fixtures": 127,
+        "log_loss": 0.5463885022017589,
+        "n": 275
+      },
+      "holm_p": 1.0,
+      "market": "qb_rushing_attempts",
+      "method": "partial_roof",
+      "observed_open_fixtures": 11,
+      "p": 0.908183632734531,
+      "paired_high95": 0.0016396130813464964,
+      "paired_low95": -0.0069210077195088725,
+      "promotion": false,
+      "shadow_candidates": 165
+    },
+    {
+      "baseline": {
+        "brier": 0.17930513808638796,
+        "calibration_gap": 0.07052580501240177,
+        "fixtures": 127,
+        "log_loss": 0.5376377735286548,
+        "n": 275
+      },
+      "brier_gain": -0.0030819520104739245,
+      "challenger": {
+        "brier": 0.1823870900968619,
+        "calibration_gap": 0.06419791852835638,
+        "fixtures": 127,
+        "log_loss": 0.5470337487518527,
+        "n": 275
+      },
+      "holm_p": 1.0,
+      "market": "qb_rushing_attempts",
+      "method": "pooled",
+      "observed_open_fixtures": 11,
+      "p": 0.9261477045908184,
+      "paired_high95": 0.0013790268393774584,
+      "paired_low95": -0.007391274116311705,
+      "promotion": false,
+      "shadow_candidates": 165
+    },
+    {
+      "baseline": {
+        "brier": 0.20081973097444264,
+        "calibration_gap": 0.018979191155504175,
+        "fixtures": 127,
+        "log_loss": 0.5825390055611434,
+        "n": 275
+      },
+      "brier_gain": -0.006064934787436889,
+      "challenger": {
+        "brier": 0.20688466576187955,
+        "calibration_gap": 0.027545419760999133,
+        "fixtures": 127,
+        "log_loss": 0.600335294380176,
+        "n": 275
+      },
+      "holm_p": 1.0,
+      "market": "qb_rushing_yards",
+      "method": "partial_roof",
+      "observed_open_fixtures": 11,
+      "p": 0.9600798403193613,
+      "paired_high95": 0.0008262043592606723,
+      "paired_low95": -0.012527310201938239,
+      "promotion": false,
+      "shadow_candidates": 50
+    },
+    {
+      "baseline": {
+        "brier": 0.20081973097444264,
+        "calibration_gap": 0.018979191155504175,
+        "fixtures": 127,
+        "log_loss": 0.5825390055611434,
+        "n": 275
+      },
+      "brier_gain": -0.006156462397318823,
+      "challenger": {
+        "brier": 0.20697619337176146,
+        "calibration_gap": 0.0271704607130487,
+        "fixtures": 127,
+        "log_loss": 0.6005356867248152,
+        "n": 275
+      },
+      "holm_p": 1.0,
+      "market": "qb_rushing_yards",
+      "method": "pooled",
+      "observed_open_fixtures": 11,
+      "p": 0.9640718562874252,
+      "paired_high95": 0.0006401409774562936,
+      "paired_low95": -0.012668200554864638,
+      "promotion": false,
+      "shadow_candidates": 52
+    },
+    {
+      "baseline": {
+        "brier": 0.205323296066395,
+        "calibration_gap": 0.006350480001850951,
+        "fixtures": 127,
+        "log_loss": 0.5966537281473856,
+        "n": 1670
+      },
+      "brier_gain": -0.0017290064554238236,
+      "challenger": {
+        "brier": 0.2070523025218188,
+        "calibration_gap": 0.004987551611683182,
+        "fixtures": 127,
+        "log_loss": 0.6010942885668615,
+        "n": 1670
+      },
+      "holm_p": 1.0,
+      "market": "receiving_yards",
+      "method": "partial_roof",
+      "observed_open_fixtures": 11,
+      "p": 0.998003992015968,
+      "paired_high95": -0.000350643585571035,
+      "paired_low95": -0.0030295280224019753,
+      "promotion": false,
+      "shadow_candidates": 773
+    },
+    {
+      "baseline": {
+        "brier": 0.205323296066395,
+        "calibration_gap": 0.006350480001850951,
+        "fixtures": 127,
+        "log_loss": 0.5966537281473856,
+        "n": 1670
+      },
+      "brier_gain": -0.001817434480583402,
+      "challenger": {
+        "brier": 0.20714073054697837,
+        "calibration_gap": 0.004700834970986809,
+        "fixtures": 127,
+        "log_loss": 0.6013410122032624,
+        "n": 1670
+      },
+      "holm_p": 1.0,
+      "market": "receiving_yards",
+      "method": "pooled",
+      "observed_open_fixtures": 11,
+      "p": 0.998003992015968,
+      "paired_high95": -0.00041773145952048076,
+      "paired_low95": -0.0031401492619083015,
+      "promotion": false,
+      "shadow_candidates": 751
+    },
+    {
+      "baseline": {
+        "brier": 0.20775955339095734,
+        "calibration_gap": 0.014190284195993942,
+        "fixtures": 127,
+        "log_loss": 0.6040146425000049,
+        "n": 1671
+      },
+      "brier_gain": 0.0002745509996633546,
+      "challenger": {
+        "brier": 0.20748500239129397,
+        "calibration_gap": 0.010729491502860747,
+        "fixtures": 127,
+        "log_loss": 0.6028258596353132,
+        "n": 1671
+      },
+      "holm_p": 1.0,
+      "market": "receptions",
+      "method": "partial_roof",
+      "observed_open_fixtures": 11,
+      "p": 0.3393213572854291,
+      "paired_high95": 0.0017697325443494188,
+      "paired_low95": -0.0012569090549665578,
+      "promotion": false,
+      "shadow_candidates": 1327
+    },
+    {
+      "baseline": {
+        "brier": 0.20775955339095734,
+        "calibration_gap": 0.014190284195993942,
+        "fixtures": 127,
+        "log_loss": 0.6040146425000049,
+        "n": 1671
+      },
+      "brier_gain": 0.0002486295075458123,
+      "challenger": {
+        "brier": 0.2075109238834115,
+        "calibration_gap": 0.010873901661634166,
+        "fixtures": 127,
+        "log_loss": 0.6028818251930417,
+        "n": 1671
+      },
+      "holm_p": 1.0,
+      "market": "receptions",
+      "method": "pooled",
+      "observed_open_fixtures": 11,
+      "p": 0.35129740518962077,
+      "paired_high95": 0.0017773333001623853,
+      "paired_low95": -0.0012994015264775327,
+      "promotion": false,
+      "shadow_candidates": 1328
+    },
+    {
+      "baseline": {
+        "brier": 0.20990836217781847,
+        "calibration_gap": 0.03816997661844299,
+        "fixtures": 127,
+        "log_loss": 0.6083937696314832,
+        "n": 527
+      },
+      "brier_gain": -0.0006095735341411571,
+      "challenger": {
+        "brier": 0.21051793571195962,
+        "calibration_gap": 0.006681648225761527,
+        "fixtures": 127,
+        "log_loss": 0.6112442546960942,
+        "n": 527
+      },
+      "holm_p": 1.0,
+      "market": "rushing_attempts",
+      "method": "partial_roof",
+      "observed_open_fixtures": 11,
+      "p": 0.5708582834331337,
+      "paired_high95": 0.004610253520179853,
+      "paired_low95": -0.005686300489374227,
+      "promotion": false,
+      "shadow_candidates": 431
+    },
+    {
+      "baseline": {
+        "brier": 0.20990836217781847,
+        "calibration_gap": 0.03816997661844299,
+        "fixtures": 127,
+        "log_loss": 0.6083937696314832,
+        "n": 527
+      },
+      "brier_gain": -0.0006430704486828421,
+      "challenger": {
+        "brier": 0.21055143262650128,
+        "calibration_gap": 0.007033203640846405,
+        "fixtures": 127,
+        "log_loss": 0.6112730260894014,
+        "n": 527
+      },
+      "holm_p": 1.0,
+      "market": "rushing_attempts",
+      "method": "pooled",
+      "observed_open_fixtures": 11,
+      "p": 0.5788423153692615,
+      "paired_high95": 0.004639563628056455,
+      "paired_low95": -0.005751252151778557,
+      "promotion": false,
+      "shadow_candidates": 431
+    },
+    {
+      "baseline": {
+        "brier": 0.1946012948751415,
+        "calibration_gap": 0.018078191232821048,
+        "fixtures": 127,
+        "log_loss": 0.5731589449475275,
+        "n": 527
+      },
+      "brier_gain": -0.0028326573108616664,
+      "challenger": {
+        "brier": 0.19743395218600318,
+        "calibration_gap": 0.007983343154989834,
+        "fixtures": 127,
+        "log_loss": 0.5798508049204962,
+        "n": 527
+      },
+      "holm_p": 1.0,
+      "market": "rushing_yards",
+      "method": "partial_roof",
+      "observed_open_fixtures": 11,
+      "p": 0.9441117764471058,
+      "paired_high95": 0.000631774213429555,
+      "paired_low95": -0.006501313705880002,
+      "promotion": false,
+      "shadow_candidates": 290
+    },
+    {
+      "baseline": {
+        "brier": 0.1946012948751415,
+        "calibration_gap": 0.018078191232821048,
+        "fixtures": 127,
+        "log_loss": 0.5731589449475275,
+        "n": 527
+      },
+      "brier_gain": -0.002987546979056277,
+      "challenger": {
+        "brier": 0.1975888418541978,
+        "calibration_gap": 0.0076584869551033045,
+        "fixtures": 127,
+        "log_loss": 0.5802819462864913,
+        "n": 527
+      },
+      "holm_p": 1.0,
+      "market": "rushing_yards",
+      "method": "pooled",
+      "observed_open_fixtures": 11,
+      "p": 0.9540918163672655,
+      "paired_high95": 0.0005201550762509201,
+      "paired_low95": -0.006688144440779822,
+      "promotion": false,
+      "shadow_candidates": 290
+    }
+  ],
+  "new_live_selections": 0,
+  "promotion": "RETAIN_ORIGINAL_ROOF_RESTRICTION",
+  "protocol": {
+    "final_period": "no 2026 outcomes read",
+    "folds": [
+      {
+        "calibrate": "2022 weeks 9-18",
+        "evaluate": 2023,
+        "law": "2022 weeks 1-8"
+      },
+      {
+        "calibrate": "2023",
+        "evaluate": 2024,
+        "law": "2022"
+      },
+      {
+        "calibrate": "2024",
+        "evaluate": 2025,
+        "law": "2022-2023"
+      }
+    ],
+    "grouping": "market-specific donor calibration across observed outdoor/open and dome/closed environments; position controls; no stadium-type inference of actual roof state",
+    "inspected_history": "2022-2025 already inspected; chronological diagnostics are not a fresh independent test",
+    "maximum_relative_interval_width": 3.0,
+    "maximum_scenario_probability_difference": 0.05,
+    "methods": [
+      "pooled",
+      "partial_roof"
+    ],
+    "minimum_calibration_effective_games": 100,
+    "minimum_calibration_weeks": 8,
+    "minimum_conservative_probability": 0.5,
+    "minimum_observed_open_validation_games_for_promotion": 100,
+    "multiple_testing": "Holm across 18 market/method paired Brier tests; 500 game-cluster bootstrap replicates seed4100",
+    "partial_pooling": "fixed L2 logistic calibration C=0.1; roof deviation and roof-logit interaction scaled 0.2; no tuning",
+    "point_backbone": "immutable annual Stage1A replicas; no new point fitting; never reuse a point method selected on a later year as independent earlier-year evidence",
+    "promotion": "requires fresh prospective evidence, reliable predecision source vintages, sufficient observed-open validation, no material market/season regressions, owner-approved certification; no activation from this study",
+    "status": "research_only_no_activation",
+    "thresholds": "one pregame hypothetical half-line per player-market game: midpoint scenario forecast plus prior-law-period residual quantile selected by fixed hash; quantiles 0.2,0.5,0.8; no genuine historical odds",
+    "uncertainty": "game-cluster sandwich covariance; simultaneous scenario normal lower bounds; approximate, not a joint-ticket probability guarantee",
+    "version": "roof-pooling-v1-20261204"
+  },
+  "reason": "Fewer than 100 independent observed-open validation fixtures per market; inspected retrospective history; no real quotes or verified historical T60 announcements",
+  "shadow_rankings": [
+    {
+      "engine": "top_picks",
+      "fixtures": 127,
+      "hypothetical_hit_rate": 0.8028391167192429,
+      "joint_probability": null,
+      "method": "partial_roof",
+      "n": 634,
+      "roi": null,
+      "weekly_sd": 0.12123544273598817,
+      "weekly_worst": 0.5
+    },
+    {
+      "engine": "top_two",
+      "fixtures": 127,
+      "hypothetical_hit_rate": 0.8464566929133859,
+      "joint_probability": null,
+      "method": "partial_roof",
+      "n": 254,
+      "roi": null,
+      "weekly_sd": 0.18408319073043705,
+      "weekly_worst": 0.5
+    },
+    {
+      "engine": "top_picks",
+      "fixtures": 127,
+      "hypothetical_hit_rate": 0.8091482649842271,
+      "joint_probability": null,
+      "method": "pooled",
+      "n": 634,
+      "roi": null,
+      "weekly_sd": 0.12047653057859359,
+      "weekly_worst": 0.5
+    },
+    {
+      "engine": "top_two",
+      "fixtures": 127,
+      "hypothetical_hit_rate": 0.8543307086614174,
+      "joint_probability": null,
+      "method": "pooled",
+      "n": 254,
+      "roi": null,
+      "weekly_sd": 0.19162945832648026,
+      "weekly_worst": 0.5
+    }
+  ]
+}
