@@ -100,7 +100,10 @@ class Transport:
             raw, meta = read_checked(response, self._key)
         except ApiFailure as error:
             self.failed = True
-            self.quota.stop(error.code, error.metadata)
+            if error.code == "RESPONSE_SIZE_LIMIT":
+                self.quota.response_size_failure(error.metadata)
+            else:
+                self.quota.stop(error.code, error.metadata)
             raise
         except requests.RequestException:
             self.quota.complete_attempt("network_error_reservation_retained")

@@ -31,6 +31,8 @@ def code_paths():
         "roof_research/protocol.json",
         "roof_research/pooled_protocol.json",
         "sgo_research/collection_policy.json",
+        "sgo_research/settlement_rules.json",
+        ".github/workflows/bookmaker_research.yml",
         "experiments/odds_roof_evidence/20261204/prospective_calibrators.joblib",
         "experiments/odds_roof_evidence/20261204/prospective_calibrators.json",
         "experiments/odds_roof_evidence/20261204/prospective_runtime.json",

@@ -302,6 +302,37 @@ class AtomicBudget:
         before, version = self.read()
         self.commit(before, observe(before, limits, now), version)
 
+    def response_size_failure(self, metadata):
+        # The unscanned tail is unknown, never certified clean. Retain the full
+        # charge, stop this transport, and require an explicitly narrower task.
+        # Size alone does not create a new indefinite credential-security halt.
+        before, version = self.read()
+        desired = copy.deepcopy(before)
+        matches = [
+            a
+            for a in desired["accounting_v2"]["attempts"]
+            if a["id"] == getattr(self, "attempt_id", None)
+        ]
+        if len(matches) != 1 or matches[0]["status"] != "inflight":
+            raise Unavailable("Size rejection identity mismatch")
+        matches[0]["status"] = "response_size_limit_reservation_retained"
+        desired.setdefault("response_diagnostics", []).append(
+            {
+                "code": "RESPONSE_SIZE_LIMIT",
+                "metadata": {
+                    k: metadata.get(k)
+                    for k in (
+                        "http_status",
+                        "response_bytes_observed",
+                        "size_exceeded",
+                        "credential_echo",
+                        "credential_scan_complete",
+                    )
+                },
+            }
+        )
+        self.commit(before, desired, version)
+
     def stop(self, code, metadata):
         before, version = self.read()
         desired = copy.deepcopy(before)

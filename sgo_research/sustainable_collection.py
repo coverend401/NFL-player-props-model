@@ -7,7 +7,7 @@ from .client import redact_events
 from .contracts import FREE_BOOKS, STAT_MARKETS, Unavailable, account_limits, utc
 
 
-def price_parameters(spec, players, books, *, cursor=None):
+def price_parameters(spec, players, books, *, cursor=None, stats=None):
     if (
         not spec.get("eventID")
         or not 1 <= len(players) <= 6
@@ -24,14 +24,19 @@ def price_parameters(spec, players, books, *, cursor=None):
         not isinstance(p, str) or not p or any(c in p for c in ",&?") for p in players
     ):
         raise Unavailable("Invalid player identity")
+    stats = tuple(STAT_MARKETS) if stats is None else tuple(stats)
+    if (
+        not stats
+        or len(set(stats)) != len(stats)
+        or not set(stats) <= set(STAT_MARKETS)
+    ):
+        raise Unavailable("Unsupported or duplicated player-prop market filter")
     params = {
         "leagueID": "NFL",
         "eventIDs": spec["eventID"],
         "playerID": ",".join(players),
         "bookmakerID": ",".join(sorted(books)),
-        "oddID": ",".join(
-            f"{s}-{p}-game-ou-over" for p in players for s in STAT_MARKETS
-        ),
+        "oddID": ",".join(f"{s}-{p}-game-ou-over" for p in players for s in stats),
         "includeOpposingOdds": "true",
         "includeAltLines": "false",
         "includeOpenCloseOdds": "false",
@@ -67,7 +72,7 @@ class Collector:
             "proof": proof,
         }
 
-    def prices(self, spec, players, books):
+    def prices(self, spec, players, books, *, stats=None):
         if not self.terms_ack:
             raise Unavailable("Permitted private caching/retention terms required")
         now = self.clock()
@@ -78,7 +83,7 @@ class Collector:
             raise Unavailable("Verified recent provider player catalogue required")
         if now >= kick - timedelta(minutes=60):
             raise Unavailable("T60 closed")
-        params = price_parameters(spec, players, books)
+        params = price_parameters(spec, players, books, stats=stats)
         import hashlib
         import json
 
@@ -93,8 +98,9 @@ class Collector:
         if not isinstance(events, list) or len(events) > 1:
             self.transport.quota.stop("EVENT_BOUND", proof)
             raise Unavailable("Provider event-object bound exceeded")
-        if body.get("nextCursor"):
-            raise Unavailable("Unexpected single-event pagination; no follow-up")
+        # A cursor may be returned at limit=1 even for an exact event filter.
+        # Accept only the one independently verified fixture below; never follow
+        # this cursor or claim additional event/market coverage.
         clean = redact_events(events, self.clock())
         for event in clean:
             if event["eventID"] != spec["eventID"] and spec["eventID"] not in event.get(
@@ -114,12 +120,27 @@ class Collector:
             if self.clock() >= kick - timedelta(minutes=60):
                 raise Unavailable("T60 crossed during retrieval")
             if any(
+                o.get("statID") not in (stats or STAT_MARKETS)
+                for o in event.get("odds", {}).values()
+            ):
+                raise Unavailable("Provider ignored market filter; no quotes accepted")
+            if any(
+                book not in books
+                for odd in event.get("odds", {}).values()
+                for book in odd.get("byBookmaker", {})
+            ):
+                raise Unavailable(
+                    "Provider ignored bookmaker filter; no quotes accepted"
+                )
+            if any(
                 (o.get("playerID") or o.get("statEntityID")) not in players
                 for o in event.get("odds", {}).values()
             ):
                 raise Unavailable("Provider ignored player filter; no quotes accepted")
         result = {
             "events": clean,
+            "bounded_partial": bool(body.get("nextCursor")),
+            "pagination_followed": False,
             "request_scope": params,
             "retrieved_at": self.clock().isoformat(),
             "raw_sha256": proof["raw_sha256"],

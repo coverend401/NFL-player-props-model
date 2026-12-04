@@ -1,0 +1,39 @@
+{
+  "fixture": "2026_13_GB_NO",
+  "market": "Passing Yards",
+  "bookmaker": "fanduel",
+  "requests": [
+    {
+      "path": "/account/usage",
+      "response_bytes_observed": 645,
+      "size_exceeded": false,
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "e24e63eea805fb0d96b0003da768033afb549ae13207195dd9efec9494f3faa5"
+    },
+    {
+      "path": "/events",
+      "response_bytes_observed": 7420,
+      "size_exceeded": false,
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "d5db4184f8bbb443d29d55a20fd031ffafcef442a47189a428c675cd1a738eda"
+    }
+  ],
+  "failure_code": "PRICE_CONTRACT_OR_QUOTA_REJECTED",
+  "failure_frames": [
+    {
+      "file": "price_validation_diagnostic.py",
+      "line": 35,
+      "function": "<module>"
+    },
+    {
+      "file": "sustainable_collection.py",
+      "line": 102,
+      "function": "prices"
+    }
+  ],
+  "validation_reason": "Unexpected single-event pagination; no follow-up"
+}
