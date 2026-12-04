@@ -256,18 +256,23 @@ def discovery_parameters(after, before, books, *, cursor=None):
     return params
 
 
-def discover(collector, after, before, books, *, maximum_pages=2):
-    if maximum_pages not in (1, 2):
-        raise Unavailable("Two metadata pages maximum")
+def discover(collector, after, before, books, *, maximum_pages=2, page_limit=8):
+    if (
+        maximum_pages not in (1, 2)
+        or type(page_limit) is not int
+        or not 1 <= page_limit <= 8
+    ):
+        raise Unavailable("Two metadata pages / eight events per page maximum")
     events = []
     cursor = None
     seen = set()
     for page in range(maximum_pages):
         collector.account()
         params = discovery_parameters(after, before, books, cursor=cursor)
-        body, proof = collector.transport.request("/events", params, objects=8)
+        params["limit"] = page_limit
+        body, proof = collector.transport.request("/events", params, objects=page_limit)
         data = body.get("data")
-        if not isinstance(data, list) or len(data) > 8:
+        if not isinstance(data, list) or len(data) > page_limit:
             raise Unavailable("Metadata event limit exceeded")
         accepted = redact_events(data, collector.clock())
         for event in accepted:

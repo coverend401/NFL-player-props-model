@@ -5,15 +5,19 @@
     "tests": 693,
     "skipped": 60
   },
-  "full_python314": "running at evidence capture; final status in PR checks",
+  "full_python314": {
+    "passed": true,
+    "tests": 693,
+    "skipped": 11
+  },
   "final_focused_python314": {
     "passed": true,
-    "tests": 54,
+    "tests": 56,
     "skipped": 0
   },
   "final_focused_python312": {
     "passed": true,
-    "tests": 54,
+    "tests": 56,
     "skipped": 1
   },
   "local_cloud_runtime_real_entrypoint": {
@@ -33,5 +37,6 @@
   "routine_cutover_executed": false,
   "selections_created": 0,
   "settlements_created": 0,
-  "roof_probability_shadows_preserved": 172
+  "roof_probability_shadows_preserved": 172,
+  "full_suite_scope": "Full runs precede final focused cutover/budget cases; final-head complete coverage runs in GitHub CI"
 }

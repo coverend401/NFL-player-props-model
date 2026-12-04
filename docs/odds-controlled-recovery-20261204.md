@@ -108,15 +108,24 @@ different quantities.
 
 ## Sustainable operation and remaining blockers
 
-The 730 normal / 1,530 worst-case monthly projections remain conservative planning
-bounds for **five weeks, sixteen fixtures, two weekly metadata pages and respectively
-two windows/two player batches or three windows/three batches**. At current local
-exposure those totals would be 877 / 1,677, below 2,000, before other-account usage.
-Observed one-event billing supports the per-event bound; it does not prove future
-traffic or guarantee full-slate coverage. Additional discovery pages, kickoff groups,
-cache misses, external consumers and failed calls consume the same cap and may
-force partial coverage. Reset dates remain unknown; use the conservative 32-day
-ledger envelope plus fresh provider usage, never inferred refunds/resets.
+The previous **730 normal / 1,530 worst-case** estimates assume catalogue reuse
+and just two metadata pages per week. They are conditional scenarios, **not the
+bound for stateless scheduled runners**. The revised implementation reserves only
+`min(8, eligible fixture count)` for one discovery page per collection window;
+it never blindly reserves eight objects for a single-fixture window or follows
+an automatic discovery cursor. A larger group can remain partially covered.
+
+With seven distinct kickoff groups, sixteen fixtures, five weeks, two windows/two
+player batches, the stateless projection is **870 reserved objects / 780 requests**.
+Three windows/three batches projects **1,785 objects / 1,650 requests**. Adding the
+current conservative exposure gives 1,017 / 1,932, respectively. The normal policy
+uses two player batches; three needs a reviewed policy change. If all sixteen
+fixtures have different kickoff times, those object bounds rise to 960 / 1,920;
+1,920 plus existing exposure exceeds 2,000, so collection must stop early rather
+than promise full coverage. Further cache misses, failed calls and external usage
+also consume headroom. Actual observed five-event billing supports the small-event
+charge, but no account-endpoint exemption is assumed and no reset is inferred.
+The conservative 32-day envelope plus fresh provider usage remains authoritative.
 
 `python -m sgo_research.automated` is the disabled, bounded integration entrypoint.
 It admits only the current certified serving frame, pre-T−60 fixtures, verified

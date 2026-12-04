@@ -299,3 +299,40 @@ class AutomationSafetyTests(unittest.TestCase):
             Collector(transport, clock=lambda: f.NOW, terms_ack=True).prices(
                 spec, ["SYNTH_PLAYER_1_NFL"], ["fanduel"]
             )
+
+    def test_stateless_schedule_does_not_understate_catalogue_cost(self):
+        from sgo_research.sustainable_budget import scheduled_projection
+
+        self.assertEqual(scheduled_projection()["reserved_objects"], 870)
+        self.assertEqual(
+            scheduled_projection(windows=3, batches=3)["reserved_objects"], 1785
+        )
+        self.assertEqual(
+            scheduled_projection(windows=3, batches=3, kickoff_groups=16)[
+                "reserved_objects"
+            ],
+            1920,
+        )
+
+    def test_one_fixture_discovery_reserves_one_not_eight_objects(self):
+        from sgo_research.sustainable_collection import discover
+        from tests import test_sgo_research as f
+
+        collector = Mock()
+        collector.clock.return_value = f.NOW
+        collector.transport.request.return_value = (
+            {"data": [f.event()], "nextCursor": "synthetic-next"},
+            {"raw_sha256": "synthetic"},
+        )
+        result = discover(
+            collector,
+            f.NOW.isoformat(),
+            f.KICK.isoformat(),
+            ["fanduel"],
+            maximum_pages=1,
+            page_limit=1,
+        )
+        self.assertTrue(result["bounded_partial"])
+        self.assertEqual(collector.transport.request.call_count, 1)
+        self.assertEqual(collector.transport.request.call_args.kwargs["objects"], 1)
+        self.assertEqual(collector.transport.request.call_args.args[1]["limit"], 1)

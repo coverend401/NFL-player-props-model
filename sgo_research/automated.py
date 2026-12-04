@@ -162,7 +162,8 @@ def run(*, now=None, policy=None):
         (min(times) - timedelta(seconds=1)).isoformat(),
         (max(times) + timedelta(seconds=1)).isoformat(),
         books,
-        maximum_pages=2,
+        maximum_pages=1,
+        page_limit=min(8, len(windows)),
     )
     specs, players = [], {}
     for event in catalogue["events"]:
@@ -186,7 +187,7 @@ def run(*, now=None, policy=None):
         specs,
         players,
         books,
-        max_batches=min(3, int(policy.get("worst_batches_per_fixture", 3))),
+        max_batches=min(3, int(policy.get("normal_batches_per_fixture", 2))),
     )
     # Separate independent Stage1A pricing inputs from enhanced selection inputs.
     assert set(forecasts.market) <= set(MARKETS)

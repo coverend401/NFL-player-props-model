@@ -27,6 +27,32 @@ def monthly_projection(fixtures=16, windows=2, batches=2, weeks=5):
     }
 
 
+def scheduled_projection(fixtures=16, windows=2, batches=2, kickoff_groups=7, weeks=5):
+    """Stateless scheduled-run bound; do not assume cross-run catalogue cache.
+
+    One metadata page per window, bounded by known fixture count. More than
+    eight simultaneous fixtures deliberately produces partial coverage.
+    """
+    if (
+        any(
+            type(x) is not int or x < 1
+            for x in (fixtures, windows, batches, kickoff_groups, weeks)
+        )
+        or kickoff_groups > fixtures
+    ):
+        raise ValueError("Positive bounded schedule dimensions required")
+    prices = fixtures * windows * batches
+    discoveries = kickoff_groups * windows
+    return {
+        "requests": weeks * (2 * prices + 2 * discoveries),
+        "reserved_objects": weeks * (2 * prices + fixtures * windows + discoveries),
+        "assumes_cross_run_cache": False,
+        "kickoff_groups": kickoff_groups,
+        "automatic_retries": 0,
+        "weeks": weeks,
+    }
+
+
 def initial_extension(state):
     s = copy.deepcopy(state)
     if s.get("halt") or s.get("conditional_updates_verified") is not True:

@@ -5,12 +5,13 @@
     "account_probe.json": "15a7ac8f9eb3e13773a536fd5be3b305ef14fb1a793296bb76fbe7383c07fb4f",
     "benchmark_replay.json": "a01b66c754c645a70ce67adf1a2033c7ffcc8f250c1bd0a1e3b576caf2a8e8e2",
     "captured_response_replay.json": "87d0ca71873eaf9d7e4aa54c49f84a7ce035b97d1eda40697a946947080e4d4e",
+    "code_provenance.json": "5dc00b9f82f1ff00fb3f36b790ab5bf112b72eb5be92f447fba6a86082b624c6",
     "coverage_probe.json": "8ef73f8ca5970ec421edb4f54837ef10ce10fc0279c8982eca58182f1e0d1fbb",
     "cursor_diagnostic.json": "124defa47399e9eed8744fd080abde89267f6b10709876cc8ea740b50d318676",
     "event_discovery.json": "5f596bb0052b81f1519b08b36f339d209f684a5b3088163d978b269415ee36aa",
     "hosted_baseline_verification.json": "cd3a12e2f5f5612af0facff9b9cae040de5adcf181522e49a64dd91396ee0301",
     "initial_price_validation.json": "1b7ffb4d0cef2511d04c954c901d1725b4d8250b98156e939b79bd19e15c8c96",
     "ledger_receipt.json": "f8a3733f72e2b8613e31a20b37c3b22b55d3fda75605f47afef277f8008ab36e",
-    "validation.json": "c4da6ace845051b283a9a5fd50d815719095928dadbfd1afd1ab0f6812894945"
+    "validation.json": "166ef7ba13ee112395be1dd6a9433fe09b3906d9dc4d63fe059eb99ef7a713b6"
   }
 }
