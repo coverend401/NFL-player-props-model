@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const {verify, HOST} = require('../scripts/verify_hosted_research.cjs');
+const {verify, HOST, findAppFrame} = require('../scripts/verify_hosted_research.cjs');
 
 (async () => {
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nfl-host-check-'));
@@ -18,5 +18,12 @@ const {verify, HOST} = require('../scripts/verify_hosted_research.cjs');
   assert.equal(fs.readFileSync(output,'utf8').includes('synthetic-secret'),false);
   await assert.rejects(()=>verify({password:'secret',release,output,browserType,baseUrl:'https://example.com'}),/UNAPPROVED_HOST/);
   assert.equal(HOST,'https://nfl-props-research.streamlit.app');
+  const noForm={url:()=>HOST,getByLabel:()=>({count:async()=>0})};
+  const embedded={url:()=>HOST+'/~/+/app',getByLabel:()=>({count:async()=>1,isVisible:async()=>true})};
+  const unapproved={url:()=> 'https://unapproved.example',getByLabel:()=>{throw new Error('must not inspect unapproved frame')}};
+  const wrapped={url:()=>HOST,frames:()=>[noForm,unapproved,embedded]};
+  assert.equal(await findAppFrame(wrapped,HOST,100),embedded);
+  await assert.rejects(()=>findAppFrame({url:()=> 'https://unapproved.example'},HOST,100),/UNEXPECTED_AUTH_REDIRECT/);
+  await assert.rejects(()=>findAppFrame({url:()=>HOST,frames:()=>[embedded,embedded]},HOST,100),/AMBIGUOUS_AUTH_FRAME/);
   console.log('Hosted verifier safety tests passed');
 })().catch(()=>{console.error('Hosted verifier safety test failed');process.exitCode=1});

@@ -3,6 +3,27 @@ const fs = require('node:fs');
 const path = require('node:path');
 const HOST = 'https://nfl-props-research.streamlit.app';
 
+async function findAppFrame(page, baseUrl, timeout = 90000) {
+  const origin = new URL(baseUrl).origin;
+  if (new URL(page.url()).origin !== origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
+  const deadline = Date.now() + timeout;
+  while (Date.now() < deadline) {
+    if (new URL(page.url()).origin !== origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
+    const matches = [];
+    for (const frame of typeof page.frames === 'function' ? page.frames() : [page]) {
+      let approved = false;
+      try { approved = new URL(frame.url()).origin === origin; } catch (_) {}
+      if (!approved) continue; // Never inspect or authenticate an unapproved frame.
+      const field = frame.getByLabel('Research preview password', {exact: true});
+      if (await field.count() === 1 && await field.isVisible()) matches.push(frame);
+    }
+    if (matches.length > 1) throw new Error('AMBIGUOUS_AUTH_FRAME');
+    if (matches.length === 1) return matches[0];
+    await new Promise(resolve => setTimeout(resolve, 500)); // DOM readiness only; no API polling.
+  }
+  const error = new Error('Research form not ready'); error.name = 'TimeoutError'; throw error;
+}
+
 async function verify({browserType, password, release, output, baseUrl = HOST, expectedCommit = ''}) {
   const report = {schema: 1, release_id: release.release_id, host: baseUrl,
     status: 'UNVERIFIED', code: 'PASSWORD_NOT_CONFIGURED', attempts: 0};
@@ -26,6 +47,7 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
       delete report.deployed_commit;
       const context = await browser.newContext({viewport: {width: 390, height: 844}});
       const page = await context.newPage();
+      let view = page;
       page.setDefaultTimeout(15000);
       const frontend = {script_responses: [], failed_resources: [], page_error_types: [], mime_error: false, cors_error: false};
       report.frontend = frontend;
@@ -58,21 +80,24 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
         report.http_status = response ? response.status() : null;
         report.stage = 'password_field';
         if (new URL(page.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
-        const field = page.getByLabel('Research preview password', {exact: true});
+        view = await findAppFrame(page, baseUrl);
+        report.embedded_app = typeof page.mainFrame === 'function' && view !== page.mainFrame();
+        report.app_frame_origin_matches = new URL(view.url()).origin === new URL(baseUrl).origin;
+        const field = view.getByLabel('Research preview password', {exact: true});
         await field.waitFor({timeout: 90000});
-        if (new URL(page.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
+        if (new URL(page.url()).origin !== new URL(baseUrl).origin || new URL(view.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
         await field.fill(password);
-        if (new URL(page.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
-        await page.getByRole('button', {name: 'Unlock research preview', exact: true}).click();
+        if (new URL(page.url()).origin !== new URL(baseUrl).origin || new URL(view.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
+        await view.getByRole('button', {name: 'Unlock research preview', exact: true}).click();
         report.stage = 'authenticated_heading';
         report.credentials_submitted = true;
-        const heading = page.getByRole('heading', {name: `Week ${release.fixture_slate.week} · NFL research selections`, exact: true});
+        const heading = view.getByRole('heading', {name: `Week ${release.fixture_slate.week} · NFL research selections`, exact: true});
         await heading.waitFor({timeout: 90000});
-        if (!(await page.getByTestId('stCaptionContainer').filter({hasText: release.release_id}).count())) throw new Error('WRONG_RELEASE');
+        if (!(await view.getByTestId('stCaptionContainer').filter({hasText: release.release_id}).count())) throw new Error('WRONG_RELEASE');
         if (expectedCommit) {
           report.stage = 'deployment_metadata';
           if (!/^[a-f0-9]{40}$/.test(expectedCommit)) throw new Error('WRONG_DEPLOYED_COMMIT');
-          const diagnostics = page.getByTestId('stExpander').filter({hasText: 'Authenticated deployment diagnostics'});
+          const diagnostics = view.getByTestId('stExpander').filter({hasText: 'Authenticated deployment diagnostics'});
           await diagnostics.locator('summary').click();
           const text = await diagnostics.getByTestId('stJson').innerText();
           const commit = text.match(/["']?commit["']?\s*:\s*["']?([a-f0-9]{40})/);
@@ -80,21 +105,21 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
           report.deployed_commit = commit[1];
           await diagnostics.locator('summary').click();
         }
-        const control = page.getByTestId('stSelectbox').filter({hasText: 'Workspace'});
+        const control = view.getByTestId('stSelectbox').filter({hasText: 'Workspace'});
         const workspaces = ['Top Picks', 'Top 2 by Game', 'Player Intelligence', 'Game Intelligence',
           'Market Intelligence', 'Model Performance', 'Weekly Learning', 'Accumulator Candidate Pool', 'Data & Safety'];
         for (const workspace of workspaces) {
           report.stage = 'workspace:' + workspace;
           await control.scrollIntoViewIfNeeded();
           await control.getByRole('button', {name: 'Open', exact: true}).click();
-          await page.getByRole('option', {name: workspace, exact: true}).click();
+          await view.getByRole('option', {name: workspace, exact: true}).click();
           await page.waitForTimeout(500);
           await heading.waitFor();
-          if (await page.getByTestId('stException').count()) throw new Error('APP_EXCEPTION');
+          if (await view.getByTestId('stException').count()) throw new Error('APP_EXCEPTION');
           if (workspace === 'Top Picks') {
-            const load = page.getByRole('button', {name: 'Load private frozen selections', exact: true});
+            const load = view.getByRole('button', {name: 'Load private frozen selections', exact: true});
             if (await load.count()) {
-              const text = await page.locator('body').innerText();
+              const text = await view.locator('body').innerText();
               report.selection_storage_in_app = await load.isDisabled() ? 'NOT_CONFIGURED' :
                 text.includes('Initial private journal read failed') || text.includes('Private selection journal unavailable') ? 'READ_FAILED' : 'READ_AVAILABLE';
             } else report.selection_storage_in_app = 'NOT_OBSERVED';
@@ -102,7 +127,7 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
           if (workspace === 'Top 2 by Game') {
             for (const game of Object.keys(release.game_kickoffs)) {
               const [away, home] = game.split('_').slice(-2);
-              await page.getByRole('heading', {name: `${away} at ${home}`, exact: true}).waitFor();
+              await view.getByRole('heading', {name: `${away} at ${home}`, exact: true}).waitFor();
             }
           }
         }
@@ -112,7 +137,10 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
         report.workspaces = workspaces.length;
         await context.close(); break;
       } catch (error) {
-        const text = await page.locator('body').innerText().catch(() => '');
+        const text = await view.locator('body').innerText().catch(() => '');
+        report.frame_origins = (typeof page.frames === 'function' ? page.frames() : [page]).slice(0, 8).map(frame => {
+          try { const u = new URL(frame.url()); return u.origin === new URL(baseUrl).origin || /\.streamlit\.(app|io)$/.test(u.hostname) ? u.origin : 'OTHER_ORIGIN'; } catch (_) { return 'OPAQUE_FRAME'; }
+        });
         report.origin_matches = new URL(page.url()).origin === new URL(baseUrl).origin;
         report.page_state = /get this app back up|has gone to sleep|app is sleeping/i.test(text) ? 'STREAMLIT_SLEEPING' :
           /sign in to streamlit|you do not have access|you don't have access/i.test(text) ? 'STREAMLIT_ACCESS_GATE' :
@@ -136,7 +164,7 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
   return report;
 }
 
-module.exports = {verify, HOST};
+module.exports = {verify, HOST, findAppFrame};
 if (require.main === module) {
   (async () => {
     const root = process.cwd();
