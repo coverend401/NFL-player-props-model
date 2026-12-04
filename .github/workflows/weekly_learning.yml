@@ -5,7 +5,7 @@ on:
       mode:
         description: 'Dry run or automatic capture/results cycle (seal checks still apply)'
         type: choice
-        options: [preflight, capture, prepare, dry-run, auto]
+        options: [preflight, capture, prepare, dry-run, auto, verify-storage-host]
         default: preflight
       candidate:
         description: 'Reserved compatibility input; activation uses the coordinated serving helper'
@@ -43,7 +43,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   cycle:
-    if: github.event.repository.private == false && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: inputs.mode != 'verify-storage-host' && github.event.repository.private == false && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -154,3 +154,98 @@ jobs:
           git push --atomic origin "HEAD:refs/heads/$RESEARCH_BRANCH" HEAD:refs/heads/research-serving
 # No schedule is active here. Default-branch registration templates live in ops/.
 # Approval is required before registering manual dispatch or recurring schedules.
+
+  verify_storage_host:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-storage-host' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sportsgameodds-free-feasibility
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install the already approved Cloud runtime
+        run: |
+          python -m pip install -r research_runtime_profiles/week11-certifi-20261120-v1/requirements.lock
+          python -m pip check
+      - name: Verify zero-selection private CAS persistence
+        id: storage
+        env:
+          NFL_SELECTION_GITHUB_REPOSITORY: ${{ secrets.NFL_SELECTION_GITHUB_REPOSITORY }}
+          NFL_SELECTION_GITHUB_TOKEN: ${{ secrets.NFL_SELECTION_GITHUB_TOKEN }}
+          NFL_STORAGE_PROBE_REPORT: ${{ runner.temp }}/selection-storage-probe.json
+        run: python -m scripts.verify_selection_storage
+      - name: Verify frozen admission and synthetic settlement regressions
+        if: always() && steps.storage.outcome != 'skipped'
+        run: |
+          python -m unittest tests.test_storage_verification tests.test_line_selections tests.test_paper_tickets -q
+          python - <<'PYVERIFY'
+          from research_platform.weekly_serving import selected
+          frame,fixtures,release=selected()
+          assert release['fixture_slate']==dict(release['fixture_slate'],season=2026,week=13)
+          assert len(frame)==649 and len(fixtures)==14
+          print('Week 13 admission PASS: 649 complete serving rows, all 14 fixture records; no outcomes fetched or selections settled')
+          PYVERIFY
+      - name: Install pinned browser without app credentials
+        if: always()
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nfl-host-verifier" --no-audit --no-fund --ignore-scripts playwright@1.57.0
+          "$RUNNER_TEMP/nfl-host-verifier/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify actual authenticated research deployment
+        if: always()
+        id: hosted
+        env:
+          NFL_RESEARCH_APP_PASSWORD: ${{ secrets.NFL_RESEARCH_APP_PASSWORD }}
+          NFL_PLAYWRIGHT_ROOT: ${{ runner.temp }}/nfl-host-verifier/node_modules/playwright
+        run: |
+          export NFL_EXPECTED_RESEARCH_COMMIT="$(git rev-parse HEAD)"
+          node scripts/verify_hosted_research.cjs "$RUNNER_TEMP/research-host-verification.json"
+      - name: Preserve only safe verification receipts on research branches
+        if: always()
+        env:
+          STORAGE_OUTCOME: ${{ steps.storage.outcome }}
+          HOST_OUTCOME: ${{ steps.hosted.outcome }}
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = sportsgameodds-free-feasibility
+          python - <<'PYRECEIPT'
+          import json,os,subprocess
+          from pathlib import Path
+          from weekly_learning.store import ROOT,Store
+          store=Store(ROOT/'weekly_learning_state')
+          reports={}
+          allowed={'status','code','private_repository_verified','explicit_selection_pat','successful_health_writes','verified_readbacks','stale_sha_rejected','journal_history_unchanged','selection_records_created','settlement_records_created','checked_at','schema','release_id','host','attempts','fixtures','workspaces','deployed_commit','selection_storage_in_app'}
+          for name,file in [('storage','selection-storage-probe.json'),('hosted','research-host-verification.json')]:
+              p=Path(os.environ['RUNNER_TEMP'])/file
+              reports[name]={k:v for k,v in json.loads(p.read_text()).items() if k in allowed} if p.exists() else {'status':'UNVERIFIED','code':'REPORT_UNAVAILABLE'}
+          reports['verified_source_commit']=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          reports['real_selections_created']=False
+          reports['real_outcomes_accessed']=False
+          identity='verify-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']
+          with store.transaction():
+              store.publish('operational_checks',identity,documents={'report.json':reports})
+          host=reports['hosted']
+          if host.get('status')=='PASS':
+              from weekly_learning.host_status import record
+              record(store,host,identity)
+          print(json.dumps(reports,sort_keys=True))
+          PYRECEIPT
+          git add weekly_learning_state/operational_checks
+          if [ -d weekly_learning_state/deployment_verifications ]; then git add weekly_learning_state/deployment_verifications; fi
+          python - <<'PYFILES'
+          import subprocess
+          paths=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+          assert paths and all(p.startswith(('weekly_learning_state/operational_checks/','weekly_learning_state/deployment_verifications/')) for p in paths)
+          PYFILES
+          git config user.name 'NFL research verification'
+          git config user.email 'research-learning@users.noreply.github.com'
+          git commit -m 'Record actual private storage and hosted research verification'
+          git push --atomic origin HEAD:sportsgameodds-free-feasibility HEAD:research-serving
