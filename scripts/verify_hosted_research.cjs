@@ -17,6 +17,8 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
   let browser;
   try {
     browser = await browserType.launch({headless: true});
+    const browserVersion = typeof browser.version === 'function' ? browser.version() : '';
+    report.browser_version = /^\d+(\.\d+){1,3}$/.test(browserVersion) ? browserVersion : 'unavailable';
     for (let attempt = 1; attempt <= 2; attempt++) {
       report.attempts = attempt;
       report.stage = 'navigation';
@@ -25,6 +27,32 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
       const context = await browser.newContext({viewport: {width: 390, height: 844}});
       const page = await context.newPage();
       page.setDefaultTimeout(15000);
+      const frontend = {script_responses: [], failed_resources: [], page_error_types: [], mime_error: false, cors_error: false};
+      report.frontend = frontend;
+      if (typeof page.on === 'function') {
+        page.on('response', response => {
+          if (response.request().resourceType() !== 'script' || frontend.script_responses.length >= 16) return;
+          const mime = response.headers()['content-type'] || '';
+          frontend.script_responses.push({status: response.status(), same_origin: new URL(response.url()).origin === new URL(baseUrl).origin,
+            mime: mime.includes('javascript') ? 'JAVASCRIPT' : mime.includes('text/html') ? 'HTML' : 'OTHER'});
+        });
+        page.on('requestfailed', request => {
+          if (frontend.failed_resources.length >= 16) return;
+          const error = (request.failure() || {}).errorText || '';
+          const known = ['ERR_ABORTED','ERR_CERT_AUTHORITY_INVALID','ERR_CONNECTION_RESET','ERR_CONNECTION_CLOSED','ERR_FAILED','ERR_TUNNEL_CONNECTION_FAILED','ERR_BLOCKED_BY_CLIENT','ERR_NAME_NOT_RESOLVED','ERR_CONNECTION_TIMED_OUT'];
+          frontend.failed_resources.push({type: request.resourceType(), same_origin: new URL(request.url()).origin === new URL(baseUrl).origin,
+            code: known.find(code => error.includes(code)) || 'OTHER_NETWORK_FAILURE'});
+        });
+        page.on('pageerror', error => {
+          if (frontend.page_error_types.length < 5) frontend.page_error_types.push(['TypeError','ReferenceError','SyntaxError','RangeError'].includes(error.name) ? error.name : 'Error');
+        });
+        page.on('console', message => {
+          if (message.type() !== 'error') return;
+          const text = message.text();
+          frontend.mime_error ||= /MIME type|module script/i.test(text);
+          frontend.cors_error ||= /CORS policy/i.test(text);
+        });
+      }
       try {
         const response = await page.goto(baseUrl, {timeout: 45000, waitUntil: 'domcontentloaded'});
         report.http_status = response ? response.status() : null;

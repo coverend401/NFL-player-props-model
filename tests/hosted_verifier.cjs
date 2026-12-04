@@ -11,7 +11,7 @@ const {verify, HOST} = require('../scripts/verify_hosted_research.cjs');
   const missing=await verify({password:'',release,output,browserType:{launch(){throw new Error('must not launch')}}});
   assert.equal(missing.status,'UNVERIFIED');
   let filled=false;
-  const page={goto:async()=>{},url:()=> 'https://share.streamlit.io/',locator:()=>({innerText:async()=>''}),getByLabel(){filled=true;throw new Error('password must not be filled')}};
+  const page={goto:async()=>{},url:()=> 'https://share.streamlit.io/',locator:()=>({innerText:async()=> 'synthetic-secret' }),getByLabel(){filled=true;throw new Error('password must not be filled')}};
   const browserType={launch:async()=>({newContext:async()=>({newPage:async()=>({...page,setDefaultTimeout(){}}),close:async()=>{}}),close:async()=>{}})};
   const redirected=await verify({password:'synthetic-secret',release,output,browserType});
   assert.equal(redirected.code,'UNEXPECTED_AUTH_REDIRECT');assert.equal(redirected.attempts,1);assert.equal(filled,false);
