@@ -59,12 +59,12 @@ passed both workflows. Preserve that deployment and the Week 13 release.
    reboot command, but cannot promise that Cloud ignores a main-branch commit.
 3. **Authenticated verification: resolved.** The configured Actions password
    successfully authenticated to the real research app on 4 December at
-   09:58:43 UK time. Verified hosted source commit `011c678`, Week 13 release
+   10:09:26 UK time. Verified hosted source commit `8948aa4`, Week 13 release
    `weekly-week13-restore-20261203`, all nine workspaces and all 14 fixture
    headings at 390px. Cloud embeds the app in a same-origin iframe; the verifier
    now uses that trusted frame and refuses different-origin authentication.
    No password change, disclosure, app recreation or branch change is needed.
-   Actual evidence: `weekly_learning_state/operational_checks/verify-47311385321-1/report.json`.
+   Actual evidence: `weekly_learning_state/operational_checks/verify-47313019960-1/report.json`.
 4. **Bookmaker security:** obtain a replacement free SportsGameOdds key, or
    authoritative evidence resolving the historical possible credential echo and
    retention conditions. Until then preserve the halt, 81 reservations and 11
@@ -193,3 +193,45 @@ separate skipped-cycle name so they cannot shadow the required CI `cycle` check.
 
 Only existing free services were used. No SportsGameOdds calls, quota changes,
 real selections, real settlements, paid storage or account upgrades occurred.
+
+### Final operational source approval — 4 December
+
+Source `8948aa4c41997a4d6c527155d29be0be1a6e6f6c` passed the learning
+cycle, Python 3.12 regression and Python 3.14 regression/replay/Cloud-serving
+checks. The same source passed authenticated hosted verification at 10:09:26
+UK time, all nine workspaces and 14 fixture headings at 390px, including its
+actual deployed Git revision. The approved-code fingerprint is persisted so
+routine data-only commits do not require new code approval each week.
+
+PR #9 head `93805750f577dd97a9d4953cec21ee8c9601005a` passes both Python
+checks and changes exactly one main-branch file. It is pinned to that approved
+operational source. The old updater remains manually disabled; main is still
+`ad6b545e2a0e132d336806aa56a99fbee0e9cd04`. No recurring schedule is active.
+
+After reviewing the exact one-file proposal, the owner can authorise:
+
+> I authorise merging PR #9's one-file research scheduler registration, pinned
+> to 8948aa4. I acknowledge the documented, unchanged production certifi
+> compatibility baseline and approve research-only scheduling independently.
+> Keep production code, dependencies, models, data and settings unchanged; do
+> not force a production reboot.
+
+This is a new explicit decision because the earlier scheduler approval was
+conditional on production health. It does not waive any model, runtime,
+source-integrity, finality or publication validation. Cloud may observe any main
+commit; the workflow itself contains no production reboot/deployment command.
+If the owner instead requires production compatibility corrected first, that
+requires a separately approved coordinated serving certification; do not simply
+edit the original training lock or release manifest.
+
+Once authorised, merge only PR #9, verify scheduler registration and dispatch one
+`refresh` through its existing manual entrypoint (the Friday 10:00 UTC window has
+already passed). The recurring routine uses the existing standing data-only
+publication authority, preserves the champion on failed experiments and retains
+the last certified release on refresh failure. No separate PR #8 merge is needed.
+
+Private recording is not yet proven live: the valid Actions token still cannot
+see the specified private repo, and the hosted app reports READ_FAILED. The CAS
+health test stops before writing. Existing selection counts are unknown, not
+assumed zero. Synthetic unit tests are isolated from the real private journal;
+no genuine selection or settlement is fabricated to fill this evidence gap.
