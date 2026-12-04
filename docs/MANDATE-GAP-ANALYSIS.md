@@ -17,32 +17,32 @@ passed both workflows. Preserve that deployment and the Week 13 release.
 
 ## One consolidated owner checklist
 
-1. **Private recording:** repository creation was attempted using the existing
-   GitHub integration but GitHub rejected `POST /user/repos` with HTTP 403
-   (`Resource not accessible by integration`). No repository or token was created.
-   In GitHub, click **+ → New repository**, name it
-   `nfl-props-research-selections`, select **Private**, enable README, then
-   **Create repository** under `coverend401` (free, README only).
-   Create a fine-grained GitHub token limited to that repo,
-   Contents read/write (**Settings → Developer settings → Personal access
-   tokens → Fine-grained tokens → Generate new token → Only select repositories**). Set `NFL_SELECTION_GITHUB_REPOSITORY` and
-   `NFL_SELECTION_GITHUB_TOKEN` in **research Streamlit Secrets and model-repo
-   Actions secrets**. Never put the token in chat or GitHub files. Existing
-   quota and production repositories are explicitly forbidden as journal stores.
-   In Streamlit, add these as top-level TOML entries before any `[table]`, keeping
-   all existing secrets (**Manage app → Settings → Secrets**). In the model
-   repository, use **Settings → Secrets and variables → Actions → New repository
-   secret** for each value. In GitHub Actions, use plain secret values without TOML
-   quotes. Optional: add the same two Codex environment secrets to permit a
-   zero-selection CAS/readback probe here. No token should be pasted into chat.
-
-   Research Streamlit top-level TOML (replace the placeholder privately):
+1. **Private recording:** the repository has been created and the Actions secrets
+   are configured. The 4 December live probe verified the exact repository
+   setting and authenticated the supplied token (HTTP 200), but GitHub returned
+   HTTP 404 for the private repository. No health-file, selection or settlement
+   write occurred. The hosted app also detects its storage configuration but
+   reports `READ_FAILED`.
+   In **GitHub Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens**, edit the token backing `NFL_SELECTION_GITHUB_TOKEN`
+   (not the quota token): resource owner **coverend401**, **Only select
+   repositories → nfl-props-research-selections**, **Contents: read/write**,
+   then save. Editing access need not change the token value. If replacing the
+   token, update its existing Actions and research Streamlit secret values.
+   Confirm both existing app secrets refer to the correct repository and the
+   same working selection token; do not create duplicate entries or expose keys.
+   Keep Streamlit entries at top level, before any `[table]`:
 
    ```toml
    NFL_SELECTION_GITHUB_REPOSITORY = "coverend401/nfl-props-research-selections"
    NFL_SELECTION_GITHUB_TOKEN = "<your fine-grained token>"
    ```
 
+   Rerun **Research weekly learning cycle → Run workflow → branch
+   sportsgameodds-free-feasibility → mode verify-storage-host** after access
+   is fixed, or confirm here for Codex to run it. The health probe performs two
+   private health-file writes, four readbacks and one stale-SHA rejection test;
+   the real weekly journal must remain byte/version-identical.
 2. **Automatic scheduling:** approve the final exact one-file main registration,
    pinned to green research code, with research-only writes. The exact proposal is
    [ops/proposed-main-registration-20261203.yml](../ops/proposed-main-registration-20261203.yml):
@@ -57,14 +57,14 @@ passed both workflows. Preserve that deployment and the Week 13 release.
    runtime correction. No production correction or main merge is implied here.
    Any main commit may be observed by Community Cloud; the proposal contains no
    reboot command, but cannot promise that Cloud ignores a main-branch commit.
-3. **Authenticated verification:** optionally configure a separate Actions secret
-   `NFL_RESEARCH_APP_PASSWORD` with the existing research password. It is used
-   only for the approved research URL in an ephemeral browser; no traces or
-   screenshots are uploaded. Its value is the existing `RESEARCH_PREVIEW_PASSWORD`,
-   copied securely to the differently named Actions secret; do not change the
-   research or production password. Without this, hosted acceptance remains manual.
-   This task also receives a proxy CONNECT 403 for the hosted research domain,
-   so it cannot independently verify your signed-in browser session.
+3. **Authenticated verification: resolved.** The configured Actions password
+   successfully authenticated to the real research app on 4 December at
+   09:58:43 UK time. Verified hosted source commit `011c678`, Week 13 release
+   `weekly-week13-restore-20261203`, all nine workspaces and all 14 fixture
+   headings at 390px. Cloud embeds the app in a same-origin iframe; the verifier
+   now uses that trusted frame and refuses different-origin authentication.
+   No password change, disclosure, app recreation or branch change is needed.
+   Actual evidence: `weekly_learning_state/operational_checks/verify-47311385321-1/report.json`.
 4. **Bookmaker security:** obtain a replacement free SportsGameOdds key, or
    authoritative evidence resolving the historical possible credential echo and
    retention conditions. Until then preserve the halt, 81 reservations and 11
@@ -155,3 +155,41 @@ localhost browser journey passed all nine workspaces and 14 fixture headings at
 390px; its localhost report is not stored as hosted evidence. Both research refs
 advance atomically. The owner confirmed the previous hosted version works, but
 this task cannot verify the new hosted commit through its proxy.
+
+## 4 December operational verification
+
+The former hosted-verification blocker is conclusively resolved. The initial
+blank top-level document was the Cloud wrapper, not proof of a failed model.
+Browser setup now uses an ephemeral npm cache and the preinstalled free runner
+browser (or the existing pinned Playwright browser), without system package
+upgrades. Passwords are submitted only to the exact approved app origin.
+
+Week 13 remains 735 frozen rows: 649 complete, 86 roof scenarios, 14 fixtures,
+12 complete fixtures. Thursday's KC–LA is now historical; DET–ATL and PHI–ARI
+remain roof-only and cannot enter actionable quoted recommendations. No original
+forecasts, trained models, probabilities or ranking methods changed.
+
+Private persistence remains blocked by repository visibility, not by token
+parsing or missing Actions credentials. Synthetic freeze/settlement/ticket tests
+passed in Actions; no synthetic record was written into the private performance
+journal. Real settlement remains subject to admitted results and the Week 13
+seal. The existing routine settlement loop calls the private reconciliation and
+cumulative reporting functions independently of forecast publication.
+
+The original production contract still rejects certifi 2026.11.20 against its
+2026.10.23 pin; the other 68 package pins match the validated Cloud runtime.
+Every protected production file and its pointer match unchanged main
+`ad6b545`. This is a reproduction of that separate production contract, not an
+authenticated production-health check. PR #9 remains one workflow file only.
+Main merge requires the explicit scheduling decision in step 2; no production
+lock, manifest, model, setting, Supabase data or reboot was changed.
+
+Verification-only result bundles were retained from each run. Their initial
+persistence omitted the generated global audit append; this is corrected, and
+the existing immutable bundles have been registered by new audit entries with
+current registration timestamps. Original verification results/timestamps and
+all historical audit entries remain unchanged. Manual verification jobs have a
+separate skipped-cycle name so they cannot shadow the required CI `cycle` check.
+
+Only existing free services were used. No SportsGameOdds calls, quota changes,
+real selections, real settlements, paid storage or account upgrades occurred.

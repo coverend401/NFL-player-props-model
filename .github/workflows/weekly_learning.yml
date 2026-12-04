@@ -43,6 +43,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   cycle:
+    name: ${{ (inputs.mode == 'verify-storage-host' || inputs.mode == 'verify-host') && 'cycle-not-requested' || 'cycle' }}
     if: inputs.mode != 'verify-storage-host' && inputs.mode != 'verify-host' && github.event.repository.private == false && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -247,12 +248,12 @@ jobs:
               record(store,host,identity)
           print(json.dumps(reports,sort_keys=True))
           PYRECEIPT
-          git add weekly_learning_state/operational_checks
+          git add weekly_learning_state/operational_checks weekly_learning_state/audit
           if [ -d weekly_learning_state/deployment_verifications ]; then git add weekly_learning_state/deployment_verifications; fi
           python - <<'PYFILES'
           import subprocess
           paths=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
-          assert paths and all(p.startswith(('weekly_learning_state/operational_checks/','weekly_learning_state/deployment_verifications/')) for p in paths)
+          assert paths and all(p.startswith(('weekly_learning_state/operational_checks/','weekly_learning_state/deployment_verifications/','weekly_learning_state/audit/')) for p in paths)
           PYFILES
           git config user.name 'NFL research verification'
           git config user.email 'research-learning@users.noreply.github.com'

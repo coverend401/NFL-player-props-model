@@ -1,0 +1,11 @@
+{
+  "action": "verification_receipt_registered",
+  "at": "2026-12-04T10:02:25.623595+00:00",
+  "details": {
+    "id": "verify-47308979977-1",
+    "kind": "operational_checks",
+    "manifest_sha256": "d4cf725fe35eb433106dc2372c332e0665cf583c4983f46a814ca7293df71016",
+    "reason": "Register previously published verification bundle in global audit; original bundle and timestamps unchanged"
+  },
+  "previous_sha256": "9d74a63343ddd5d3c7cea4618d678d76c9e87c7ea13eb31980e96183a78d271e"
+}
