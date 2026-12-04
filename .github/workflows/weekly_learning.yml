@@ -197,8 +197,16 @@ jobs:
       - name: Install pinned browser without app credentials
         if: always()
         run: |
-          npm install --prefix "$RUNNER_TEMP/nfl-host-verifier" --no-audit --no-fund --ignore-scripts playwright@1.57.0
-          "$RUNNER_TEMP/nfl-host-verifier/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/nfl-host-verifier" "$RUNNER_TEMP/nfl-npm-cache"
+          npm install --cache "$RUNNER_TEMP/nfl-npm-cache" --prefix "$RUNNER_TEMP/nfl-host-verifier" --no-audit --no-fund --ignore-scripts playwright@1.57.0
+          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          if [ -n "$browser" ]; then
+            case "$browser" in /usr/bin/google-chrome|/usr/bin/google-chrome-stable|/usr/bin/chromium) ;; *) exit 1 ;; esac
+            echo "NFL_RESEARCH_BROWSER_EXECUTABLE=$browser" >> "$GITHUB_ENV"
+            echo 'Using the existing free runner browser; no system packages installed.'
+          else
+            "$RUNNER_TEMP/nfl-host-verifier/node_modules/.bin/playwright" install chromium
+          fi
       - name: Verify actual authenticated research deployment
         if: always()
         id: hosted
@@ -222,7 +230,7 @@ jobs:
           from weekly_learning.store import ROOT,Store
           store=Store(ROOT/'weekly_learning_state')
           reports={}
-          allowed={'status','code','private_repository_verified','explicit_selection_pat','successful_health_writes','verified_readbacks','stale_sha_rejected','journal_history_unchanged','selection_records_created','settlement_records_created','checked_at','schema','release_id','host','attempts','fixtures','workspaces','deployed_commit','selection_storage_in_app'}
+          allowed={'status','code','repository_matches_expected','pat_authentication_status_http','private_repository_verified','explicit_selection_pat','successful_health_writes','verified_readbacks','stale_sha_rejected','journal_history_unchanged','selection_records_created','settlement_records_created','checked_at','schema','release_id','host','attempts','fixtures','workspaces','deployed_commit','selection_storage_in_app'}
           for name,file in [('storage','selection-storage-probe.json'),('hosted','research-host-verification.json')]:
               p=Path(os.environ['RUNNER_TEMP'])/file
               reports[name]={k:v for k,v in json.loads(p.read_text()).items() if k in allowed} if p.exists() else {'status':'UNVERIFIED','code':'REPORT_UNAVAILABLE'}

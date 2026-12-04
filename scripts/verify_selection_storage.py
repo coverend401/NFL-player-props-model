@@ -3,8 +3,11 @@
 import json
 import os
 
+import requests
+
 from selection_learning.probe import FILE, probe
 from selection_learning.store import GitHubJournal, StorageError
+from sgo_research.github_quota import QuotaBearerAuth
 
 
 def verify(journal):
@@ -54,6 +57,19 @@ def verify(journal):
 
 
 def main():
+    expected = "coverend401/nfl-props-research-selections"
+    configured = os.environ.get("NFL_SELECTION_GITHUB_REPOSITORY", "")
+    matches = configured.lower() == expected
+    if not matches:
+        result = {
+            "status": "FAIL",
+            "code": "PRIVATE_REPOSITORY_SETTING_MISMATCH",
+            "repository_matches_expected": False,
+        }
+        with open(os.environ["NFL_STORAGE_PROBE_REPORT"], "w") as file:
+            json.dump(result, file, sort_keys=True)
+        print(json.dumps(result))
+        return 1
     try:
         result = verify(
             GitHubJournal(
@@ -74,6 +90,28 @@ def main():
             "status": "FAIL",
             "code": codes.get(str(error), "PRIVATE_STORAGE_VERIFICATION_FAILED"),
         }
+        if result["code"] == "PRIVATE_REPOSITORY_UNAVAILABLE":
+            # Diagnostic status only: do not consume/log the authenticated user's
+            # response body, account identity, headers or token. No managed auth.
+            try:
+                with requests.get(
+                    "https://api.github.com/user",
+                    auth=QuotaBearerAuth(os.environ["NFL_SELECTION_GITHUB_TOKEN"]),
+                    headers={
+                        "Accept": "application/vnd.github+json",
+                        "X-GitHub-Api-Version": "2022-11-28",
+                    },
+                    timeout=(5, 15),
+                    allow_redirects=False,
+                    stream=True,
+                ) as response:
+                    status = response.status_code
+                result["pat_authentication_status_http"] = status
+                if status == 200:
+                    result["code"] = "PAT_AUTHENTICATED_REPOSITORY_NOT_VISIBLE"
+            except (requests.RequestException, KeyError):
+                result["pat_authentication_status_http"] = None
+    result["repository_matches_expected"] = matches
     # Never log exception text, tokens, repository payloads or journal contents.
     output = os.environ["NFL_STORAGE_PROBE_REPORT"]
     with open(output, "w") as file:

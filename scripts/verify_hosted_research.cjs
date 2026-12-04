@@ -101,7 +101,10 @@ if (require.main === module) {
     const release = JSON.parse(fs.readFileSync(path.join(directory, 'manifest.json')));
     if (release.release_id !== pointer.release_id) throw new Error('WRONG_RELEASE');
     const {chromium} = require(process.env.NFL_PLAYWRIGHT_ROOT || 'playwright');
-    const report = await verify({browserType: chromium, password: process.env.NFL_RESEARCH_APP_PASSWORD,
+    const executable = process.env.NFL_RESEARCH_BROWSER_EXECUTABLE || '';
+    if (executable && !['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].includes(executable)) throw new Error('UNAPPROVED_BROWSER_EXECUTABLE');
+    const browserType = executable ? {launch: options => chromium.launch({...options, executablePath: executable})} : chromium;
+    const report = await verify({browserType, password: process.env.NFL_RESEARCH_APP_PASSWORD,
       release, output: process.argv[2], expectedCommit: process.env.NFL_EXPECTED_RESEARCH_COMMIT || ''});
     console.log(JSON.stringify(report)); // Only the fixed safe schema above.
     process.exitCode = report.status === 'FAIL' ? 1 : 0;
