@@ -58,6 +58,8 @@ def pending(store, policy, now):
 
 
 def settle(store, run_id, now):
+    from roof_research.integration import settle as settle_roof
+
     policy = json.loads(POLICY.read_text())
     due, waiting = pending(store, policy, now)
     sources = {}
@@ -118,6 +120,7 @@ def settle(store, run_id, now):
             "capture": meta,
             "metrics": summaries(result),
             "cohort_metrics": cohort_metrics(result),
+            "roof_challenger": settle_roof(store, meta, players, games, source, policy),
             "status_counts": result.status.value_counts().to_dict(),
             "sources_sha256": sha(source / "sources.json"),
             "admission_sha256": sha(source / "operational_admission.json"),
@@ -226,7 +229,9 @@ def settle_private(store):
                 os.environ["NFL_SELECTION_GITHUB_TOKEN"],
                 week=f"{season}-{week:02d}",
             )
-            status = reconcile_cycle(journal, path.parent)["status"]
+            from roof_research.private import JournalOverlay
+
+            status = reconcile_cycle(JournalOverlay(journal), path.parent)["status"]
             attempts.append({"cycle": path.parent.name, "status": status})
             with store.transaction():
                 store.publish(
@@ -340,6 +345,9 @@ def prepare(store, run_id, *, reuse=True):
     from .learning import capture as capture_shadow
 
     capture_shadow(store, directory)
+    from roof_research.integration import capture as capture_roof
+
+    roof_status = capture_roof(store, directory)
     m = json.loads((directory / "manifest.json").read_text())
     profile = ROOT / "research_runtime_profiles" / ("routine-" + m["release_id"])
     profile.mkdir(exist_ok=True)
@@ -374,6 +382,7 @@ def prepare(store, run_id, *, reuse=True):
         "manifest_sha256": sha(directory / "manifest.json"),
         "prepared_at": datetime.now(UTC).isoformat(),
         "settlement": result,
+        "roof_challenger": roof_status,
         "status": "prepared_not_published",
     }
     from .schedule_status import inspect
@@ -432,7 +441,12 @@ if __name__ == "__main__":
                 )
             profile = ROOT / json.loads(ACTIVE.read_text())["profile"]
             mapping = json.loads((profile / "player_ids.json").read_text())
-            print(encoded(collect(store, a.id, mapping)))
+            availability = collect(store, a.id, mapping)
+            from roof_research.integration import reassess as reassess_roof
+
+            selected_release = selected()[2]["release_id"]
+            availability["roof_challenger"] = reassess_roof(store, selected_release)
+            print(encoded(availability))
     except (ValueError, OSError, KeyError, TypeError, AssertionError) as error:
         with store.transaction():
             store.publish(

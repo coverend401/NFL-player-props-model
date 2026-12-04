@@ -11,6 +11,7 @@ def code_paths():
     names = []
     for folder in [
         "weekly_learning",
+        "roof_research",
         "selection_learning",
         "research_platform",
         "season_intelligence",
@@ -26,6 +27,7 @@ def code_paths():
         "research_runtime_profiles/week11-certifi-20261120-v1/requirements.lock",
         "weekly_learning/standing_authority.json",
         "weekly_learning/performance_protocol.json",
+        "roof_research/protocol.json",
         "scripts/verify_hosted_research.cjs",
         ".github/workflows/routine_learning.yml",
         ".github/workflows/weekly_learning.yml",

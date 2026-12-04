@@ -1,0 +1,18 @@
+{
+  "active_release_modified": false,
+  "files": {
+    "current_sensitivity.json": "a8b325ee21a3cc8f0d1ab05c24ab242795ee3065e1b2694267dd85108cd1d221",
+    "current_shadow_pairs.parquet": "d91cb8be61caeb62e5d3c376f787c6afde41c7cda5a8df6556481649bd3e781d",
+    "diagnostic_refresh.json": "41273890dfb8a536666cf01b063ecdb6204295d165d015db5d9fd6af3167b104",
+    "final_code_provenance.json": "04134c41339db52c59250aee61a1a6670904fee71a5c59689942bb27731bc68f",
+    "historical_pairs.parquet": "917097cf3cd2848d8e4359d4d5b474afec11442e55890ea200214cf11c912091",
+    "hypothetical_decisions.parquet": "41e2c6c6f7fe8a48703c9e1172abebffab94694d62f64d13b6d316b7998e9c2d",
+    "initial_protocol.json": "af9c7821d0b3ec4d5a96e92c36047db7c519e760de194a28a58e34ea3d4b1142",
+    "provenance.json": "ff15979a03535f3d8d3add05b3336e46e2f89ccbcf47e643cab8c10b81d59e31",
+    "report.json": "a94d1eb6aa6750e402b237a7f530a268fc64fc581b9bae6c305b407053d5015c",
+    "targeted_challenger.json": "7d9b6d6546c8a6826655f43514fd9835e080e974e1334fa6073859fbbb7a0a60",
+    "validation.json": "8cbe09a1b87b64dc1e3779b1fcdcc10319a3f349932842fac9ef0c939d48e677"
+  },
+  "provider_calls": 0,
+  "schema": "roof_research_artifacts_v1"
+}
