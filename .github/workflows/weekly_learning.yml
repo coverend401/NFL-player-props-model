@@ -1,0 +1,261 @@
+name: Research weekly learning cycle
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Dry run or automatic capture/results cycle (seal checks still apply)'
+        type: choice
+        options: [preflight, capture, prepare, dry-run, auto, verify-storage-host, verify-host]
+        default: preflight
+      candidate:
+        description: 'Reserved compatibility input; activation uses the coordinated serving helper'
+        type: string
+        default: ''
+  workflow_call:
+    secrets:
+      NFL_SELECTION_GITHUB_REPOSITORY:
+        required: false
+      NFL_SELECTION_GITHUB_TOKEN:
+        required: false
+    inputs:
+      mode:
+        type: string
+        default: preflight
+      candidate:
+        type: string
+        default: ''
+  pull_request:
+    paths:
+      - 'weekly_learning/**'
+      - 'selection_learning/**'
+      - 'weekly_learning_state/**'
+      - 'research_inference_releases/weekly-*/**'
+      - 'research_runtime_profiles/**'
+      - 'research_weekly_serving_active.json'
+      - 'ops/**'
+      - 'performance_research/**'
+      - '.github/workflows/weekly_learning.yml'
+# Only standard Linux runners. No paid service, provider keys or production secrets.
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && 'research-weekly-learning-ci' || 'nfl-research-routine-publication' }}
+  cancel-in-progress: false
+jobs:
+  cycle:
+    name: ${{ (inputs.mode == 'verify-storage-host' || inputs.mode == 'verify-host') && 'cycle-not-requested' || 'cycle' }}
+    if: inputs.mode != 'verify-storage-host' && inputs.mode != 'verify-host' && github.event.repository.private == false && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      RESEARCH_BRANCH: sportsgameodds-free-feasibility
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sportsgameodds-free-feasibility
+          fetch-depth: 1
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
+      - name: Run bounded cycle (no retraining)
+        id: learning_cycle
+        env:
+          REQUESTED_MODE: ${{ inputs.mode }}
+          REQUESTED_CANDIDATE: ${{ inputs.candidate }}
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "$RESEARCH_BRANCH"
+          if [ "${GITHUB_EVENT_NAME}" = pull_request ]; then
+            python -m weekly_learning.cli cycle --mode dry-run --id 2026-w09-dryrun-v1
+          else
+            mode="${REQUESTED_MODE:-preflight}"
+            case "$mode" in
+              preflight|capture|prepare) python -m weekly_learning.cli "$mode" --id "weekly-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" ;;
+              select) echo "Activation blocked: use scripts.select_weekly_serving with owner approval, exact certificate and verified private storage." >&2; exit 1 ;;
+              dry-run|auto) python -m weekly_learning.cli cycle --mode "$mode" --id "weekly-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" ;;
+              *) exit 1 ;;
+            esac
+          fi
+      - name: Verify frozen research evidence (new experiments paused)
+        run: |
+          python - <<'PYVERIFY'
+          from pathlib import Path
+          from weekly_learning.store import Store
+          for name in ["performance_research", "threshold_benchmark"]:
+              root = Path("weekly_learning_state") / name
+              store = Store(root)
+              for manifest in (root / "studies").glob("*/manifest.json"):
+                  store.validate(manifest.parent)
+          print("Frozen evidence hashes verified; no new experiment fitted or promoted")
+          PYVERIFY
+      - name: Reconcile privately frozen quoted selections after admitted results
+        if: success() && github.event_name != 'pull_request' && inputs.mode == 'auto'
+        env:
+          NFL_SELECTION_GITHUB_REPOSITORY: ${{ secrets.NFL_SELECTION_GITHUB_REPOSITORY }}
+          NFL_SELECTION_GITHUB_TOKEN: ${{ secrets.NFL_SELECTION_GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NFL_SELECTION_GITHUB_REPOSITORY:-}" ] || [ -z "${NFL_SELECTION_GITHUB_TOKEN:-}" ]; then
+            echo 'Quoted selection reconciliation BLOCKED: private durable journal is not configured.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python -m selection_learning.cli --latest
+      - name: Summarise without paid artifact/cache storage
+        if: always()
+        run: |
+          echo 'Weekly learning reports are preserved on the research branch; no additional Actions artifact storage is used.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Persist immutable research state (never main or production)
+        if: always() && github.event_name != 'pull_request'
+        env:
+          CYCLE_OUTCOME: ${{ steps.learning_cycle.outcome }}
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "$RESEARCH_BRANCH"
+          test "$RESEARCH_BRANCH" != main
+          python - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          root=Path('weekly_learning_state')
+          # Quarantined unadmitted downloads/builds must never be published.
+          paths=[str(p) for p in root.iterdir() if p.name not in {'sources','builds'} and not p.name.endswith('.lock') and not p.name.startswith('.')]
+          import json
+          from weekly_learning.admission import validate_receipt
+          policy=json.loads(Path('weekly_learning/policy.json').read_text())
+          for source in (root/'sources').glob('*'):
+              receipt=source/'operational_admission.json'
+              if receipt.exists():
+                  try:
+                      validate_receipt(Path.cwd(),receipt,policy)
+                  except (OSError,ValueError,KeyError,TypeError):
+                      continue  # Failed/quarantined packs never enter git.
+                  paths.append(str(source))
+          if os.environ['CYCLE_OUTCOME']=='success':
+              paths += [str(p) for p in Path('research_inference_releases').glob('weekly-*')]
+          if paths:
+              subprocess.run(['git','add','--',*paths],check=True)
+          PY
+          if git diff --cached --quiet; then exit 0; fi
+          python - <<'PY'
+          import subprocess
+          paths=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+          assert paths and all(p.startswith('weekly_learning_state/') or p.startswith('research_inference_releases/weekly-') for p in paths)
+          assert not any(p.endswith('.lock') or '/.stage-' in p for p in paths)
+          PY
+          git config user.name 'NFL research learning automation'
+          git config user.email 'research-learning@users.noreply.github.com'
+          git commit -m 'Archive weekly research learning cycle'
+          # A concurrent branch update rejects this normal push. Never force/rebase/retry.
+          git push --atomic origin "HEAD:refs/heads/$RESEARCH_BRANCH" HEAD:refs/heads/research-serving
+# No schedule is active here. Default-branch registration templates live in ops/.
+# Approval is required before registering manual dispatch or recurring schedules.
+
+  verify_storage_host:
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'verify-storage-host' || inputs.mode == 'verify-host') && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sportsgameodds-free-feasibility
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install the already approved Cloud runtime
+        run: |
+          python -m pip install -r research_runtime_profiles/week11-certifi-20261120-v1/requirements.lock
+          python -m pip check
+      - name: Verify zero-selection private CAS persistence
+        if: inputs.mode == 'verify-storage-host'
+        id: storage
+        env:
+          NFL_SELECTION_GITHUB_REPOSITORY: ${{ secrets.NFL_SELECTION_GITHUB_REPOSITORY }}
+          NFL_SELECTION_GITHUB_TOKEN: ${{ secrets.NFL_SELECTION_GITHUB_TOKEN }}
+          NFL_STORAGE_PROBE_REPORT: ${{ runner.temp }}/selection-storage-probe.json
+        run: python -m scripts.verify_selection_storage
+      - name: Verify frozen admission and synthetic settlement regressions
+        if: always() && steps.storage.outcome != 'skipped'
+        run: |
+          python -m unittest tests.test_storage_verification tests.test_line_selections tests.test_paper_tickets -q
+          python - <<'PYVERIFY'
+          from research_platform.weekly_serving import selected
+          frame,fixtures,release=selected()
+          assert release['fixture_slate']==dict(release['fixture_slate'],season=2026,week=13)
+          assert len(frame)==649 and len(fixtures)==14
+          print('Week 13 admission PASS: 649 complete serving rows, all 14 fixture records; no outcomes fetched or selections settled')
+          PYVERIFY
+      - name: Install pinned browser without app credentials
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/nfl-host-verifier" "$RUNNER_TEMP/nfl-npm-cache"
+          npm install --cache "$RUNNER_TEMP/nfl-npm-cache" --prefix "$RUNNER_TEMP/nfl-host-verifier" --no-audit --no-fund --ignore-scripts playwright@1.57.0
+          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          if [ -n "$browser" ]; then
+            case "$browser" in /usr/bin/google-chrome|/usr/bin/google-chrome-stable|/usr/bin/chromium) ;; *) exit 1 ;; esac
+            echo "NFL_RESEARCH_BROWSER_EXECUTABLE=$browser" >> "$GITHUB_ENV"
+            echo 'Using the existing free runner browser; no system packages installed.'
+          else
+            "$RUNNER_TEMP/nfl-host-verifier/node_modules/.bin/playwright" install chromium
+          fi
+      - name: Verify actual authenticated research deployment
+        if: always()
+        id: hosted
+        env:
+          NFL_RESEARCH_APP_PASSWORD: ${{ secrets.NFL_RESEARCH_APP_PASSWORD }}
+          NFL_PLAYWRIGHT_ROOT: ${{ runner.temp }}/nfl-host-verifier/node_modules/playwright
+        run: |
+          export NFL_EXPECTED_RESEARCH_COMMIT="$(git rev-parse HEAD)"
+          node scripts/verify_hosted_research.cjs "$RUNNER_TEMP/research-host-verification.json"
+      - name: Preserve only safe verification receipts on research branches
+        if: always()
+        env:
+          STORAGE_OUTCOME: ${{ steps.storage.outcome }}
+          HOST_OUTCOME: ${{ steps.hosted.outcome }}
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = sportsgameodds-free-feasibility
+          python - <<'PYRECEIPT'
+          import json,os,subprocess
+          from pathlib import Path
+          from weekly_learning.store import ROOT,Store
+          store=Store(ROOT/'weekly_learning_state')
+          reports={}
+          allowed={'status','code','repository_matches_expected','pat_authentication_status_http','private_repository_verified','explicit_selection_pat','successful_health_writes','verified_readbacks','stale_sha_rejected','journal_history_unchanged','selection_records_created','settlement_records_created','checked_at','schema','release_id','host','attempts','fixtures','workspaces','deployed_commit','selection_storage_in_app','stage','http_status','origin_matches','page_state','credentials_submitted','browser_version','frontend','embedded_app','app_frame_origin_matches','frame_origins'}
+          for name,file in [('storage','selection-storage-probe.json'),('hosted','research-host-verification.json')]:
+              p=Path(os.environ['RUNNER_TEMP'])/file
+              reports[name]={k:v for k,v in json.loads(p.read_text()).items() if k in allowed} if p.exists() else {'status':'NOT_REQUESTED' if name=='storage' and os.environ['STORAGE_OUTCOME']=='skipped' else 'UNVERIFIED','code':'NO_PROVIDER_OR_STORAGE_RETRY' if name=='storage' and os.environ['STORAGE_OUTCOME']=='skipped' else 'REPORT_UNAVAILABLE'}
+          reports['verified_source_commit']=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          reports['real_selections_created']=False
+          reports['real_outcomes_accessed']=False
+          identity='verify-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']
+          with store.transaction():
+              store.publish('operational_checks',identity,documents={'report.json':reports})
+          host=reports['hosted']
+          if host.get('status')=='PASS':
+              from weekly_learning.host_status import record
+              record(store,host,identity)
+          print(json.dumps(reports,sort_keys=True))
+          PYRECEIPT
+          git add weekly_learning_state/operational_checks weekly_learning_state/audit
+          if [ -d weekly_learning_state/deployment_verifications ]; then git add weekly_learning_state/deployment_verifications; fi
+          python - <<'PYFILES'
+          import subprocess
+          paths=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+          assert paths and all(p.startswith(('weekly_learning_state/operational_checks/','weekly_learning_state/deployment_verifications/','weekly_learning_state/audit/')) for p in paths)
+          PYFILES
+          git config user.name 'NFL research verification'
+          git config user.email 'research-learning@users.noreply.github.com'
+          git commit -m 'Record actual private storage and hosted research verification'
+          git push --atomic origin HEAD:sportsgameodds-free-feasibility HEAD:research-serving

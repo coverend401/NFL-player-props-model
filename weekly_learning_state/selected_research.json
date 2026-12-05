@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "complete_rows": 592,
+    "eligibility_counts": {
+      "eligible": 368,
+      "ineligible": 86,
+      "unresolved": 130
+    },
+    "exact_replay": true,
+    "fixtures": 13,
+    "forecast_rows": 678,
+    "models_verified": 9,
+    "top_picks": 22,
+    "top_two_rows": 22
+  },
+  "manifest_sha256": "1a3e35ea06a1af238f100b22d478098c9ba2abfe059b16130cf2ebfaa94df447",
+  "path": "research_inference_releases/weekly-routine-47501351698-1",
+  "release_id": "weekly-routine-47501351698-1",
+  "selected_at": "2026-12-05T08:55:48.701789+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "verified_source_commit": "365801c0742c356607a689770abe605f8ac3b917",
+  "real_selections_created": false,
+  "real_outcomes_accessed": false,
+  "hosted": {
+    "checked_at": "2026-12-04T21:12:21.673Z",
+    "code": "AUTHENTICATED_RELEASE_VERIFIED",
+    "deployed_commit": "365801c0742c356607a689770abe605f8ac3b917",
+    "fixtures": 13,
+    "release_id": "weekly-routine-47318273888-1",
+    "selection_storage_in_app": "READ_AVAILABLE",
+    "status": "PASS",
+    "workspaces": 9
+  },
+  "challenger_deployed": false
+}

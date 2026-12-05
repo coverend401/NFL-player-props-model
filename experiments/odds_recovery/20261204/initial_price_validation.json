@@ -1,0 +1,26 @@
+{
+  "fixture": "2026_13_GB_NO",
+  "market": "Passing Yards",
+  "bookmaker": "fanduel",
+  "requests": [
+    {
+      "path": "/account/usage",
+      "response_bytes_observed": 645,
+      "size_exceeded": false,
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "d99f5a1a5e2728d23931730afd03cfc68c2c6029f07a8148bacc884d50aad4c5"
+    },
+    {
+      "path": "/events",
+      "response_bytes_observed": 7420,
+      "size_exceeded": false,
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "05dad077d489ba066fabc864244cd7ebc325364789e1bd7bf2901a6b056142bc"
+    }
+  ],
+  "failure_code": "PRICE_CONTRACT_OR_QUOTA_REJECTED"
+}

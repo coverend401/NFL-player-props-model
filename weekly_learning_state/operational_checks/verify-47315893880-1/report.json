@@ -1,0 +1,131 @@
+{
+  "hosted": {
+    "app_frame_origin_matches": true,
+    "attempts": 1,
+    "browser_version": "158.0.8127.88",
+    "checked_at": "2026-12-04T10:27:46.351Z",
+    "code": "AUTHENTICATED_RELEASE_VERIFIED",
+    "credentials_submitted": true,
+    "deployed_commit": "30f061bfb9d1242ae292a0f2a5c111e363415eef",
+    "embedded_app": true,
+    "fixtures": 14,
+    "frontend": {
+      "cors_error": false,
+      "failed_resources": [
+        {
+          "code": "ERR_ABORTED",
+          "same_origin": false,
+          "type": "script"
+        }
+      ],
+      "mime_error": false,
+      "page_error_types": [],
+      "script_responses": [
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": false,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": false,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        }
+      ]
+    },
+    "host": "https://nfl-props-research.streamlit.app",
+    "http_status": 200,
+    "release_id": "weekly-week13-restore-20261203",
+    "schema": 1,
+    "selection_storage_in_app": "READ_AVAILABLE",
+    "stage": "complete",
+    "status": "PASS",
+    "workspaces": 9
+  },
+  "real_outcomes_accessed": false,
+  "real_selections_created": false,
+  "storage": {
+    "checked_at": "2026-12-04T10:27:11.369933+00:00",
+    "explicit_selection_pat": true,
+    "journal_history_unchanged": true,
+    "private_repository_verified": true,
+    "repository_matches_expected": true,
+    "selection_records_created": 0,
+    "settlement_records_created": 0,
+    "stale_sha_rejected": true,
+    "status": "PASS",
+    "successful_health_writes": 2,
+    "verified_readbacks": 4
+  },
+  "verified_source_commit": "30f061bfb9d1242ae292a0f2a5c111e363415eef"
+}

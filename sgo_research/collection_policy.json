@@ -1,0 +1,51 @@
+{
+  "version": "sgo-sustainable-v2-research-20261204",
+  "enabled": false,
+  "maximum_requests_per_rolling_60_seconds": 6,
+  "maximum_operating_objects": 2000,
+  "documented_amateur_objects": 2500,
+  "account_usage_response_minimum_objects": 1,
+  "maximum_automatic_retries": 0,
+  "metadata_page_limit": 8,
+  "maximum_price_events_per_call": 1,
+  "maximum_players_per_batch": 6,
+  "maximum_weekly_fixtures": 16,
+  "normal_windows": 2,
+  "normal_batches_per_fixture": 2,
+  "worst_windows": 3,
+  "worst_batches_per_fixture": 3,
+  "windows": "before fixture T-180, T-100 and T-75 minutes; actual execution must finish before T-60",
+  "cache_quote_reuse_seconds": 600,
+  "cache_catalogue_reuse_seconds": 86400,
+  "provider_account_observation_seconds": 30,
+  "monthly_budget_policy": "32-day conservative accounting plus provider usage, pending documented reset evidence; never reset historical counters",
+  "minimums": "Account, empty, failed, paginated and uncertain requests retain conservative reservations",
+  "failure_policy": "model-only forecast publication continues; no automatic halt recovery",
+  "activation_gates": [
+    "credential incident release conditions satisfied",
+    "halt-only CAS approved and verified",
+    "v2 ledger migration separately reviewed",
+    "actual active free account usage verified",
+    "retention terms acknowledged",
+    "single bounded live fixture test verified",
+    "serving compatibility certificate and scheduler amendment approved"
+  ],
+  "maximum_discovery_pages_per_window": 1,
+  "discovery_page_limit": "min(8, current eligible fixture count); one page, no automatic cursor follow-up",
+  "monthly_estimates": {
+    "cached_catalogue_legacy_scenario": {
+      "normal": 730,
+      "worst": 1530
+    },
+    "stateless_seven_kickoff_groups_five_weeks": {
+      "normal": 870,
+      "worst": 1785
+    },
+    "stateless_sixteen_distinct_kickoff_groups_five_weeks": {
+      "normal": 960,
+      "worst": 1920
+    },
+    "includes_existing_usage": false,
+    "hard_cap_overrides_planned_coverage": true
+  }
+}

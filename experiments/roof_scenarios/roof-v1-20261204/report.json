@@ -1,0 +1,435 @@
+{
+  "accumulator_reliability": "Unestablished; no joint model or genuine historical tickets",
+  "actual_roof_replay_max_absolute_error": 0.0,
+  "additional_limitation": "No explicit open-roof observations exist in the retained 2024-2025 retractable-venue cohort. This is an evidence limitation, not proof all real roofs were closed; no missing status was inferred.",
+  "commercial_returns": null,
+  "evaluation_observed_roof_counts": {
+    "closed": 2233
+  },
+  "historical_fixtures": 1087,
+  "historical_rows": 48926,
+  "independent_final_test": false,
+  "known_retractable_roof_counts_by_season": [
+    {
+      "n": 1394,
+      "roof": "closed",
+      "season": 2022
+    },
+    {
+      "n": 417,
+      "roof": "open",
+      "season": 2022
+    },
+    {
+      "n": 1442,
+      "roof": "closed",
+      "season": 2023
+    },
+    {
+      "n": 477,
+      "roof": "open",
+      "season": 2023
+    },
+    {
+      "n": 1909,
+      "roof": "closed",
+      "season": 2024
+    },
+    {
+      "n": 1942,
+      "roof": "closed",
+      "season": 2025
+    }
+  ],
+  "maximum_minimum_scenario_cell_n": 21,
+  "missing_folds": [
+    {
+      "market": "passing_yards",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2023
+    },
+    {
+      "market": "passing_attempts",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2023
+    },
+    {
+      "market": "completions",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2023
+    },
+    {
+      "market": "rushing_yards",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2023
+    },
+    {
+      "market": "rushing_attempts",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2023
+    },
+    {
+      "market": "qb_rushing_yards",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2023
+    },
+    {
+      "market": "qb_rushing_attempts",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2023
+    },
+    {
+      "market": "receiving_yards",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2023
+    },
+    {
+      "market": "receptions",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2023
+    },
+    {
+      "market": "passing_yards",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2024
+    },
+    {
+      "market": "passing_attempts",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2024
+    },
+    {
+      "market": "completions",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2024
+    },
+    {
+      "market": "rushing_yards",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2024
+    },
+    {
+      "market": "rushing_attempts",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2024
+    },
+    {
+      "market": "qb_rushing_yards",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2024
+    },
+    {
+      "market": "qb_rushing_attempts",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2024
+    },
+    {
+      "market": "passing_yards",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2025
+    },
+    {
+      "market": "passing_attempts",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2025
+    },
+    {
+      "market": "completions",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2025
+    },
+    {
+      "market": "rushing_yards",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2025
+    },
+    {
+      "market": "rushing_attempts",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2025
+    },
+    {
+      "market": "qb_rushing_yards",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2025
+    },
+    {
+      "market": "qb_rushing_attempts",
+      "reason": "fewer_than_100_prior_observed_games_per_roof",
+      "season": 2025
+    }
+  ],
+  "observed_condition_probability": {
+    "brier": 0.2099248060086692,
+    "calibration_gap": 0.018789097950630662,
+    "log_loss": 0.6096604834239943
+  },
+  "observed_retractable_roof_rows": 7581,
+  "paired_noninferiority": "Not identifiable against an abstaining unknown-roof baseline",
+  "point_metrics": [
+    {
+      "baseline_mae": 5.701420842636124,
+      "baseline_mean_roof_range": 0.35104118480295554,
+      "enhanced_bias": 0.22942601033274487,
+      "enhanced_mae": 5.441633741802823,
+      "enhanced_mean_roof_range": 0.0,
+      "market": "completions",
+      "n": 317,
+      "observed_roof": "closed"
+    },
+    {
+      "baseline_mae": 5.286643030964156,
+      "baseline_mean_roof_range": 0.49186960459532986,
+      "enhanced_bias": 0.2052768340767944,
+      "enhanced_mae": 5.622877343663593,
+      "enhanced_mean_roof_range": 0.0,
+      "market": "completions",
+      "n": 44,
+      "observed_roof": "open"
+    },
+    {
+      "baseline_mae": 8.032737181223698,
+      "baseline_mean_roof_range": 0.43855964756296145,
+      "enhanced_bias": 0.16136974772881413,
+      "enhanced_mae": 8.032737181223698,
+      "enhanced_mean_roof_range": 0.43855964756296145,
+      "market": "passing_attempts",
+      "n": 319,
+      "observed_roof": "closed"
+    },
+    {
+      "baseline_mae": 7.985909276232824,
+      "baseline_mean_roof_range": 0.9636012923605112,
+      "enhanced_bias": 1.9932878747936646,
+      "enhanced_mae": 7.985909276232824,
+      "enhanced_mean_roof_range": 0.9636012923605112,
+      "market": "passing_attempts",
+      "n": 44,
+      "observed_roof": "open"
+    },
+    {
+      "baseline_mae": 67.36144004397973,
+      "baseline_mean_roof_range": 0.9454474021966153,
+      "enhanced_bias": 2.945730478329354,
+      "enhanced_mae": 67.36144004397973,
+      "enhanced_mean_roof_range": 0.9454474021966153,
+      "market": "passing_yards",
+      "n": 317,
+      "observed_roof": "closed"
+    },
+    {
+      "baseline_mae": 58.607216877976846,
+      "baseline_mean_roof_range": 2.830681622474294,
+      "enhanced_bias": 6.847368067042755,
+      "enhanced_mae": 58.607216877976846,
+      "enhanced_mean_roof_range": 2.830681622474294,
+      "market": "passing_yards",
+      "n": 44,
+      "observed_roof": "open"
+    },
+    {
+      "baseline_mae": 1.7380932878965907,
+      "baseline_mean_roof_range": 0.0944915455161004,
+      "enhanced_bias": 0.11582038576594393,
+      "enhanced_mae": 1.7380932878965907,
+      "enhanced_mean_roof_range": 0.0944915455161004,
+      "market": "qb_rushing_attempts",
+      "n": 319,
+      "observed_roof": "closed"
+    },
+    {
+      "baseline_mae": 1.5073716713308933,
+      "baseline_mean_roof_range": 0.10007003763268087,
+      "enhanced_bias": -0.06424662788189331,
+      "enhanced_mae": 1.5073716713308933,
+      "enhanced_mean_roof_range": 0.10007003763268087,
+      "market": "qb_rushing_attempts",
+      "n": 44,
+      "observed_roof": "open"
+    },
+    {
+      "baseline_mae": 10.886239756296131,
+      "baseline_mean_roof_range": 0.6040764740631056,
+      "enhanced_bias": 0.4575332063312604,
+      "enhanced_mae": 10.886239756296131,
+      "enhanced_mean_roof_range": 0.6040764740631056,
+      "market": "qb_rushing_yards",
+      "n": 319,
+      "observed_roof": "closed"
+    },
+    {
+      "baseline_mae": 12.964317745181564,
+      "baseline_mean_roof_range": 0.8363078813769635,
+      "enhanced_bias": -2.673792867614924,
+      "enhanced_mae": 12.964317745181564,
+      "enhanced_mean_roof_range": 0.8363078813769635,
+      "market": "qb_rushing_yards",
+      "n": 44,
+      "observed_roof": "open"
+    },
+    {
+      "baseline_mae": 19.748744329906035,
+      "baseline_mean_roof_range": 1.6752333273544453,
+      "enhanced_bias": -6.553249857634964,
+      "enhanced_mae": 18.73675060830072,
+      "enhanced_mean_roof_range": 0.0,
+      "market": "receiving_yards",
+      "n": 1923,
+      "observed_roof": "closed"
+    },
+    {
+      "baseline_mae": 20.34274325369924,
+      "baseline_mean_roof_range": 1.8088660627082618,
+      "enhanced_bias": -7.3897281115065026,
+      "enhanced_mae": 19.920043238772323,
+      "enhanced_mean_roof_range": 0.0,
+      "market": "receiving_yards",
+      "n": 253,
+      "observed_roof": "open"
+    },
+    {
+      "baseline_mae": 1.500333663830238,
+      "baseline_mean_roof_range": 0.07756383655017812,
+      "enhanced_bias": -0.30412859985516794,
+      "enhanced_mae": 1.44552821072755,
+      "enhanced_mean_roof_range": 0.0,
+      "market": "receptions",
+      "n": 1928,
+      "observed_roof": "closed"
+    },
+    {
+      "baseline_mae": 1.623218904058441,
+      "baseline_mean_roof_range": 0.08271394182831598,
+      "enhanced_bias": -0.49862879974155144,
+      "enhanced_mae": 1.6235257069087758,
+      "enhanced_mean_roof_range": 0.0,
+      "market": "receptions",
+      "n": 255,
+      "observed_roof": "open"
+    },
+    {
+      "baseline_mae": 3.7775805131709626,
+      "baseline_mean_roof_range": 0.14891466690752317,
+      "enhanced_bias": -0.7017205216705729,
+      "enhanced_mae": 3.590221410048728,
+      "enhanced_mean_roof_range": 0.0,
+      "market": "rushing_attempts",
+      "n": 623,
+      "observed_roof": "closed"
+    },
+    {
+      "baseline_mae": 4.1098220017572284,
+      "baseline_mean_roof_range": 0.14621361525732446,
+      "enhanced_bias": -1.0414726022766836,
+      "enhanced_mae": 3.936062732654979,
+      "enhanced_mean_roof_range": 0.0,
+      "market": "rushing_attempts",
+      "n": 83,
+      "observed_roof": "open"
+    },
+    {
+      "baseline_mae": 22.527447791958824,
+      "baseline_mean_roof_range": 1.3153280363677653,
+      "enhanced_bias": -6.638372375050823,
+      "enhanced_mae": 20.997923196243306,
+      "enhanced_mean_roof_range": 0.0,
+      "market": "rushing_yards",
+      "n": 622,
+      "observed_roof": "closed"
+    },
+    {
+      "baseline_mae": 24.13340909376095,
+      "baseline_mean_roof_range": 1.3166864313181146,
+      "enhanced_bias": -6.031186756184293,
+      "enhanced_mae": 23.658520188145765,
+      "enhanced_mean_roof_range": 0.0,
+      "market": "rushing_yards",
+      "n": 83,
+      "observed_roof": "open"
+    }
+  ],
+  "probability_by_market": [
+    {
+      "market": "receiving_yards",
+      "n": 1116,
+      "selected": 0
+    },
+    {
+      "market": "receptions",
+      "n": 1117,
+      "selected": 0
+    }
+  ],
+  "probability_by_season_market_roof": [
+    {
+      "brier": 0.20376379332607417,
+      "calibration_gap": 0.042658452602323094,
+      "coverage90": 0.9386281588447654,
+      "market": "receiving_yards",
+      "mean_width90": 79.47472924187726,
+      "n": 554,
+      "roof": "closed",
+      "season": 2024
+    },
+    {
+      "brier": 0.21597453607938202,
+      "calibration_gap": 0.0014856175076245481,
+      "coverage90": 0.9693693693693693,
+      "market": "receptions",
+      "mean_width90": 6.54954954954955,
+      "n": 555,
+      "roof": "closed",
+      "season": 2024
+    },
+    {
+      "brier": 0.21277538782434277,
+      "calibration_gap": 0.029431109315114334,
+      "coverage90": 0.9270462633451957,
+      "market": "receiving_yards",
+      "mean_width90": 81.9288256227758,
+      "n": 562,
+      "roof": "closed",
+      "season": 2025
+    },
+    {
+      "brier": 0.2071731580665046,
+      "calibration_gap": 0.0017054658901165531,
+      "coverage90": 0.9679715302491103,
+      "market": "receptions",
+      "mean_width90": 6.355871886120997,
+      "n": 562,
+      "roof": "closed",
+      "season": 2025
+    }
+  ],
+  "probability_evaluation_n": 2233,
+  "promotion": "NOT_ELIGIBLE",
+  "reason": "No verified historical T-60 roof/quote vintages or independent prospective subset calibration; shadow challenger only",
+  "rejection_reasons": {
+    "conservative_probability_below_requirement": 2233,
+    "insufficient_scenario_calibration": 2233
+  },
+  "restriction_baseline_additional_selections": 0,
+  "restriction_baseline_hit_rate": null,
+  "selected_player_market_games": 0,
+  "top_picks": {
+    "fixtures": 0,
+    "hit_rate": null,
+    "joint_probability": null,
+    "median_week": null,
+    "n": 0,
+    "roi": null,
+    "weeks": 0,
+    "worst_week": null
+  },
+  "top_two": {
+    "fixtures": 0,
+    "hit_rate": null,
+    "joint_probability": null,
+    "median_week": null,
+    "n": 0,
+    "roi": null,
+    "weeks": 0,
+    "worst_week": null
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capture_tier": "genuine_predecision_shadow_capture",
+  "code_sha256": "6bacad72604625d4822dcccc48826109bdfb1fe36762558a7b37cfcf93407aeb",
+  "frozen_at": "2026-12-04T11:37:26.557458+00:00",
+  "game_kickoffs": {
+    "2026_13_DET_ATL": "2026-12-06T18:00:00+00:00",
+    "2026_13_PHI_ARI": "2026-12-06T21:05:00+00:00"
+  },
+  "methodology": "paired points only; no fabricated quotes or selection records",
+  "policy": {
+    "accumulator": "no joint probability or EV; report candidate overlap and Frechet bounds only",
+    "cluster_bootstrap_replicates": 500,
+    "cluster_bootstrap_seed": 4100,
+    "final_period": "2026 week 11 onward is not read for historical outcomes",
+    "folds": "annual point replicas trained before evaluation year; probability laws and reliability cells fit only earlier OOF seasons; evaluate 2023-2025",
+    "historical_seasons": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "hypothetical_thresholds": "floor(mean(open_mu,closed_mu)+prior_OOF_residual_quantile)+0.5; quantiles 0.2,0.5,0.8; never bookmaker quotes",
+    "implementation_note": "Game-cluster safeguard added after initial all-zero eligibility diagnostic; selection thresholds unchanged; this remains inspected retrospective research, not an untouched preregistered trial",
+    "independence": "previously inspected historical data; no fresh independent final test; no causal counterfactual roof claim",
+    "maximum_cell_calibration_gap": 0.05,
+    "maximum_relative_interval_width": 3.0,
+    "maximum_scenario_probability_difference": 0.05,
+    "minimum_cell_player_games": 100,
+    "minimum_cell_weeks": 8,
+    "minimum_conservative_probability": 0.5,
+    "minimum_evaluation_player_games": 100,
+    "minimum_evaluation_weeks": 8,
+    "noninferiority_margin_hit_rate": 0.02,
+    "probability_band_width": 0.1,
+    "promotion": "owner approval, verified pre-decision provenance, genuine quote evidence, independent prospective subset calibration and no material reliability regression required; this study cannot activate",
+    "status": "preregistered_shadow_only_no_promotion",
+    "top_picks_count": 12,
+    "top_two_per_game": 2,
+    "uncertainty": "Minimum of predicted p, two one-sided 97.5% Wilson bounds and game-cluster bootstrap 2.5% lower bounds; no validated joint or full model uncertainty claim",
+    "version": "roof-v1-20261204"
+  },
+  "release_id": "weekly-routine-47318273888-1",
+  "slate_sha256": "85a69669d3058bc2cffb900272f07eee81d715b8e377f599ad854d8b47e57a2a",
+  "source_manifest_sha256": "c43409c51299395e949836d1302c257eaf247c96dda89afff5f4fc99b365fe6e"
+}

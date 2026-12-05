@@ -1,0 +1,19 @@
+{
+  "main_commit": "ad6b545e2a0e132d336806aa56a99fbee0e9cd04",
+  "package_mismatches": [
+    {
+      "expected": "2026.10.23",
+      "installed": "2026.11.20",
+      "package": "certifi"
+    }
+  ],
+  "package_pins_checked": 69,
+  "production_hosted_verified": false,
+  "production_models_changed": false,
+  "production_release": "stage1a-20261113-py314-arrow24-r2",
+  "protected_production_files_changed": [],
+  "remaining_owner_decision": "Explicitly approve the one-file research scheduler registration despite the documented unchanged production compatibility baseline, or separately authorise coordinated production serving recertification. Original training/model validation is unchanged.",
+  "research_weekly_release": "weekly-week13-restore-20261203",
+  "scheduler_main_change_made": false,
+  "scope": "Exact main contract against the reported and locally validated Cloud runtime; not authenticated production-host acceptance"
+}

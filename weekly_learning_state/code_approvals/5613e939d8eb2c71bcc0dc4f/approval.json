@@ -1,0 +1,11 @@
+{
+  "basis": "Exact source fingerprint of this green merge-tested tree; not an untested ancestor",
+  "checks": {
+    "cycle": "success",
+    "regression (3.12)": "success",
+    "regression (3.14)": "success",
+    "verify_storage_host": "skipped"
+  },
+  "fingerprint": "5613e939d8eb2c71bcc0dc4feaa36c4ce1478fde7a08bb095f7f7ab85b4530ac",
+  "revision": "ece43cc443a1941e2cac637fb7619a80404452d6"
+}

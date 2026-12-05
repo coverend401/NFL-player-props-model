@@ -1,0 +1,155 @@
+{
+  "fixture": "2026_13_GB_NO",
+  "requests": [
+    {
+      "path": "/account/usage",
+      "response_bytes_observed": 645,
+      "size_exceeded": false,
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "b7211c424acabb1c5379b8deb15aa3c4ab64f0308d655e81d2863a625316e4dd"
+    },
+    {
+      "path": "/events",
+      "response_bytes_observed": 17226,
+      "size_exceeded": false,
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "77f51eaf00edc57395ba0a86ae2cf38c42cf129cc87bc26f754f040147d825ac"
+    },
+    {
+      "path": "/account/usage",
+      "response_bytes_observed": 645,
+      "size_exceeded": false,
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "454ae31cf322e5d441249cc4528e88d08167e9772dcf84f41951aecbf68c0839"
+    },
+    {
+      "path": "/events",
+      "response_bytes_observed": 16162,
+      "size_exceeded": false,
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "c47d7d9cdcce4984b5fecdf7e679b61f4a532291c3773db095950581802686ec"
+    },
+    {
+      "path": "/account/usage",
+      "response_bytes_observed": 645,
+      "size_exceeded": false,
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "9a2048ed260518643d6051d0748c392aa7c3cdde33694b43688129d2f101718e"
+    }
+  ],
+  "coverage": [
+    {
+      "position": "QB",
+      "quote_rows": 22,
+      "normalisation_issues": 0,
+      "markets_by_book": {
+        "fanduel": [
+          "Completions",
+          "Passing Attempts",
+          "Passing Yards",
+          "QB Rushing Yards"
+        ],
+        "draftkings": [
+          "Completions",
+          "Passing Attempts",
+          "Passing Yards",
+          "QB Rushing Yards"
+        ],
+        "betmgm": [
+          "Completions",
+          "Passing Attempts",
+          "Passing Yards",
+          "QB Rushing Yards"
+        ]
+      },
+      "matching_statuses": [
+        "UK_bookmaker_variant_unverified; settlement_rules_unverified",
+        "missing_same_line_opposite_side; UK_bookmaker_variant_unverified; settlement_rules_unverified"
+      ],
+      "probability_rows": 22,
+      "paired_usable_rows": 20,
+      "next_cursor_not_followed": true
+    },
+    {
+      "position": "RB",
+      "quote_rows": 23,
+      "normalisation_issues": 0,
+      "markets_by_book": {
+        "fanduel": [
+          "Receiving Yards",
+          "Receptions",
+          "Rushing Attempts",
+          "Rushing Yards"
+        ],
+        "draftkings": [
+          "Receiving Yards",
+          "Receptions",
+          "Rushing Attempts",
+          "Rushing Yards"
+        ],
+        "betmgm": [
+          "Receiving Yards",
+          "Receptions",
+          "Rushing Attempts",
+          "Rushing Yards"
+        ]
+      },
+      "matching_statuses": [
+        "UK_bookmaker_variant_unverified; settlement_rules_unverified",
+        "missing_same_line_opposite_side; UK_bookmaker_variant_unverified; settlement_rules_unverified"
+      ],
+      "probability_rows": 23,
+      "paired_usable_rows": 22,
+      "next_cursor_not_followed": true
+    }
+  ],
+  "final_limits": {
+    "per-minute": {
+      "max_entities": "unlimited",
+      "used_entities": null,
+      "max_requests": 10,
+      "used_requests": 2,
+      "end": null
+    },
+    "per-hour": {
+      "max_entities": 250000,
+      "used_entities": 5,
+      "max_requests": 50000,
+      "used_requests": 5,
+      "end": null
+    },
+    "per-day": {
+      "max_entities": 3000000,
+      "used_entities": 5,
+      "max_requests": 500000,
+      "used_requests": 5,
+      "end": null
+    },
+    "per-month": {
+      "max_entities": 2500,
+      "used_entities": 30,
+      "max_requests": "unlimited",
+      "used_requests": null,
+      "end": null
+    }
+  },
+  "ledger_after": {
+    "historical_objects": 81,
+    "historical_records": 11,
+    "diagnostic_attempts": 12,
+    "diagnostic_reserved_objects": 12,
+    "original_halt": "manual_review_required",
+    "permit_status": "completed",
+    "original_incident_resolved": false
+  }
+}

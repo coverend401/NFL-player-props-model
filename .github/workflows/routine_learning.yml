@@ -1,0 +1,160 @@
+name: Routine research operation
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [refresh, availability]
+        default: refresh
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        default: refresh
+    secrets:
+      NFL_SELECTION_GITHUB_REPOSITORY:
+        required: false
+      NFL_SELECTION_GITHUB_TOKEN:
+        required: false
+      NFL_RESEARCH_APP_PASSWORD:
+        required: false
+permissions:
+  contents: read
+  checks: read
+concurrency:
+  group: nfl-research-routine-publication
+  cancel-in-progress: false
+jobs:
+  routine:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      checks: read
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      RESEARCH_BRANCH: research-serving
+      GH_TOKEN: ${{ github.token }}
+      NFL_HOST_VERIFICATION_CONFIGURED: ${{ secrets.NFL_RESEARCH_APP_PASSWORD != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research-serving
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install the approved original generation runtime
+        run: python -m pip install -r requirements.txt
+      - name: Require approved operational code before refresh
+        run: python -c 'from weekly_learning.code_trust import approved_code; from weekly_learning.store import ROOT,Store; approved_code(Store(ROOT/"weekly_learning_state"))'
+      - name: Prepare admitted results and the next forecast
+        env:
+          NFL_SELECTION_GITHUB_REPOSITORY: ${{ secrets.NFL_SELECTION_GITHUB_REPOSITORY }}
+          NFL_SELECTION_GITHUB_TOKEN: ${{ secrets.NFL_SELECTION_GITHUB_TOKEN }}
+        id: prepare
+        if: inputs.mode != 'availability'
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "$RESEARCH_BRANCH"
+          test "$RESEARCH_BRANCH" != main
+          python -m weekly_learning.routine prepare --id "routine-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Install and verify the Cloud serving runtime
+        if: always()
+        run: |
+          python -m pip install -r research_runtime_profiles/week11-certifi-20261120-v1/requirements.lock
+          python -m pip check
+      - name: Refresh public availability evidence only
+        if: inputs.mode == 'availability'
+        run: python -m weekly_learning.routine availability --id "availability-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Publish only the validated routine release
+        env:
+          NFL_SELECTION_GITHUB_REPOSITORY: ${{ secrets.NFL_SELECTION_GITHUB_REPOSITORY }}
+          NFL_SELECTION_GITHUB_TOKEN: ${{ secrets.NFL_SELECTION_GITHUB_TOKEN }}
+        if: inputs.mode != 'availability'
+        run: python -m weekly_learning.routine publish --id "routine-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Persist only authorised research state
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "$RESEARCH_BRANCH"
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          from weekly_learning.admission import validate_receipt
+          root=Path('weekly_learning_state')
+          paths=[str(p) for p in root.iterdir() if p.name not in {'sources','builds'} and not p.name.startswith('.') and not p.name.endswith('.lock')]
+          policy=json.loads(Path('weekly_learning/policy.json').read_text())
+          for source in (root/'sources').glob('*'):
+              receipt=source/'operational_admission.json'
+              if receipt.exists():
+                  try: validate_receipt(Path.cwd(),receipt,policy)
+                  except (OSError,ValueError,KeyError,TypeError): continue
+                  paths.append(str(source))
+          paths += [str(p) for p in Path('research_inference_releases').glob('weekly-*')]
+          paths += [str(p) for p in Path('research_runtime_profiles').glob('routine-*')]
+          # Never persist partial pointers, even if an earlier publication stage failed.
+          if Path('research_weekly_serving_active.json').exists():
+              from research_platform.weekly_serving import selected
+              assert selected() is not None
+          if Path('research_weekly_serving_active.json').exists():paths.append('research_weekly_serving_active.json')
+          if paths:subprocess.run(['git','add','--',*paths],check=True)
+          PY
+          if git diff --cached --quiet; then exit 0; fi
+          python - <<'PY'
+          import subprocess
+          names=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+          assert all(n.startswith(('weekly_learning_state/','research_inference_releases/weekly-','research_runtime_profiles/routine-')) or n=='research_weekly_serving_active.json' for n in names)
+          PY
+          git config user.name 'NFL routine research publication'
+          git config user.email 'research-learning@users.noreply.github.com'
+          git commit -m 'Publish validated routine research state'
+          # Both existing research refs must advance together; a divergent or
+          # concurrent ref rejects the entire push. Never force or write main.
+          git push --atomic origin "HEAD:refs/heads/$RESEARCH_BRANCH" HEAD:refs/heads/sportsgameodds-free-feasibility
+      - name: Prepare the pinned free hosted verifier without app credentials
+        if: success() && inputs.mode != 'availability' && env.NFL_HOST_VERIFICATION_CONFIGURED == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/nfl-host-verifier" "$RUNNER_TEMP/nfl-npm-cache"
+          npm install --cache "$RUNNER_TEMP/nfl-npm-cache" --prefix "$RUNNER_TEMP/nfl-host-verifier" --no-audit --no-fund --ignore-scripts playwright@1.57.0
+          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          if [ -n "$browser" ]; then
+            case "$browser" in /usr/bin/google-chrome|/usr/bin/google-chrome-stable|/usr/bin/chromium) ;; *) exit 1 ;; esac
+            echo "NFL_RESEARCH_BROWSER_EXECUTABLE=$browser" >> "$GITHUB_ENV"
+            echo 'Using the existing free runner browser; no system packages installed.'
+          else
+            "$RUNNER_TEMP/nfl-host-verifier/node_modules/.bin/playwright" install chromium
+          fi
+      - name: Verify the authenticated research deployment with bounded retry
+        if: success() && inputs.mode != 'availability'
+        env:
+          NFL_RESEARCH_APP_PASSWORD: ${{ secrets.NFL_RESEARCH_APP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/research-host-verification.json"
+          if [ -n "$NFL_RESEARCH_APP_PASSWORD" ]; then
+            export NFL_PLAYWRIGHT_ROOT="$RUNNER_TEMP/nfl-host-verifier/node_modules/playwright"
+            node scripts/verify_hosted_research.cjs "$report" || true
+          else
+            python - <<'PY'
+          import json,os
+          from datetime import UTC,datetime
+          from pathlib import Path
+          p=json.loads(Path('weekly_learning_state/selected_research.json').read_text())
+          Path(os.environ['RUNNER_TEMP'],'research-host-verification.json').write_text(json.dumps({'host':'https://nfl-props-research.streamlit.app','release_id':p['release_id'],'status':'UNVERIFIED','code':'PASSWORD_NOT_CONFIGURED','attempts':0,'checked_at':datetime.now(UTC).isoformat()}))
+          PY
+          fi
+          python -m weekly_learning.host_status "$report" "host-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git add weekly_learning_state/deployment_verifications
+          git add weekly_learning_state/audit research_weekly_serving_active.json weekly_learning_state/selected_research.json
+          if [ -d weekly_learning_state/automatic_recoveries ]; then git add weekly_learning_state/automatic_recoveries; fi
+          git commit -m 'Record safe hosted research acceptance status'
+          git push --atomic origin "HEAD:refs/heads/$RESEARCH_BRANCH" HEAD:refs/heads/sportsgameodds-free-feasibility
+          python - "$report" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          print('Hosted deployment status:',r['status'],r['code'])
+          if r['status']=='FAIL':raise SystemExit('Hosted acceptance failed; rollback is preserved, no automatic model promotion')
+          PY
