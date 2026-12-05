@@ -19,6 +19,14 @@ on:
     - cron: '0 7 * * 0'
     - cron: '35 16 * * 0'
     - cron: '35 19 * * 0'
+    - cron: '20 15 * * 0'
+    - cron: '25 18 * * 0'
+    - cron: '40 22 * * 0'
+    - cron: '50 23 * * 0'
+    - cron: '35 22 * * 1'
+    - cron: '30 22 * * 4'
+    - cron: '45 11 * * 0'
+    - cron: '0 13 * * 0'
 permissions:
   contents: write
   checks: read
@@ -26,8 +34,17 @@ jobs:
   research:
     uses: coverend401/NFL-player-props-model/.github/workflows/routine_learning.yml@8948aa4c41997a4d6c527155d29be0be1a6e6f6c
     with:
-      mode: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (contains(fromJSON('["0 16 * * 3","0 14 * * 6","35 16 * * 0","35 19 * * 0","35 23 * * 1","35 23 * * 4"]'), github.event.schedule) && 'availability' || 'refresh') }}
+      mode: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (contains(fromJSON('["0 16 * * 3","0 14 * * 6","35 16 * * 0","35 19 * * 0","35 23 * * 1","35 23 * * 4","20 15 * * 0","25 18 * * 0","40 22 * * 0","50 23 * * 0","35 22 * * 1","30 22 * * 4","45 11 * * 0","0 13 * * 0"]'), github.event.schedule) && 'availability' || 'refresh') }}
     secrets:
       NFL_SELECTION_GITHUB_REPOSITORY: ${{ secrets.NFL_SELECTION_GITHUB_REPOSITORY }}
       NFL_SELECTION_GITHUB_TOKEN: ${{ secrets.NFL_SELECTION_GITHUB_TOKEN }}
       NFL_RESEARCH_APP_PASSWORD: ${{ secrets.NFL_RESEARCH_APP_PASSWORD }}
+  bookmaker:
+    needs: research
+    if: needs.research.result == 'success' && vars.NFL_BOOKMAKER_COLLECTION_ENABLED == 'true'
+    uses: coverend401/NFL-player-props-model/.github/workflows/bookmaker_research.yml@eea1b9830cc51714c36314a7d0587d311b37157b
+    secrets:
+      SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+      SGO_GITHUB_QUOTA_TOKEN: ${{ secrets.SGO_GITHUB_QUOTA_TOKEN }}
+      NFL_SELECTION_GITHUB_REPOSITORY: ${{ secrets.NFL_SELECTION_GITHUB_REPOSITORY }}
+      NFL_SELECTION_GITHUB_TOKEN: ${{ secrets.NFL_SELECTION_GITHUB_TOKEN }}
