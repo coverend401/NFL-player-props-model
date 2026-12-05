@@ -1,0 +1,10 @@
+{
+  "checks": {
+    "cycle": "success",
+    "regression (3.12)": "success",
+    "regression (3.14)": "success",
+    "verify_storage_host": "skipped"
+  },
+  "fingerprint": "cb05d12f3fe415544ecbedcb2d4b78c187b8cf214ed00fc5782aa6ced0e95447",
+  "revision": "eea1b9830cc51714c36314a7d0587d311b37157b"
+}
