@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-12-04T21:19:37.081354+00:00",
+  "full_python312": {
+    "passed": true,
+    "tests": 693,
+    "skipped": 60
+  },
+  "full_python314": {
+    "passed": true,
+    "tests": 693,
+    "skipped": 11
+  },
+  "final_focused_python314": {
+    "passed": true,
+    "tests": 56,
+    "skipped": 0
+  },
+  "final_focused_python312": {
+    "passed": true,
+    "tests": 56,
+    "skipped": 1
+  },
+  "local_cloud_runtime_real_entrypoint": {
+    "passed": true,
+    "complete_rows": 592,
+    "fixtures": 13,
+    "workspaces": 9,
+    "provider_calls": 0
+  },
+  "actual_quote_replay": {
+    "benchmark_groups": 8,
+    "probability_rows": 45,
+    "paired_rows": 42,
+    "point_or_probability_model_changed": false
+  },
+  "new_code_deployed": false,
+  "routine_cutover_executed": false,
+  "selections_created": 0,
+  "settlements_created": 0,
+  "roof_probability_shadows_preserved": 172,
+  "full_suite_scope": "Full runs precede final focused cutover/budget cases; final-head complete coverage runs in GitHub CI"
+}

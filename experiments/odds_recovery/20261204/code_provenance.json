@@ -1,0 +1,16 @@
+{
+  "prior_checkpoint": "dd44994",
+  "controlled_diagnostic_authority": "owner-existing-key-controlled-diagnostic-20261204",
+  "original_reviewed_quota_state_sha256": "10cd887070fa2f2c8f1316b121e28f09a72430015025aad9be844370569a10f7",
+  "files": {
+    "sgo_research/controlled_recovery.py": "3a7ddda7be6bad51be9af615c17d6ad42ce8fd79cf52477143bc9a2417de141b",
+    "sgo_research/secure_transport.py": "18625b2b1f1e066e0ebf4e2396821a1f3dc07a5f5a1a9fec7519eca78520cc00",
+    "sgo_research/sustainable_budget.py": "e4afebb399e00097e651f3b7bb0ee9bcb31fd0c4d7cfc50421ad82c71b2b9830",
+    "sgo_research/sustainable_collection.py": "a22dc371aa65fe18d7a0f7aeb81f313b0eeee607cb0bd1744b6e8623ad5e102e",
+    "sgo_research/analysis.py": "0a2c56becbe660a74935ca05ddda7903a67c7865efcc2bb978245ab00376960f",
+    "sgo_research/automated.py": "288471e640a60c10e912b52da5b24d28182aa99170f9dd98982d0e82545dee10",
+    "sgo_research/collection_policy.json": "45c80de7d8f3f7436770d4c89254daea9313aad1358c006dc68eb1a35a06925c",
+    "sgo_research/settlement_rules.json": "58f7fd638837c252755ddf4b21eac1f66d5a7e90ca8a82d68d6472804439ee17",
+    ".github/workflows/bookmaker_research.yml": "c58a5ed852e61f783f33d9f73211424a798fb17792219cc0ab0aa8d04e55621c"
+  }
+}

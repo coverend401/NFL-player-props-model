@@ -319,7 +319,7 @@ def comparisons(
                 if q["side"] == "Under"
                 else other["provider_updated_at"]
             )
-            if other["main_line"] is not True:
+            if other["main_line"] is not True and not other["primary_scope_verified"]:
                 reasons.append("opposite_side_main_line_unverified")
             row["over_odds"] = (
                 q["decimal_odds"] if q["side"] == "Over" else other["decimal_odds"]
@@ -335,7 +335,7 @@ def comparisons(
                     reasons.append("opposite_side_stale_or_invalid")
             except Unavailable:
                 reasons.append("opposite_side_timestamp_missing")
-        if q["main_line"] is not True:
+        if q["main_line"] is not True and not q["primary_scope_verified"]:
             reasons.append("main_line_unverified")
         evidence = book_evidence.get(q["bookmaker"], {})
         if evidence.get("jurisdiction") != "UK" or not evidence.get("evidence_ref"):

@@ -1,0 +1,17 @@
+{
+  "baseline_commit": "99bdfdf408a8f624d1d748fef963761a07067074",
+  "capture_manifest_sha256": "87f1077258039f0191a8fd470cafae32236a6925c82b86110856934e2b2f2ca1",
+  "files": {
+    "roof_research/__init__.py": "3e840c2c58ad256fc268aeb80917a820cb229daca07e40e0f5cd683597a14f77",
+    "roof_research/challengers.py": "c932bab95aaad7696bee4dfad23c8eac474360de900091b12cb347336ba2dc59",
+    "roof_research/engine.py": "3a0ca62d111049dda119bd771e6abe4f9e00b8ee93fbb720fc006de164df3449",
+    "roof_research/experiment.py": "d371ce3528fb77099aca695228c9f3cb45d288948e25067c27693c791171b3ba",
+    "roof_research/integration.py": "05440c1d4a0ff124be4fab61b49b8d5c510d2ee6148e88ab31b8afa39c779aa9",
+    "roof_research/learning.py": "6bacad72604625d4822dcccc48826109bdfb1fe36762558a7b37cfcf93407aeb",
+    "roof_research/private.py": "2b8418b667401304e424e7367bd3b282c2d1e81c8b38753e7faaa0d4928c5486",
+    "roof_research/protocol.json": "ac35c3c6707a1a0f4b8aa4c17c02f84dee2c66f688ffea6f34e7133f1c0e3fcb",
+    "roof_research/replay.py": "ba5b479db6630a337231ebbe01dd78dcc5d8db0a6f8b6e32d777dc59b9bdd3e4",
+    "roof_research/ui.py": "e3afe8f0f48bcf79f0e819b9e03f3776277c394651a856ea4a501e1bf581c702"
+  },
+  "separate_branch": "research/roof-scenario-challenger-20261204"
+}

@@ -1,0 +1,5 @@
+{
+  "change": "Additional interval/season diagnostics and game-cluster uncertainty safeguard; no selection threshold changes",
+  "code_sha256": "919835cf48b112a0a4f23b11785542104008b0db677463333412807342ab450d",
+  "protocol_sha256": "ac35c3c6707a1a0f4b8aa4c17c02f84dee2c66f688ffea6f34e7133f1c0e3fcb"
+}
