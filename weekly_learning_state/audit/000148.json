@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-05T09:07:30.155510+00:00",
+  "details": {
+    "id": "odds-cutover-20261205",
+    "kind": "audit_imports",
+    "manifest_sha256": "f376b8b604f8a26c23b8a55f24c4fc7d936359e42eb8d92c2bc8697c58ef70d4"
+  },
+  "previous_sha256": "5b36d7f816c85a1ad6e8a27a13b5d900a04b7cdadd467bec59fd51dc4f504d32"
+}
