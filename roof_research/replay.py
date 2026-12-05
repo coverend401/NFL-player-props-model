@@ -14,6 +14,26 @@ from weekly_learning.store import ROOT, sha
 KEYS = ["game_id", "player_id", "market"]
 
 
+def verify_files(directory, records):
+    """Verify both legacy checksum maps and routine-v2 checksum/size records."""
+    directory = Path(directory)
+    for name, record in records.items():
+        digest = record.get("sha256") if isinstance(record, dict) else record
+        path = directory / name
+        if (
+            Path(name).name != name
+            or path.is_symlink()
+            or not isinstance(digest, str)
+            or sha(path) != digest
+            or isinstance(record, dict)
+            and (
+                type(record.get("bytes")) is not int
+                or path.stat().st_size != record["bytes"]
+            )
+        ):
+            raise ValueError("Frozen inference input integrity mismatch")
+
+
 def replay(directory, profile):
     directory, profile = Path(directory), Path(profile)
     m = json.loads((directory / "manifest.json").read_text())
@@ -22,9 +42,7 @@ def replay(directory, profile):
         raise ValueError("All nine model provenance records are required")
     if sha(parent / "manifest.json") != m["model_parent"]["manifest_sha256"]:
         raise ValueError("Original model manifest changed")
-    for name, digest in m["files"].items():
-        if Path(name).name != name or sha(directory / name) != digest:
-            raise ValueError("Frozen inference input integrity mismatch")
+    verify_files(directory, m["files"])
     for market, proof in m["models"].items():
         if sha(parent / "data" / f"model_{market}.joblib") != proof["sha256"]:
             raise ValueError("Frozen model hash mismatch")
