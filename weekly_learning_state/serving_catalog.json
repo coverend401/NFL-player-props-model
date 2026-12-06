@@ -38,6 +38,25 @@
         "verified": true
       }
     },
+    "research_runtime_profiles/routine-weekly-routine-47671467546-1": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "da388e4a4b84761d4d5255a5ca85f8d1d23a2efe4113c8ccfcc30d92ed9d037c",
+      "code_revision": "ece43cc443a1941e2cac637fb7619a80404452d6",
+      "manifest_sha256": "5985608f354bf6d4bd7908dfbf408759d84dd338bd07f9b9ecc490768cfa9c36",
+      "path": "research_inference_releases/weekly-routine-47671467546-1",
+      "profile": "research_runtime_profiles/routine-weekly-routine-47671467546-1",
+      "published_at": "2026-12-06T16:14:21.711846+00:00",
+      "release_id": "weekly-routine-47671467546-1",
+      "storage": {
+        "checked_at": "2026-12-06T16:14:19.982469+00:00",
+        "conditional_write": true,
+        "mode": "quoted_research_enabled",
+        "private": true,
+        "read_backs": 2,
+        "selection_records_created": 0,
+        "verified": true
+      }
+    },
     "research_runtime_profiles/routine-weekly-routine-initial-20261127": {
       "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
       "certificate_sha256": "9dd9404d7fb7eb8decdbf7cd606adb7d77c4ab15b05396806540dbbbcd83dd44",
