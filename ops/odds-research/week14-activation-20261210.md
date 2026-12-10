@@ -30,14 +30,17 @@ and 26 reserved objects (eight metadata + ten account + eight price objects),
 including the final account observation; actual requests may be fewer. This
 manual bounded partial coverage is not asserted to cover the whole slate.
 Routine scheduled windows retain T−180 through T−60 and existing deduplication.
-The policy enabled switch implements the existing owner approval. Inspection of
-main at 330eb9f shows its pinned 8948aa4 routine wrapper has no bookmaker job and
-receives no provider/quota secrets. Routine bookmaker collection therefore remains
-unregistered, despite the enabled repository variable. An isolated proposal must
-add the optional reviewed bookmaker job and its four protected secret mappings;
-the owner explicitly prohibits further main/scheduler edits without approval.
-No scheduler pin or main edit is included here. The manual research dispatch
-verifies current credentials without changing that registration.
+The policy enabled switch implements the existing owner approval. A direct fetch
+of remote main at 330eb9f confirms its previously approved second bookmaker job
+already pins eea1b9830cc51714c36314a7d0587d311b37157b, maps the four protected
+secrets and includes the approved additional pre-match availability triggers.
+The initial missing-registration diagnosis used a stale origin/main tracking ref
+(b63572d); it was incorrect and is superseded by this verified remote-file check.
+No main edit, scheduler amendment or new registration approval is required.
+The immutable pinned bookmaker wrapper checks out the current research-serving
+code and requires its green code fingerprint before execution. Private selection
+storage and model publication remain independent of missing bookmaker rules.
+
 
 Original model hashes, forecasts, original-runtime numerical replay and Cloud
 numerical replay must remain identical. Updated UI provenance is certified by
