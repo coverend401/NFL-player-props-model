@@ -1,0 +1,9 @@
+{
+  "attempts": 2,
+  "checked_at": "2026-12-10T16:13:04.452Z",
+  "code": "HOST_RENDER_TIMEOUT",
+  "host": "https://nfl-props-research.streamlit.app",
+  "release_id": "weekly-routine-48588037880-1",
+  "selected_manifest_sha256": "63042a2e0a221774fcda8971464ecc38e305403543c24388f8ff25350f4d7b0a",
+  "status": "FAIL"
+}
