@@ -192,9 +192,15 @@ jobs:
           python - <<'PYVERIFY'
           from research_platform.weekly_serving import selected
           frame,fixtures,release=selected()
-          assert release['fixture_slate']==dict(release['fixture_slate'],season=2026,week=13)
-          assert len(frame)==649 and len(fixtures)==14
-          print('Week 13 admission PASS: 649 complete serving rows, all 14 fixture records; no outcomes fetched or selections settled')
+          import json
+          from pathlib import Path
+          pointer=json.loads(Path('research_weekly_serving_active.json').read_text())
+          certificate=json.loads((Path(pointer['profile'])/'certificate.json').read_text())
+          assert release['release_id']==certificate['release_id']==pointer['release_id']
+          assert len(frame)==certificate['checks']['selection_rows']
+          assert len(fixtures)==certificate['checks']['inference']['fixtures']
+          assert frame.game_id.nunique()==certificate['checks']['complete_fixtures']
+          print('Current certified slate admission PASS; no outcomes fetched or selections fabricated')
           PYVERIFY
       - name: Install pinned browser without app credentials
         if: always()

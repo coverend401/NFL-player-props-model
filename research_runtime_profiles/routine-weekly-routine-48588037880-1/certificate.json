@@ -445,8 +445,8 @@
     "research_platform/startup_diagnostics.py": "bf2244767c4547d048f6002788b35b5a834c5cdbf344ec54b8038e24215674ec",
     "research_platform/startup_events.py": "cb74132512d30ad24b08405a4ebec324078674e7c0038e6339bc85729d3a0edb",
     "research_platform/weekly_frame.py": "5f927d89acf32c7b9d82359a01f5d1bdf28fc2a4a9c58c64069e035d471802bf",
-    "research_platform/weekly_serving.py": "519b2b60e88d5ed2c83c06b5910088c8295f9ed485141d8816c05d081721ab97",
-    "research_platform/weekly_ui.py": "f5f28de3dc46cace171f9ade799771cfb2778e83d338ae53d7322cf4e25e096b",
+    "research_platform/weekly_serving.py": "b677c54ea0689ed24154e73a761bdc61591ef84430e08480fe0629b96c72b6e7",
+    "research_platform/weekly_ui.py": "9eee36aee8a4e98a12f5cb5f96695211b39d4bc7f9a766a4f42b6cebdb8dbad6",
     "research_runtime_profiles/routine-weekly-routine-48588037880-1/authority.json": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
     "research_runtime_profiles/routine-weekly-routine-48588037880-1/baseline.json": "d62409764d55bec6a9fb5d3a1c1660479a29731f4178b9ceeca548a404b6ad6d",
     "research_runtime_profiles/routine-weekly-routine-48588037880-1/fixture_verification.json": "756f520a3d15256887491a490131b002e3c80396431ed69a7b2b0a3a1de59fa2",
@@ -495,6 +495,11 @@
     "selection_learning/store.py": "ba3fbd266b7539b289b5ed8911de32867d7cb68a57e521e8d0300908f62d70f2",
     "selection_learning/tickets.py": "f779f0c2e54cf2b416a40c815031217d9d192d07914f59f6375ccba8562ca081",
     "selection_learning/ui.py": "7621af50060cb46cc77874b62684300e8eced8568a2a63dc742f4663556af42a",
+    "sgo_research/analysis.py": "0a2c56becbe660a74935ca05ddda7903a67c7865efcc2bb978245ab00376960f",
+    "sgo_research/client.py": "0ece77b4dfd56d1648232c3e1a3984f496706b633fa8a3ad3d649d7fd5c94323",
+    "sgo_research/contracts.py": "1aa6793b577493ac52c358bf991c57c1ddd9e5d0670fe276a5eb588d4d70e985",
+    "sgo_research/quote_cache.py": "0610baefe0436613c55e0f74477f73e477eb75a7d0c9f26df160155b7be5f4f6",
+    "sgo_research/quote_ui.py": "3aac6943d2d7f4215d38d4fa9d2c9d1337d364f908d8ba464e3b3719bf5832bc",
     "weekly_learning/admission.py": "925f0314dd24bc9e4ee61f1b7317fa8c325c2b43137b70d2e068500e7571b8df",
     "weekly_learning/authority.py": "b0c3a3d7cd8c71cf65a5303001b9fac16a7b2c45f5f5d5d7e22ecf8cc826c034",
     "weekly_learning/build_release.py": "31d0feee5024e5b87a2f3974d8f4ea217bb7f1ef3d3843e839f838350e6cd181",
@@ -807,5 +812,5 @@
   },
   "schema": 2,
   "status": "passed",
-  "validated_at": "2026-12-10T16:09:07.970648+00:00"
+  "validated_at": "2026-12-10T16:19:38.720162+00:00"
 }
