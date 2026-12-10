@@ -145,6 +145,7 @@ class Collector:
             "request_scope": params,
             "retrieved_at": self.clock().isoformat(),
             "raw_sha256": proof["raw_sha256"],
+            "response_security": proof,
             "authenticated_response": True,
             "account_tier": "Amateur",
             "usage": usage["limits"],

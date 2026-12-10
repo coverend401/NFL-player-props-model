@@ -41,6 +41,9 @@ def run(
                 if archive is not None
                 else {"status": "not_configured"}
             )
+            from .analysis import normalise
+
+            quote_rows, _ = normalise(snapshot)
             records, issues = admitted_propositions(
                 snapshot, slate, release, forecasts, now(), rules=rules
             )
@@ -61,6 +64,10 @@ def run(
                     "status": "collected",
                     "recording": receipt,
                     "quote_cache": cache_receipt,
+                    "quote_sides": len(quote_rows),
+                    "bookmakers": sorted({r["bookmaker"] for r in quote_rows}),
+                    "markets": sorted({r["model_market"] for r in quote_rows}),
+                    "response_security": snapshot.get("response_security", {}),
                     "unmatched_or_restricted": len(issues),
                 }
             )

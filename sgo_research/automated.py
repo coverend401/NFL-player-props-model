@@ -198,7 +198,11 @@ def run(*, now=None, policy=None, preview=False):
     from .quote_cache import QuoteCache
 
     collector.quote_archive = QuoteCache(journal)
-    books = sorted(set(US_BOOKS) | {r["bookmaker"] for r in entries})
+    books = sorted(
+        set(US_BOOKS)
+        | {r["bookmaker"] for r in entries}
+        | ({"williamhill", "unibet"} if preview else set())
+    )
     times = [utc(k) for _, k, _ in windows]
     catalogue = discover(
         collector,
