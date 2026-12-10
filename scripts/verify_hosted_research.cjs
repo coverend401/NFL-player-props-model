@@ -3,10 +3,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const HOST = 'https://nfl-props-research.streamlit.app';
 
-async function findAppFrame(page, baseUrl, timeout = 90000) {
+async function findAppFrame(page, baseUrl, timeout = 90000, wakeState = {clicks: 0}) {
   const origin = new URL(baseUrl).origin;
   if (new URL(page.url()).origin !== origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
-  const deadline = Date.now() + timeout;
+  let deadline = Date.now() + timeout;
   while (Date.now() < deadline) {
     if (new URL(page.url()).origin !== origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
     const matches = [];
@@ -16,6 +16,22 @@ async function findAppFrame(page, baseUrl, timeout = 90000) {
       if (!approved) continue; // Never inspect or authenticate an unapproved frame.
       const field = frame.getByLabel('Research preview password', {exact: true});
       if (await field.count() === 1 && await field.isVisible()) matches.push(frame);
+      // Community Cloud sleeps independently of release validity. Only wake the
+      // already approved research origin, at most once across both attempts,
+      // before any password is submitted. Never authenticate a hosting frame.
+      if (!wakeState.clicks && typeof frame.getByRole === 'function') {
+        const button = frame.getByRole('button', {name: /^(?:Yes,\s*get this app back up!?|Wake(?: up| app| it up)!?)$/i});
+        if (await button.count() === 1 && await button.isVisible()) {
+          const text = await frame.locator('body').innerText();
+          if (/has gone to sleep|app is sleeping|get this app back up/i.test(text)) {
+            if (new URL(page.url()).origin !== origin || new URL(frame.url()).origin !== origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
+            wakeState.clicks = 1;
+            await button.click();
+            deadline = Math.max(deadline, Date.now() + 180000);
+          }
+        }
+      }
+
     }
     if (matches.length > 1) throw new Error('AMBIGUOUS_AUTH_FRAME');
     if (matches.length === 1) return matches[0];
@@ -36,6 +52,7 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
   // credential to an arbitrary URL, redirected login page or third-party frame.
   if (baseUrl !== HOST && !/^http:\/\/127\.0\.0\.1:\d+$/.test(baseUrl)) throw new Error('UNAPPROVED_HOST');
   let browser;
+  const wakeState = {clicks: 0};
   try {
     browser = await browserType.launch({headless: true});
     const browserVersion = typeof browser.version === 'function' ? browser.version() : '';
@@ -80,7 +97,7 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
         report.http_status = response ? response.status() : null;
         report.stage = 'password_field';
         if (new URL(page.url()).origin !== new URL(baseUrl).origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
-        view = await findAppFrame(page, baseUrl);
+        view = await findAppFrame(page, baseUrl, 90000, wakeState);
         report.embedded_app = typeof page.mainFrame === 'function' && view !== page.mainFrame();
         report.app_frame_origin_matches = new URL(view.url()).origin === new URL(baseUrl).origin;
         const field = view.getByLabel('Research preview password', {exact: true});
@@ -168,7 +185,7 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
       }
     }
   } catch (_) { report.status = 'FAIL'; report.code = 'BROWSER_START_FAILED'; }
-  finally { if (browser) await browser.close(); save(); }
+  finally { report.research_wake_clicks = wakeState.clicks; if (browser) await browser.close(); save(); }
   return report;
 }
 

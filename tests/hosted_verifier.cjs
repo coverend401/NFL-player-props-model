@@ -25,5 +25,17 @@ const {verify, HOST, findAppFrame} = require('../scripts/verify_hosted_research.
   assert.equal(await findAppFrame(wrapped,HOST,100),embedded);
   await assert.rejects(()=>findAppFrame({url:()=> 'https://unapproved.example'},HOST,100),/UNEXPECTED_AUTH_REDIRECT/);
   await assert.rejects(()=>findAppFrame({url:()=>HOST,frames:()=>[embedded,embedded]},HOST,100),/AMBIGUOUS_AUTH_FRAME/);
+
+  let awake=false, wakeClicks=0;
+  const sleepFrame={url:()=>HOST,
+    getByLabel:()=>({count:async()=>awake?1:0,isVisible:async()=>awake}),
+    getByRole:()=>({count:async()=>awake?0:1,isVisible:async()=>!awake,click:async()=>{awake=true;wakeClicks++}}),
+    locator:()=>({innerText:async()=> 'This app has gone to sleep. Yes, get this app back up!'})};
+  const sleepPage={url:()=>HOST,frames:()=>[unapproved,sleepFrame]};
+  const wakeState={clicks:0};
+  assert.equal(await findAppFrame(sleepPage,HOST,100,wakeState),sleepFrame);
+  assert.equal(wakeClicks,1);assert.equal(wakeState.clicks,1);
+  assert.equal(await findAppFrame(sleepPage,HOST,100,wakeState),sleepFrame);
+  assert.equal(wakeClicks,1);
   console.log('Hosted verifier safety tests passed');
 })().catch(()=>{console.error('Hosted verifier safety test failed');process.exitCode=1});

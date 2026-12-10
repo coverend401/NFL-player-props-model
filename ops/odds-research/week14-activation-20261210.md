@@ -67,3 +67,15 @@ no altered counters, no clearing of saved window claims and no relaxed admission
 A synthetic stale-intermediary regression verifies consecutive claims and still
 rejects a server-side write conflict. The next explicit preview skips the two
 already-claimed fixtures; their separate normal pre-match windows remain valid.
+
+
+Authenticated hosting check 48599660660 independently passed the real private
+PAT probe: two health writes, four readbacks, rejection of a stale SHA, unchanged
+journal history and zero selection/settlement records created. Browser acceptance
+stopped before credentials at the Community Cloud sleeping screen, identified by
+page_state=STREAMLIT_SLEEPING and stage=password_field. This was not an observed
+runtime/certificate rejection. The existing verifier now clicks the exact sleep
+wake control on the approved research origin once, waits at most three minutes
+for cold-start readiness and never submits credentials to another origin. No
+production app is woken/restarted. Regression tests cover the wake and one-click
+limit as well as the existing cross-origin credential prohibitions.
