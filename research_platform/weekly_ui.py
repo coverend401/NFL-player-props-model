@@ -3,6 +3,7 @@
 import json
 from datetime import UTC, datetime
 
+import pandas as pd
 import streamlit as st
 
 from weekly_learning.store import ROOT
@@ -202,9 +203,20 @@ def render(frame, fixtures, release):
             hide_index=True,
         )
     elif section == "Market Intelligence":
-        st.caption(
-            "Manual/bulk genuine quotes only. No provider collection is activated."
-        )
+        from release_utils import read_json
+        from research_platform import weekly_serving
+        from sgo_research.quote_ui import render as provider_prices
+
+        selected_pointer = read_json(weekly_serving.OPERATIONAL)
+        if selected_pointer["release_id"] == release["release_id"]:
+            source_slate = pd.read_parquet(
+                ROOT / selected_pointer["path"] / "slate.parquet"
+            )
+            provider_prices(source_slate, release)
+        else:
+            st.info(
+                "Quote comparison unavailable: preview differs from the selected certified release."
+            )
         from selection_learning.ui import render as quoted
 
         quoted(

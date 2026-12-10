@@ -54,6 +54,7 @@ def price_parameters(spec, players, books, *, cursor=None, stats=None):
 
 class Collector:
     def __init__(self, transport, *, clock, terms_ack=False, cache=None):
+        self.quote_archive = None
         self.transport, self.clock, self.terms_ack, self.cache = (
             transport,
             clock,

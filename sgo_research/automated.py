@@ -36,7 +36,40 @@ def claim_window(budget, identity, now):
     return True
 
 
-def run(*, now=None, policy=None):
+def ordered_players(spec, forecasts):
+    """Documented eligible identities; cover starting workloads before reserves.
+
+    This changes request ordering only, never forecasts or selection ranking.
+    """
+    own = forecasts.drop_duplicates("player_id").copy()
+    own["name_key"] = own.player.map(name_key)
+    # Repeated markets may carry different opportunity counts: use the largest
+    # observed pregame workload for request prioritisation, never future stats.
+    workload = forecasts.groupby("player_id").recent_opportunities.max()
+    own["workload"] = own.player_id.map(workload).fillna(0)
+    own = own.sort_values(["workload", "player_id"], ascending=[False, True])
+    ordered = []
+    for positions in [("QB",), ("RB",), ("WR", "TE")]:
+        for team in sorted(own.team.unique()):
+            rows = own[own.team.eq(team) & own.position.isin(positions)]
+            if not rows.empty:
+                ordered.append(rows.iloc[0].name_key)
+    ordered += list(own.name_key)
+    names = {}
+    for pid, player in spec["players"].items():
+        name = name_key(
+            player.get("name")
+            or " ".join(filter(None, [player.get("firstName"), player.get("lastName")]))
+        )
+        names.setdefault(name, []).append(pid)
+    return list(
+        dict.fromkeys(
+            names[name][0] for name in ordered if len(names.get(name, [])) == 1
+        )
+    )
+
+
+def run(*, now=None, policy=None, preview=False):
     policy = policy or json.loads(POLICY.read_text())
     if policy.get("enabled") is not True:
         return {
@@ -60,8 +93,8 @@ def run(*, now=None, policy=None):
     # Empty by default. Never fabricate a universal player-prop settlement rule.
     rules_path = ROOT / "sgo_research/settlement_rules.json"
     entries = json.loads(rules_path.read_text())["verified_rules"]
-    if not entries:
-        raise Unavailable("No verified bookmaker-specific settlement rules")
+    # Genuine reference prices may be collected without selection eligibility.
+    # The unchanged admission bridge still rejects every unverified rule.
     rules = {}
     from urllib.parse import urlparse
 
@@ -104,11 +137,17 @@ def run(*, now=None, policy=None):
     windows = []
     for g, kickoff in release["game_kickoffs"].items():
         minutes = (utc(kickoff) - clock()).total_seconds() / 60
-        if 60 < minutes <= 180 and g in set(forecasts.game_id):
+        if 60 < minutes and (preview or minutes <= 180) and g in set(forecasts.game_id):
             bucket = (
                 "180-120" if minutes > 120 else "120-90" if minutes > 90 else "90-60"
             )
+            if preview:
+                bucket = "owner-preview-" + clock().date().isoformat()
             windows.append((g, kickoff, bucket))
+    if preview:
+        # Explicit manual action only: one metadata page, at most eight fixtures
+        # and one player batch each. No automatic pagination or retries.
+        windows = sorted(windows, key=lambda x: (x[1], x[0]))[:8]
     if not windows:
         return {
             "status": "outside_collection_window",
@@ -155,7 +194,11 @@ def run(*, now=None, policy=None):
             Path(tempfile.gettempdir()) / "nfl-sgo-v2-cache.sqlite", persistent=False
         ),
     )
-    books = sorted({r["bookmaker"] for r in entries})
+    from .market import US_BOOKS
+    from .quote_cache import QuoteCache
+
+    collector.quote_archive = QuoteCache(journal)
+    books = sorted(set(US_BOOKS) | {r["bookmaker"] for r in entries})
     times = [utc(k) for _, k, _ in windows]
     catalogue = discover(
         collector,
@@ -171,27 +214,20 @@ def run(*, now=None, policy=None):
         if spec["game_id"] not in {g for g, k, b in windows}:
             continue
         own = forecasts[forecasts.game_id.eq(spec["game_id"])]
-        eligible_names = set(own.player.map(name_key))
-        selected_players = [
-            pid
-            for pid, p in spec["players"].items()
-            if name_key(
-                p.get("name")
-                or " ".join(filter(None, [p.get("firstName"), p.get("lastName")]))
-            )
-            in eligible_names
-        ]
+        selected_players = ordered_players(spec, own)
         specs.append(spec)
         players[spec["eventID"]] = selected_players
     tasks = round_robin_tasks(
         specs,
         players,
         books,
-        max_batches=min(3, int(policy.get("normal_batches_per_fixture", 2))),
+        max_batches=1
+        if preview
+        else min(3, int(policy.get("normal_batches_per_fixture", 2))),
     )
     # Separate independent Stage1A pricing inputs from enhanced selection inputs.
     assert set(forecasts.market) <= set(MARKETS)
-    return run_window(
+    result = run_window(
         {**policy, "retention_terms_ack": True},
         collector,
         tasks,
@@ -202,11 +238,38 @@ def run(*, now=None, policy=None):
         journal,
         clock,
     )
+    result["metadata_events_returned"] = len(catalogue["events"])
+    result["fixtures_matched"] = len(specs)
+    result["metadata_partial"] = catalogue["bounded_partial"]
+    result["release_id"] = release_id
+    if preview and not collector.transport.failed:
+        import time
+
+        wait = budget.wait_seconds(clock())
+        if wait <= 60:
+            while wait > 0:
+                part = min(20, wait)
+                time.sleep(part)
+                wait -= part
+            usage = collector.account()
+            result["provider_usage"] = usage["limits"]
+            result["account_response_proof"] = usage["proof"]
+    return result
 
 
 def main():
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--preview",
+        action="store_true",
+        help="Owner-authorised bounded foreground collection, still before T-60",
+    )
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
     try:
-        result = run()
+        result = run(preview=args.preview)
     except (Unavailable, ValueError, OSError, KeyError, TypeError):
         result = {
             "status": "blocked",
@@ -214,7 +277,10 @@ def main():
             "model_forecasts_preserved": True,
         }
     # No quotes, names, secrets, provider body or arbitrary exception string.
-    print(json.dumps(result, sort_keys=True))
+    safe = json.dumps(result, sort_keys=True)
+    if args.report is not None:
+        args.report.write_text(safe + "\n")
+    print(safe)
 
 
 if __name__ == "__main__":

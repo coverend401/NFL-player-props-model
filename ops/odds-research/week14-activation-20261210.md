@@ -1,0 +1,41 @@
+# Week 14 operational correction — 10 December 2026
+
+The owner authorised current-slate collection and price visibility even when no
+proposition passes selection admission. Model methodology and settlement gates
+are unchanged. Main, production and the active scheduler YAML are unchanged.
+
+The earlier code had two delivery defects: unknown settlement rules stopped all
+reference-price collection, and the weekly Market Intelligence screen never read
+the runner's ephemeral odds cache. The correction stores bounded, sanitised
+provider snapshots only in the existing private selections repository, separately
+from immutable weekly selection/performance journals. There are no public quotes,
+new secrets, accounts or services. The provider's account-termination deletion
+requirements apply to this cache AND its Git history/backups, as documented in
+season-rollover.md; 24-hour index pruning is not deletion or a perpetual licence.
+
+Every read verifies the private repository, index/shard identity and SHA-256.
+Every write uses GitHub Contents SHA CAS and readback. Concurrent/partial writes
+fail closed. Newer requested scopes, including empty/withdrawn responses,
+supersede older prices, preventing old sides/lines being revived. Display still
+rechecks fixture identity, player identity, original forecast availability,
+provider/retrieval freshness and roof restrictions. Unknown rules never admit a
+selection. US prices are reference markets, not asserted UK bets.
+
+The explicit research-branch `collect-preview` dispatch is a foreground owner
+operation, not a new schedule: one metadata page, at most eight upcoming eligible
+fixtures, six players per fixture, one batch each, no retries/cursor following.
+It preserves T−60, 900-second collection duration, atomic quota reservations,
+six calls per rolling minute and the 2,000-object operating cap. Maximum 19 calls
+and 26 reserved objects (eight metadata + ten account + eight price objects),
+including the final account observation; actual requests may be fewer. This
+manual bounded partial coverage is not asserted to cover the whole slate.
+Routine scheduled windows retain T−180 through T−60 and existing deduplication.
+The policy enabled switch implements the existing owner approval; the registered
+main workflow continues to call its reviewed pinned wrapper and current approved
+research-serving Python code. No scheduler pin or main edit is included here.
+
+Original model hashes, forecasts, original-runtime numerical replay and Cloud
+numerical replay must remain identical. Updated UI provenance is certified by
+scripts.certify_weekly_serving; certificate hashes/pointers/catalogue must be
+published together. Rollback is the previous complete research Git revision and
+its matching certificates; never mix old certificates with changed UI code.

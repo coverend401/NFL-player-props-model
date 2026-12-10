@@ -24,7 +24,7 @@ async function findAppFrame(page, baseUrl, timeout = 90000) {
   const error = new Error('Research form not ready'); error.name = 'TimeoutError'; throw error;
 }
 
-async function verify({browserType, password, release, output, baseUrl = HOST, expectedCommit = ''}) {
+async function verify({browserType, password, release, output, baseUrl = HOST, expectedCommit = '', requireQuotes = false}) {
   const report = {schema: 1, release_id: release.release_id, host: baseUrl,
     status: 'UNVERIFIED', code: 'PASSWORD_NOT_CONFIGURED', attempts: 0};
   const save = () => {
@@ -124,6 +124,14 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
                 text.includes('Initial private journal read failed') || text.includes('Private selection journal unavailable') ? 'READ_FAILED' : 'READ_AVAILABLE';
             } else report.selection_storage_in_app = 'NOT_OBSERVED';
           }
+          if (workspace === 'Market Intelligence' && requireQuotes) {
+            const caption = view.getByTestId('stCaptionContainer').filter({hasText: /[1-9][0-9]* genuine quote sides/});
+            await caption.first().waitFor({timeout: 90000});
+            const count = (await caption.first().innerText()).match(/^([0-9]+) genuine quote sides/);
+            if (!count || Number(count[1]) < 1) throw new Error('BOOKMAKER_QUOTES_NOT_VISIBLE');
+            report.bookmaker_quote_sides_visible = Number(count[1]);
+            if (!(await view.getByTestId('stDataFrame').count())) throw new Error('BOOKMAKER_QUOTES_NOT_VISIBLE');
+          }
           if (workspace === 'Top 2 by Game') {
             for (const game of Object.keys(release.game_kickoffs)) {
               const [away, home] = game.split('_').slice(-2);
@@ -178,7 +186,7 @@ if (require.main === module) {
     if (executable && !['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].includes(executable)) throw new Error('UNAPPROVED_BROWSER_EXECUTABLE');
     const browserType = executable ? {launch: options => chromium.launch({...options, executablePath: executable})} : chromium;
     const report = await verify({browserType, password: process.env.NFL_RESEARCH_APP_PASSWORD,
-      release, output: process.argv[2], expectedCommit: process.env.NFL_EXPECTED_RESEARCH_COMMIT || ''});
+      release, output: process.argv[2], expectedCommit: process.env.NFL_EXPECTED_RESEARCH_COMMIT || '', requireQuotes: process.env.NFL_REQUIRE_BOOKMAKER_QUOTES === '1'});
     console.log(JSON.stringify(report)); // Only the fixed safe schema above.
     process.exitCode = report.status === 'FAIL' ? 1 : 0;
   })().catch(() => { console.error('Hosted verification could not start; no credentials logged.'); process.exitCode = 1; });

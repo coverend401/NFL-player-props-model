@@ -213,7 +213,7 @@ class AutomationSafetyTests(unittest.TestCase):
             claim_window(budget, "different-fixture:180-120", NOW)
         self.assertNotIn("different-fixture:180-120", api.state["collection_windows"])
 
-    def test_empty_settlement_rules_prevent_provider_calls(self):
+    def test_empty_rules_allow_reference_mode_but_not_outside_window(self):
         from unittest.mock import patch
 
         from sgo_research.automated import run
@@ -233,9 +233,21 @@ class AutomationSafetyTests(unittest.TestCase):
         with (
             patch.dict("os.environ", env),
             patch("requests.request") as request,
-            self.assertRaisesRegex(Unavailable, "settlement rules"),
+            patch(
+                "research_platform.weekly_serving.selected",
+                return_value=(
+                    __import__("pandas").DataFrame(),
+                    None,
+                    {"game_kickoffs": {}},
+                ),
+            ),
+            patch(
+                "research_platform.enhanced_engine.eligible_rows",
+                return_value=__import__("pandas").DataFrame(),
+            ),
         ):
-            run(policy={"enabled": True})
+            result = run(policy={"enabled": True})
+        self.assertEqual(result["status"], "outside_collection_window")
         request.assert_not_called()
 
     def test_request_and_object_ceiling_cannot_be_renewed(self):

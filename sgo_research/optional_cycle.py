@@ -35,6 +35,12 @@ def run(
     for spec, players, books in tasks:
         try:
             snapshot = collector.prices(spec, players, books)
+            archive = vars(collector).get("quote_archive")
+            cache_receipt = (
+                archive.save_snapshot(snapshot, spec["game_id"], release["release_id"])
+                if archive is not None
+                else {"status": "not_configured"}
+            )
             records, issues = admitted_propositions(
                 snapshot, slate, release, forecasts, now(), rules=rules
             )
@@ -54,6 +60,7 @@ def run(
                     "fixture": spec["game_id"],
                     "status": "collected",
                     "recording": receipt,
+                    "quote_cache": cache_receipt,
                     "unmatched_or_restricted": len(issues),
                 }
             )

@@ -5,7 +5,7 @@ on:
       mode:
         description: 'Dry run or automatic capture/results cycle (seal checks still apply)'
         type: choice
-        options: [preflight, capture, prepare, dry-run, auto, verify-storage-host, verify-host]
+        options: [preflight, capture, prepare, dry-run, auto, verify-storage-host, verify-host, collect-preview]
         default: preflight
       candidate:
         description: 'Reserved compatibility input; activation uses the coordinated serving helper'
@@ -44,7 +44,7 @@ concurrency:
 jobs:
   cycle:
     name: ${{ (inputs.mode == 'verify-storage-host' || inputs.mode == 'verify-host') && 'cycle-not-requested' || 'cycle' }}
-    if: inputs.mode != 'verify-storage-host' && inputs.mode != 'verify-host' && github.event.repository.private == false && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: inputs.mode != 'collect-preview' && inputs.mode != 'verify-storage-host' && inputs.mode != 'verify-host' && github.event.repository.private == false && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -214,6 +214,7 @@ jobs:
         id: hosted
         env:
           NFL_RESEARCH_APP_PASSWORD: ${{ secrets.NFL_RESEARCH_APP_PASSWORD }}
+          NFL_REQUIRE_BOOKMAKER_QUOTES: ${{ inputs.candidate == 'verify-quotes' && '1' || '0' }}
           NFL_PLAYWRIGHT_ROOT: ${{ runner.temp }}/nfl-host-verifier/node_modules/playwright
         run: |
           export NFL_EXPECTED_RESEARCH_COMMIT="$(git rev-parse HEAD)"
@@ -232,7 +233,7 @@ jobs:
           from weekly_learning.store import ROOT,Store
           store=Store(ROOT/'weekly_learning_state')
           reports={}
-          allowed={'status','code','repository_matches_expected','pat_authentication_status_http','private_repository_verified','explicit_selection_pat','successful_health_writes','verified_readbacks','stale_sha_rejected','journal_history_unchanged','selection_records_created','settlement_records_created','checked_at','schema','release_id','host','attempts','fixtures','workspaces','deployed_commit','selection_storage_in_app','stage','http_status','origin_matches','page_state','credentials_submitted','browser_version','frontend','embedded_app','app_frame_origin_matches','frame_origins'}
+          allowed={'status','code','repository_matches_expected','pat_authentication_status_http','private_repository_verified','explicit_selection_pat','successful_health_writes','verified_readbacks','stale_sha_rejected','journal_history_unchanged','selection_records_created','settlement_records_created','checked_at','schema','release_id','host','attempts','fixtures','workspaces','deployed_commit','selection_storage_in_app','bookmaker_quote_sides_visible','stage','http_status','origin_matches','page_state','credentials_submitted','browser_version','frontend','embedded_app','app_frame_origin_matches','frame_origins'}
           for name,file in [('storage','selection-storage-probe.json'),('hosted','research-host-verification.json')]:
               p=Path(os.environ['RUNNER_TEMP'])/file
               reports[name]={k:v for k,v in json.loads(p.read_text()).items() if k in allowed} if p.exists() else {'status':'NOT_REQUESTED' if name=='storage' and os.environ['STORAGE_OUTCOME']=='skipped' else 'UNVERIFIED','code':'NO_PROVIDER_OR_STORAGE_RETRY' if name=='storage' and os.environ['STORAGE_OUTCOME']=='skipped' else 'REPORT_UNAVAILABLE'}
@@ -259,3 +260,57 @@ jobs:
           git config user.email 'research-learning@users.noreply.github.com'
           git commit -m 'Record actual private storage and hosted research verification'
           git push --atomic origin HEAD:sportsgameodds-free-feasibility HEAD:research-serving
+
+  collect_preview:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'collect-preview' && vars.NFL_BOOKMAKER_COLLECTION_ENABLED == 'true' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      checks: read
+    concurrency:
+      group: nfl-research-bookmaker-window
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research-serving
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install approved Cloud runtime
+        run: python -m pip install -r research_runtime_profiles/week11-certifi-20261120-v1/requirements.lock
+      - name: Require green approved research code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -c 'from weekly_learning.code_trust import approved_code; from weekly_learning.store import ROOT,Store; approved_code(Store(ROOT/"weekly_learning_state"))'
+      - name: Explicit bounded current-slate preview, no retries
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+          SGO_GITHUB_QUOTA_TOKEN: ${{ secrets.SGO_GITHUB_QUOTA_TOKEN }}
+          NFL_SELECTION_GITHUB_REPOSITORY: ${{ secrets.NFL_SELECTION_GITHUB_REPOSITORY }}
+          NFL_SELECTION_GITHUB_TOKEN: ${{ secrets.NFL_SELECTION_GITHUB_TOKEN }}
+          SGO_AUTOMATIC_COLLECTION_APPROVED: '1'
+          SGO_PRIVATE_CACHE_TERMS_ACK: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python -m sgo_research.automated --preview --report "$RUNNER_TEMP/odds-preview.json"
+      - name: Retain safe collection receipt, never private quote data
+        if: always()
+        run: |
+          python - <<'PYRECEIPT'
+          import json,os
+          from pathlib import Path
+          from weekly_learning.store import ROOT,Store
+          path=Path(os.environ['RUNNER_TEMP'])/'odds-preview.json'
+          report=json.loads(path.read_text()) if path.exists() else {'status':'UNVERIFIED','code':'RECEIPT_UNAVAILABLE'}
+          store=Store(ROOT/'weekly_learning_state')
+          with store.transaction():
+              store.publish('bookmaker_checks','preview-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'],documents={'report.json':report})
+          PYRECEIPT
+          git add weekly_learning_state/bookmaker_checks weekly_learning_state/audit
+          git config user.name 'NFL research bookmaker verification'
+          git config user.email 'research-learning@users.noreply.github.com'
+          git commit -m 'Record bounded private bookmaker collection receipt'
+          git push --atomic origin HEAD:research-serving HEAD:sportsgameodds-free-feasibility

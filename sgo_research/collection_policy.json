@@ -1,6 +1,6 @@
 {
   "version": "sgo-sustainable-v2-research-20261204",
-  "enabled": false,
+  "enabled": true,
   "maximum_requests_per_rolling_60_seconds": 6,
   "maximum_operating_objects": 2000,
   "documented_amateur_objects": 2500,
