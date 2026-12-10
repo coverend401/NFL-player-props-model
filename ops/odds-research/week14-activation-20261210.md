@@ -47,3 +47,23 @@ numerical replay must remain identical. Updated UI provenance is certified by
 scripts.certify_weekly_serving; certificate hashes/pointers/catalogue must be
 published together. Rollback is the previous complete research Git revision and
 its matching certificates; never mix old certificates with changed UI code.
+
+
+## First actual preview receipt and bounded correction
+
+Run 48597840333 recognised the enable variable and passed operational code
+admission. Its optional stage returned a generic blocked receipt. A direct PAT
+read of the private ledger established two saved real-fixture window claims,
+22 unchanged v2 provider attempts, no halt, and unchanged 81 legacy objects / 11
+records. Thus it stopped during quota-window claiming, before provider HTTP;
+this was not an API key, subscription, payload-size or provider-usage rejection.
+The retained generic receipt cannot distinguish a state/write conflict from a
+post-write readback mismatch. No more specific historical cause is asserted.
+
+The correction makes authenticated quota requests explicitly uncached, retains
+all conditional SHA comparisons and readback equality checks, and adds exact
+allowlisted diagnostics plus the failing stage/fixture. It introduces no retries,
+no altered counters, no clearing of saved window claims and no relaxed admission.
+A synthetic stale-intermediary regression verifies consecutive claims and still
+rejects a server-side write conflict. The next explicit preview skips the two
+already-claimed fixtures; their separate normal pre-match windows remain valid.

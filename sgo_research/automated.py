@@ -69,7 +69,9 @@ def ordered_players(spec, forecasts):
     )
 
 
-def run(*, now=None, policy=None, preview=False):
+def run(*, now=None, policy=None, preview=False, progress=None):
+    progress = progress if progress is not None else {}
+    progress["stage"] = "configuration"
     policy = policy or json.loads(POLICY.read_text())
     if policy.get("enabled") is not True:
         return {
@@ -129,6 +131,7 @@ def run(*, now=None, policy=None, preview=False):
     from .sustainable_collection import Collector, discover, fixture_spec
 
     clock = now or (lambda: datetime.now(UTC))
+    progress["stage"] = "certified_serving_admission"
     forecasts, _fixtures, release = selected()
     # Only the current certified serving frame supplies allowed identities.
     from research_platform.enhanced_engine import eligible_rows
@@ -159,17 +162,19 @@ def run(*, now=None, policy=None, preview=False):
         GitHubAPI(os.environ["SGO_GITHUB_QUOTA_TOKEN"]),
     )
     # Stable per-fixture windows survive data-only release ID changes.
-    windows = [
-        (g, k, bucket)
-        for g, k, bucket in windows
-        if claim_window(budget, g + ":" + bucket, clock())
-    ]
+    pending = []
+    for g, k, bucket in windows:
+        progress.update(stage="quota_window_claim", fixture=g)
+        if claim_window(budget, g + ":" + bucket, clock()):
+            pending.append((g, k, bucket))
+    windows = pending
     if not windows:
         return {
             "status": "window_already_claimed",
             "provider_calls": 0,
             "model_forecasts_preserved": True,
         }
+    progress.pop("fixture", None)
     release_id = release["release_id"]
     pointer = json.loads(
         (ROOT / "weekly_learning_state/selected_research.json").read_text()
@@ -185,6 +190,7 @@ def run(*, now=None, policy=None, preview=False):
         os.environ["NFL_SELECTION_GITHUB_TOKEN"],
         week=f"{week['season']}-{week['week']:02d}",
     )
+    progress["stage"] = "private_selection_storage_read"
     journal.read()  # Prove private storage before consuming provider objects.
     collector = Collector(
         Transport(os.environ["SPORTSGAMEODDS_API_KEY"], budget, clock=clock),
@@ -204,6 +210,7 @@ def run(*, now=None, policy=None, preview=False):
         | ({"williamhill", "unibet"} if preview else set())
     )
     times = [utc(k) for _, k, _ in windows]
+    progress["stage"] = "bounded_metadata_discovery"
     catalogue = discover(
         collector,
         (min(times) - timedelta(seconds=1)).isoformat(),
@@ -231,6 +238,7 @@ def run(*, now=None, policy=None, preview=False):
     )
     # Separate independent Stage1A pricing inputs from enhanced selection inputs.
     assert set(forecasts.market) <= set(MARKETS)
+    progress["stage"] = "bounded_price_collection"
     result = run_window(
         {**policy, "retention_terms_ack": True},
         collector,
@@ -261,6 +269,44 @@ def run(*, now=None, policy=None, preview=False):
     return result
 
 
+def safe_code(error):
+    # Exact, constant diagnostics only. Never log an arbitrary exception body,
+    # response, URL, credential, user identity or partial token.
+    from .diagnostics import safe_diagnostic
+    from .secure_transport import ApiFailure
+
+    if isinstance(error, ApiFailure) and error.code in {
+        "KEY_FORMAT",
+        "LOCAL_TRANSPORT_HALTED",
+        "ENDPOINT_NOT_APPROVED",
+        "CREDENTIAL_ECHO",
+        "RESPONSE_SIZE_LIMIT",
+        "PROVIDER_NETWORK",
+        "PROVIDER_AUTH_INVALID",
+        "PROVIDER_AUTH_FORBIDDEN",
+        "PROVIDER_RATE_LIMIT",
+        "PROVIDER_SUBSCRIPTION_RESTRICTION",
+        "PROVIDER_HTTP",
+        "PROVIDER_JSON",
+        "PROVIDER_ERROR_ENVELOPE",
+        "EVENT_BOUND",
+    }:
+        return error.code
+    code, _ = safe_diagnostic(error)
+    if code != "UNKNOWN":
+        return code
+    return {
+        "CAS state conflict; no retry": "QUOTA_STATE_CONFLICT",
+        "CAS write conflict; no retry": "QUOTA_WRITE_CONFLICT",
+        "CAS readback failed; no provider call": "QUOTA_READBACK_MISMATCH",
+        "Required protected research credentials unavailable": "PROTECTED_CREDENTIAL_MISSING",
+        "Private selection storage: token rejected": "SELECTION_TOKEN_REJECTED",
+        "Private selection storage: permission denied": "SELECTION_PERMISSION_DENIED",
+        "Private selection storage: repository unavailable": "SELECTION_REPOSITORY_UNAVAILABLE",
+        "Private selection storage network failure; no retry": "SELECTION_NETWORK_UNAVAILABLE",
+    }.get(str(error), "OPTIONAL_ODDS_STAGE_FAILED_CLOSED")
+
+
 def main():
     import argparse
 
@@ -272,12 +318,14 @@ def main():
     )
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
+    progress = {}
     try:
-        result = run(preview=args.preview)
-    except (Unavailable, ValueError, OSError, KeyError, TypeError):
+        result = run(preview=args.preview, progress=progress)
+    except (Unavailable, ValueError, OSError, KeyError, TypeError) as error:
         result = {
             "status": "blocked",
-            "code": "OPTIONAL_ODDS_STAGE_FAILED_CLOSED",
+            "code": safe_code(error),
+            **progress,
             "model_forecasts_preserved": True,
         }
     # No quotes, names, secrets, provider body or arbitrary exception string.

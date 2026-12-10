@@ -130,3 +130,78 @@ class PrivateQuoteTests(unittest.TestCase):
         self.assertEqual(set(result[:2]), {"PITQB", "CINQB"})
         self.assertEqual(set(result[2:4]), {"PITRB", "CINRB"})
         self.assertNotIn("unused_reserve", result)
+
+    def test_live_failure_diagnostics_are_exact_and_secret_safe(self):
+        from sgo_research.automated import safe_code
+        from sgo_research.secure_transport import ApiFailure
+
+        self.assertEqual(
+            safe_code(Unavailable("CAS readback failed; no provider call")),
+            "QUOTA_READBACK_MISMATCH",
+        )
+        self.assertEqual(
+            safe_code(Unavailable("CAS state conflict; no retry")),
+            "QUOTA_STATE_CONFLICT",
+        )
+        self.assertEqual(
+            safe_code(ValueError("synthetic confidential body")),
+            "OPTIONAL_ODDS_STAGE_FAILED_CLOSED",
+        )
+        self.assertEqual(
+            safe_code(ApiFailure("synthetic confidential body")),
+            "OPTIONAL_ODDS_STAGE_FAILED_CLOSED",
+        )
+
+    def test_consecutive_quota_claims_use_current_state_without_weakening_cas(self):
+        from unittest.mock import Mock, patch
+
+        from sgo_research.automated import claim_window
+        from sgo_research.controlled_recovery import state_digest
+        from sgo_research.github_quota import GitHubAPI
+        from sgo_research.sustainable_budget import AtomicBudget, migration_proposal
+        from tests.test_odds_roof_sustainable import cleared
+
+        initial = cleared()
+        initial["calls"] = []
+        state = migration_proposal(
+            initial, expected_sha256=state_digest(initial), now=f.NOW
+        )
+        original = copy.deepcopy(state["reservations"])
+        version = [0]
+        cached = copy.deepcopy(state)
+        forced_conflict = [False]
+
+        def request(method, url, **kwargs):
+            nonlocal state
+            reply = Mock(status_code=200)
+            if method == "GET" and "/contents/" not in url:
+                reply.json.return_value = {"private": True}
+            elif method == "GET":
+                fresh = kwargs["headers"].get("Cache-Control") == "no-cache, no-store"
+                observed = state if fresh else cached
+                reply.json.return_value = {
+                    "content": base64.b64encode(encoded(observed)).decode(),
+                    "sha": str(version[0] if fresh else 0),
+                }
+            else:
+                body = kwargs["json"]
+                if forced_conflict[0] or body["sha"] != str(version[0]):
+                    reply.status_code = 409
+                else:
+                    state = json.loads(base64.b64decode(body["content"]))
+                    version[0] += 1
+                    reply.json.return_value = {"content": {"sha": str(version[0])}}
+            return reply
+
+        budget = AtomicBudget(
+            "coverend401/nfl-props-research-quota", GitHubAPI("synthetic-test-token")
+        )
+        with patch("requests.request", side_effect=request):
+            for i in range(3):
+                self.assertTrue(claim_window(budget, "synthetic-" + str(i), f.NOW))
+            self.assertEqual(state["reservations"], original)
+            self.assertEqual(len(state["collection_windows"]), 3)
+            forced_conflict[0] = True
+            with self.assertRaises(Unavailable):
+                claim_window(budget, "synthetic-conflict", f.NOW)
+            self.assertNotIn("synthetic-conflict", state["collection_windows"])

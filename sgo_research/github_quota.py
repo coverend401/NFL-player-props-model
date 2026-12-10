@@ -86,6 +86,11 @@ class GitHubAPI:
                         "Authorization": "Bearer " + self.token,
                         "Accept": "application/vnd.github+json",
                         "X-GitHub-Api-Version": "2022-11-28",
+                        # CAS preconditions/readback must observe current state,
+                        # never a cached Contents response. No retries or weaker
+                        # SHA comparisons are introduced.
+                        "Cache-Control": "no-cache, no-store",
+                        "Pragma": "no-cache",
                     },
                     auth=QuotaBearerAuth(self.token),
                     json=payload,
