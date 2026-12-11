@@ -72,11 +72,13 @@ def run(
                 }
             )
         except (Unavailable, ValueError, OSError, KeyError, TypeError) as error:
+            from .automated import safe_code
+
             completed.append(
                 {
                     "fixture": spec.get("game_id"),
                     "status": "blocked",
-                    "code": getattr(error, "code", type(error).__name__),
+                    "code": safe_code(error),
                 }
             )
             break

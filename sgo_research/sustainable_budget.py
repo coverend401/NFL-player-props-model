@@ -195,6 +195,13 @@ class AtomicBudget:
         if repository != "coverend401/nfl-props-research-quota":
             raise Unavailable("Expected isolated private quota repository required")
         self.repository, self.api = repository, api
+        from .github_quota import GitHubAPI
+
+        if isinstance(api, GitHubAPI):
+            # Read our acknowledged writes at their immutable commit. A foreign
+            # ledger write still causes the server-side conditional PUT to fail;
+            # no stale snapshot can overwrite it or authorise an unreserved call.
+            api.commit_scoped_reads = True
 
     def read(self):
         import base64

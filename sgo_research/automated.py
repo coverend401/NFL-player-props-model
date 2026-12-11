@@ -292,6 +292,8 @@ def safe_code(error):
         "EVENT_BOUND",
     }:
         return error.code
+    if getattr(error, "code", None) == "QUOTA_WRITE_PROVENANCE":
+        return "QUOTA_WRITE_PROVENANCE"
     code, _ = safe_diagnostic(error)
     if code != "UNKNOWN":
         return code

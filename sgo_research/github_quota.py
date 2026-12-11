@@ -51,6 +51,8 @@ class GitHubAPI:
     def __init__(self, token=None):
         if token is not None and (not isinstance(token, str) or not token.strip()):
             raise CollectionBlocked("CONFIG_TOKEN")
+        self.commit_scoped_reads = False
+        self._written_commits = {}
         self.token = (
             token if token is not None else os.environ.get("SGO_GITHUB_QUOTA_TOKEN")
         )
@@ -79,9 +81,16 @@ class GitHubAPI:
     def __call__(self, method, path, payload=None):
         if self.token:
             try:
+                request_path = path
+                if (
+                    method == "GET"
+                    and self.commit_scoped_reads
+                    and path in self._written_commits
+                ):
+                    request_path += "?ref=" + self._written_commits[path]
                 r = requests.request(
                     method,
-                    "https://api.github.com/" + path,
+                    "https://api.github.com/" + request_path,
                     headers={
                         "Authorization": "Bearer " + self.token,
                         "Accept": "application/vnd.github+json",
@@ -105,7 +114,26 @@ class GitHubAPI:
                     raise CollectionBlocked(
                         code if r.status_code in [401, 403, 404] else "GITHUB_HTTP"
                     )
-                return r.json()
+                result = r.json()
+                if (
+                    self.commit_scoped_reads
+                    and method == "PUT"
+                    and path.endswith("/contents/quota.json")
+                ):
+                    import hashlib
+
+                    raw = base64.b64decode(payload["content"])
+                    expected = hashlib.sha1(
+                        b"blob " + str(len(raw)).encode() + b"\0" + raw,
+                        usedforsecurity=False,
+                    ).hexdigest()
+                    commit = result.get("commit", {}).get("sha", "")
+                    if result.get("content", {}).get(
+                        "sha"
+                    ) != expected or not re.fullmatch(r"[0-9a-f]{40}", commit):
+                        raise CollectionBlocked("QUOTA_WRITE_PROVENANCE")
+                    self._written_commits[path] = commit
+                return result
             except (requests.RequestException, ValueError):
                 raise Unavailable(
                     "Private quota service unavailable; no odds request"

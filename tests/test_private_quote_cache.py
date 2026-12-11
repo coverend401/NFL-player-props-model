@@ -167,8 +167,18 @@ class PrivateQuoteTests(unittest.TestCase):
             initial, expected_sha256=state_digest(initial), now=f.NOW
         )
         original = copy.deepcopy(state["reservations"])
-        version = [0]
-        cached = copy.deepcopy(state)
+        import hashlib
+        from urllib.parse import parse_qs, urlparse
+
+        def blob(value):
+            raw = encoded(value)
+            return hashlib.sha1(
+                b"blob " + str(len(raw)).encode() + b"\0" + raw, usedforsecurity=False
+            ).hexdigest()
+
+        initial_state = copy.deepcopy(state)
+        history = {}
+        writes = [0]
         forced_conflict = [False]
 
         def request(method, url, **kwargs):
@@ -177,20 +187,27 @@ class PrivateQuoteTests(unittest.TestCase):
             if method == "GET" and "/contents/" not in url:
                 reply.json.return_value = {"private": True}
             elif method == "GET":
-                fresh = kwargs["headers"].get("Cache-Control") == "no-cache, no-store"
-                observed = state if fresh else cached
+                ref = parse_qs(urlparse(url).query).get("ref", [None])[0]
+                # Branch-tip reads lag even with HTTP revalidation; an immutable
+                # acknowledged commit remains independently readable.
+                observed = history[ref] if ref else initial_state
                 reply.json.return_value = {
                     "content": base64.b64encode(encoded(observed)).decode(),
-                    "sha": str(version[0] if fresh else 0),
+                    "sha": blob(observed),
                 }
             else:
                 body = kwargs["json"]
-                if forced_conflict[0] or body["sha"] != str(version[0]):
+                if forced_conflict[0] or body["sha"] != blob(state):
                     reply.status_code = 409
                 else:
                     state = json.loads(base64.b64decode(body["content"]))
-                    version[0] += 1
-                    reply.json.return_value = {"content": {"sha": str(version[0])}}
+                    writes[0] += 1
+                    commit = f"{writes[0]:040x}"
+                    history[commit] = copy.deepcopy(state)
+                    reply.json.return_value = {
+                        "content": {"sha": blob(state)},
+                        "commit": {"sha": commit},
+                    }
             return reply
 
         budget = AtomicBudget(
@@ -201,7 +218,34 @@ class PrivateQuoteTests(unittest.TestCase):
                 self.assertTrue(claim_window(budget, "synthetic-" + str(i), f.NOW))
             self.assertEqual(state["reservations"], original)
             self.assertEqual(len(state["collection_windows"]), 3)
-            forced_conflict[0] = True
+            state["collection_windows"]["foreign-update"] = {
+                "claimed_at": f.NOW.isoformat()
+            }
             with self.assertRaises(Unavailable):
                 claim_window(budget, "synthetic-conflict", f.NOW)
             self.assertNotIn("synthetic-conflict", state["collection_windows"])
+
+    def test_quota_write_requires_independent_content_and_commit_provenance(self):
+        from unittest.mock import Mock, patch
+
+        from sgo_research.diagnostics import CollectionBlocked
+        from sgo_research.github_quota import GitHubAPI
+
+        api = GitHubAPI("synthetic-token")
+        api.commit_scoped_reads = True
+        reply = Mock(status_code=201)
+        reply.json.return_value = {
+            "content": {"sha": "0" * 40},
+            "commit": {"sha": "1" * 40},
+        }
+        with (
+            patch("requests.request", return_value=reply),
+            self.assertRaises(CollectionBlocked) as caught,
+        ):
+            api(
+                "PUT",
+                "repos/coverend401/nfl-props-research-quota/contents/quota.json",
+                {"content": base64.b64encode(b"{}").decode(), "sha": "2" * 40},
+            )
+        self.assertEqual(caught.exception.code, "QUOTA_WRITE_PROVENANCE")
+        self.assertEqual(api._written_commits, {})

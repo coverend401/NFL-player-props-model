@@ -79,3 +79,30 @@ wake control on the approved research origin once, waits at most three minutes
 for cold-start readiness and never submits credentials to another origin. No
 production app is woken/restarted. Regression tests cover the wake and one-click
 limit as well as the existing cross-origin credential prohibitions.
+
+
+## 11 December continuation — acknowledged commit-scoped quota reads
+
+The published environment now enforces all eight saved domains. Both existing
+bindings remain present. FanDuel's origin returns an access-denied HTTP 403;
+DraftKings returns a help shell without the actual rule body in static HTML.
+Neither response is treated as verified settlement rules.
+
+The next live run reached metadata/account HTTP but stopped before a price HTTP.
+A pure local replay of its reservation arithmetic passes. The generic retained
+per-task error did not identify the exact historical CAS branch; do not invent
+one. The v2 GitHub adapter now reads its own acknowledged quota writes at the
+immutable commit returned by GitHub, using the documented Contents `ref` query.
+It verifies the returned Git blob SHA against the exact bytes written. Conditional
+PUTs still use the expected content SHA against the CURRENT server branch; a
+foreign ledger update rejects the write and prevents any provider request. There
+is no retry, no force write, no counter refund/reset, and no deleted claim/history.
+Other callers retain the original adapter mode. A regression simulates lagging
+branch reads and verifies consecutive acknowledged commits, then introduces a
+real foreign update and checks that it is preserved and our update is rejected.
+
+Per-task failures now use the same exact safe diagnostic mapper as preflight.
+The new day's explicit preview uses its own dated window normally; old window
+claims are not cleared or resumed. New code still requires all three green CI
+checks before research publication. No modelling, release data, main or scheduler
+change is included in this correction.
