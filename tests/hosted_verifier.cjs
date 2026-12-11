@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const {verify, HOST, findAppFrame} = require('../scripts/verify_hosted_research.cjs');
+const {verify, HOST, findAppFrame, verifyBookmakerQuotes} = require('../scripts/verify_hosted_research.cjs');
 
 (async () => {
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nfl-host-check-'));
@@ -37,5 +37,16 @@ const {verify, HOST, findAppFrame} = require('../scripts/verify_hosted_research.
   assert.equal(wakeClicks,1);assert.equal(wakeState.clicks,1);
   assert.equal(await findAppFrame(sleepPage,HOST,100,wakeState),sleepFrame);
   assert.equal(wakeClicks,1);
+  let mounted=false;
+  const quoteCaption={waitFor:async()=>{},innerText:async()=> '483 genuine quote sides. Restrictions remain labelled.'};
+  const lazyTable={count:async()=>mounted?1:0,first(){return this},waitFor:async options=>{
+    assert.deepEqual(options,{state:'visible',timeout:90000});mounted=true;
+  }};
+  const quoteView={getByTestId:id=>id==='stDataFrame'?lazyTable:{filter:()=>({first:()=>quoteCaption})}};
+  assert.equal(await lazyTable.count(),0); // Old hosted assertion fails at this point.
+  const quoteReport={};await verifyBookmakerQuotes(quoteView,quoteReport);
+  assert.equal(mounted,true);assert.equal(quoteReport.bookmaker_quote_sides_visible,483);
+  const absentView={getByTestId:id=>id==='stDataFrame'?{first:()=>({waitFor:async()=>{const e=new Error('table absent');e.name='TimeoutError';throw e}})}:{filter:()=>({first:()=>quoteCaption})}};
+  await assert.rejects(()=>verifyBookmakerQuotes(absentView,{}),{name:'TimeoutError'});
   console.log('Hosted verifier safety tests passed');
 })().catch(()=>{console.error('Hosted verifier safety test failed');process.exitCode=1});

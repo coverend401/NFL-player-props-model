@@ -3,6 +3,18 @@ const fs = require('node:fs');
 const path = require('node:path');
 const HOST = 'https://nfl-props-research.streamlit.app';
 
+async function verifyBookmakerQuotes(view, report) {
+  const caption = view.getByTestId('stCaptionContainer').filter({hasText: /[1-9][0-9]* genuine quote sides/});
+  await caption.first().waitFor({timeout: 90000});
+  const count = (await caption.first().innerText()).match(/^([0-9]+) genuine quote sides/);
+  if (!count || Number(count[1]) < 1) throw new Error('BOOKMAKER_QUOTES_NOT_VISIBLE');
+  report.bookmaker_quote_sides_visible = Number(count[1]);
+  // The caption arrives before Streamlit's lazy-loaded dataframe component.
+  // Require the real table to become visible; an immediate count races its mount.
+  report.stage = 'workspace:Market Intelligence:quote_table';
+  await view.getByTestId('stDataFrame').first().waitFor({state: 'visible', timeout: 90000});
+}
+
 async function findAppFrame(page, baseUrl, timeout = 90000, wakeState = {clicks: 0}) {
   const origin = new URL(baseUrl).origin;
   if (new URL(page.url()).origin !== origin) throw new Error('UNEXPECTED_AUTH_REDIRECT');
@@ -142,12 +154,7 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
             } else report.selection_storage_in_app = 'NOT_OBSERVED';
           }
           if (workspace === 'Market Intelligence' && requireQuotes) {
-            const caption = view.getByTestId('stCaptionContainer').filter({hasText: /[1-9][0-9]* genuine quote sides/});
-            await caption.first().waitFor({timeout: 90000});
-            const count = (await caption.first().innerText()).match(/^([0-9]+) genuine quote sides/);
-            if (!count || Number(count[1]) < 1) throw new Error('BOOKMAKER_QUOTES_NOT_VISIBLE');
-            report.bookmaker_quote_sides_visible = Number(count[1]);
-            if (!(await view.getByTestId('stDataFrame').count())) throw new Error('BOOKMAKER_QUOTES_NOT_VISIBLE');
+            await verifyBookmakerQuotes(view, report);
           }
           if (workspace === 'Top 2 by Game') {
             for (const game of Object.keys(release.game_kickoffs)) {
@@ -176,7 +183,7 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
         const rejected = text.includes('Incorrect research password.');
         const runtimeBlocked = text.includes('SERVING_RUNTIME_MISMATCH') || text.includes('RUNTIME_PACKAGE_MISMATCH') || text.includes('PYTHON_RUNTIME_MISMATCH');
         const admissionBlocked = text.includes('Selected weekly serving release failed admission') || text.includes('Approved Cloud serving release unavailable');
-        const allowed = new Set(['UNEXPECTED_AUTH_REDIRECT', 'WRONG_RELEASE', 'APP_EXCEPTION', 'WRONG_DEPLOYED_COMMIT']);
+        const allowed = new Set(['UNEXPECTED_AUTH_REDIRECT', 'WRONG_RELEASE', 'APP_EXCEPTION', 'WRONG_DEPLOYED_COMMIT', 'BOOKMAKER_QUOTES_NOT_VISIBLE']);
         report.code = rejected ? 'AUTHENTICATION_REJECTED' : runtimeBlocked ? 'RUNTIME_COMPATIBILITY_BLOCKED' : admissionBlocked ? 'RELEASE_ADMISSION_BLOCKED' : allowed.has(error.message) ? error.message : error.name === 'TimeoutError' ? 'HOST_RENDER_TIMEOUT' : 'HOST_CHECK_FAILED';
         report.status = 'FAIL';
         await context.close();
@@ -189,7 +196,7 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
   return report;
 }
 
-module.exports = {verify, HOST, findAppFrame};
+module.exports = {verify, HOST, findAppFrame, verifyBookmakerQuotes};
 if (require.main === module) {
   (async () => {
     const root = process.cwd();
