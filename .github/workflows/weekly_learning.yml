@@ -34,6 +34,8 @@ on:
       - 'research_weekly_serving_active.json'
       - 'ops/**'
       - 'performance_research/**'
+      - 'scripts/verify_hosted_research.cjs'
+      - 'tests/hosted_verifier.cjs'
       - '.github/workflows/weekly_learning.yml'
 # Only standard Linux runners. No paid service, provider keys or production secrets.
 permissions:
