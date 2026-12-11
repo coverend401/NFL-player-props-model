@@ -31,3 +31,21 @@ The scheduler already registered on main remains unchanged. Model-only publicati
 Only existing free SportsGameOdds Amateur access, public-repository GitHub Actions, existing private GitHub storage and the existing Streamlit Community Cloud app are used. No account, subscription, trial, purchase, billing setting or paid resource was created. Quota planning estimates are not guarantees; the hard cap takes precedence over coverage. Codex account usage balance has not been inspected.
 
 Final collection and authenticated hosted receipts must be appended after execution; this document alone does not establish visible hosted bookmaker prices.
+
+## Executed collection and hosted evidence
+
+Operational quota code `04d48b5129d33dd7dd68f988f4aceb72c3313934` passed all required CI checks (Python 3.14 passed the one failed-job rerun). Research-only publication was `90d56aa595a76acb33263fafc86703f18c2eca96`; main stayed `330eb9f840643be2bfef045377468f0b1078a3d1`.
+
+Bounded Actions run `48772299515` completed. Its immutable safe receipt is `weekly_learning_state/bookmaker_checks/preview-48772299515-1/report.json`:
+
+- One metadata page returned eight events, seven matched the bounded target set.
+- Five fixtures were stored with verified private-cache readback: CHI–MIA, DEN–NYJ, HOU–WAS, IND–PHI and KC–CIN.
+- 483 genuine quote sides from FanDuel, DraftKings and BetMGM covered passing yards, passing attempts, completions, rushing yards, rushing attempts, receiving yards and receptions. Position-specific QB rushing-attempt coverage has not separately been established. No William Hill or Unibet prices appeared in this sample; this is not proof of universal provider unavailability.
+- Five stored price-response payloads were 47,597–64,691 bytes, HTTP 200, complete credential scan and no echo.
+- A NO–CAR task failed closed with `OPTIONAL_ODDS_STAGE_FAILED_CLOSED`. The receipt does not distinguish its exact post-transport cause. No retry occurred; two planned tasks remained uncompleted. Complete slate coverage is not claimed.
+- Provider usage rose from 42 to 56 of 2,500 objects (2,444 remaining). The bounded operation retained 15 HTTP attempts and 22 conservative reserved objects; none was refunded. No halt or unresolved in-flight attempt remained. Reset date is still unknown.
+- Automatically admitted/frozen priced selections: zero. Verified rule compatibility remains a genuine admission requirement; reference prices do not waive it.
+
+Authenticated hosted attempts `48773165726` and `48773796039` verified the correct deployment commit, private selection storage read availability and 483 visible quote sides. They failed at the immediate dataframe-existence assertion in Market Intelligence before completing all nine workspaces. This is not recorded as a full hosted pass. Verifier-only correction `5fb1f9251316df1cac9ef2557ae66bde770e853c` waits for the actual visible native table, retaining a bounded failure if it never mounts. Focused delayed-mount and missing-table regressions pass. Application and numerical code are unchanged.
+
+Rollback tag `research-before-quota-readback-20261211` preserves the previously working research commit. Rollback must never revert the private quota ledger or selection history. The scheduler's already approved main registration and `eea1b9830cc51714c36314a7d0587d311b37157b` bookmaker wrapper remain unchanged.
