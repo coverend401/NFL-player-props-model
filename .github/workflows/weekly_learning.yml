@@ -34,6 +34,8 @@ on:
       - 'research_weekly_serving_active.json'
       - 'ops/**'
       - 'performance_research/**'
+      - 'scripts/verify_frozen_weekly_replay.py'
+      - 'tests/test_frozen_pick_ties.py'
       - 'scripts/verify_hosted_research.cjs'
       - 'tests/hosted_verifier.cjs'
       - '.github/workflows/weekly_learning.yml'
