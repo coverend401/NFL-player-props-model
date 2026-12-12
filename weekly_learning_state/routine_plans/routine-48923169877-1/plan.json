@@ -1,0 +1,87 @@
+{
+  "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+  "directory": "research_inference_releases/weekly-routine-48923169877-1",
+  "manifest_sha256": "6849b43a424ef4c00ae0ba64250272e0aa662e12d323bdb7972e8b59d9fc5b53",
+  "prepared_at": "2026-12-12T03:11:32.210453+00:00",
+  "profile": "research_runtime_profiles/routine-weekly-routine-48923169877-1",
+  "release_id": "weekly-routine-48923169877-1",
+  "roof_challenger": {
+    "path": null,
+    "selection_promotion": false,
+    "status": "no_unknown_roof_rows"
+  },
+  "run_id": "routine-48923169877-1",
+  "scheduler": {
+    "checked_at": "2026-12-12T03:11:32.211938+00:00",
+    "cron_utc": [
+      "0 12 * * 2",
+      "0 14 * * 2",
+      "0 10 * * 4",
+      "0 10 * * 5",
+      "0 16 * * 3",
+      "0 14 * * 6",
+      "35 23 * * 1",
+      "35 23 * * 4",
+      "0 7 * * 0",
+      "35 16 * * 0",
+      "35 19 * * 0",
+      "20 15 * * 0",
+      "25 18 * * 0",
+      "40 22 * * 0",
+      "50 23 * * 0",
+      "35 22 * * 1",
+      "30 22 * * 4",
+      "45 11 * * 0",
+      "0 13 * * 0"
+    ],
+    "next_window_utc": "2026-12-12T14:00:00+00:00",
+    "status": "registered_active",
+    "timing": "GitHub schedule windows are best effort, not guaranteed start times"
+  },
+  "settlement": {
+    "availability": {
+      "records": 799,
+      "status": "availability_recorded",
+      "unmatched": 1
+    },
+    "completed_cycles": [
+      "settle-f0b6327ce96f3d7b-29c32fda3b44adf4",
+      "settle-8b49f76168f0f903-5c2a5df2ebbbc915",
+      "settle-674d9207152e6793-5c2a5df2ebbbc915",
+      "settle-a0b56e854dc0f309-5c2a5df2ebbbc915",
+      "settle-8df70dda0fb4db3f-0a26d2328b4652d4",
+      "settle-8bc1be9034ae861c-0a26d2328b4652d4",
+      "settle-62f13f0a27d9e5d1-0a26d2328b4652d4",
+      "settle-38680862fa406f29-0a26d2328b4652d4"
+    ],
+    "performance_baseline": {
+      "commercial_scope": "Private quote journal required; forecast accuracy is not betting hit rate",
+      "path": "weekly_learning_state/performance_baselines/c81690fbc0aa9864a3e26a8a",
+      "scored_rows": 1574,
+      "status": "updated"
+    },
+    "private_settlement": [
+      {
+        "cycle": "settle-38680862fa406f29-0a26d2328b4652d4",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-62f13f0a27d9e5d1-0a26d2328b4652d4",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-674d9207152e6793-5c2a5df2ebbbc915",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-8b49f76168f0f903-5c2a5df2ebbbc915",
+        "status": "no_frozen_selections"
+      }
+    ],
+    "waiting_for_authorised_cutoff": [
+      "weekly-routine-48702269437-1",
+      "weekly-routine-48588037880-1"
+    ]
+  },
+  "status": "prepared_not_published"
+}
