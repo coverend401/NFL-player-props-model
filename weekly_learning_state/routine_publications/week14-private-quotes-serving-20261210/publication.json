@@ -1,0 +1,15 @@
+{
+  "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+  "certificate_sha256": "e63d4e59baf9dfea35b0cf07c5116a55d676aed23310591fe6a5ae2e30b5ba84",
+  "code_revision": "5244097",
+  "manifest_sha256": "63042a2e0a221774fcda8971464ecc38e305403543c24388f8ff25350f4d7b0a",
+  "path": "research_inference_releases/weekly-routine-48588037880-1",
+  "profile": "research_runtime_profiles/routine-weekly-routine-48588037880-1",
+  "published_at": "2026-12-10T16:23:24.711965+00:00",
+  "release_id": "weekly-routine-48588037880-1",
+  "storage": {
+    "mode": "forecast_only",
+    "reason": "Private quoted-selection storage is not configured",
+    "verified": false
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "capture.json": "8f69a4738b8c1260d186e1ae729565a6d09e7b7f424f4c2df7d4a06047eb7de2",
+    "predictions.parquet": "540b38f14928e7df2a7638b3de3d2b39fbe2bfaa4a9a0baad2a0efdd08eedb0b"
+  },
+  "id": "902ce36cceca98e7e7688c73",
+  "kind": "performance_captures",
+  "schema": 1
+}

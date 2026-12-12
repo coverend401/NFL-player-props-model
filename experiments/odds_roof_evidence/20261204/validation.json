@@ -1,0 +1,39 @@
+{
+  "original_full_regression": {
+    "python312": {
+      "tests": 679,
+      "skips": 60,
+      "passed": true
+    },
+    "python314": {
+      "tests": 679,
+      "skips": 11,
+      "passed": true
+    }
+  },
+  "final_focused_regression": {
+    "python312": {
+      "tests": 42,
+      "skips": 1,
+      "passed": true
+    },
+    "python314": {
+      "tests": 42,
+      "skips": 0,
+      "passed": true
+    }
+  },
+  "exact_probability_replay_rows": 11540,
+  "local_entrypoint": {
+    "workspaces": 9,
+    "fixtures": 13,
+    "complete_rows": 592,
+    "passed": true
+  },
+  "authenticated_hosted_baseline_verified": true,
+  "new_code_deployed": false,
+  "provider_calls": 0,
+  "quota_writes": 0,
+  "promotion": false,
+  "additional_eligible_live_selections": 0
+}

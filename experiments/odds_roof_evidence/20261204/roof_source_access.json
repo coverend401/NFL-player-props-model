@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://www.colts.com/rss/news",
+    "error_type": "ProxyError",
+    "roof_confirmation": false
+  },
+  {
+    "url": "https://www.azcardinals.com/rss/news",
+    "error_type": "ProxyError",
+    "roof_confirmation": false
+  },
+  {
+    "url": "https://www.atlantafalcons.com/rss/news",
+    "error_type": "ProxyError",
+    "roof_confirmation": false
+  }
+]

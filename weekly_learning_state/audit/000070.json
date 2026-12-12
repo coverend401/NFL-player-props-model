@@ -1,0 +1,10 @@
+{
+  "action": "research_serving_recertified",
+  "at": "2026-12-03T16:39:02.941061+00:00",
+  "details": {
+    "certificate_sha256": "76593affa5ec1bcf04c4721d9bbb4d4a6df9a0502b7252a2f6dceffba7e8c1ea",
+    "forecast_values_changed": false,
+    "release_id": "weekly-week13-restore-20261203"
+  },
+  "previous_sha256": "38ba2e518d0a824d092e9595f14340f0008088c46956ece1ee7ddd6e83aafa0b"
+}

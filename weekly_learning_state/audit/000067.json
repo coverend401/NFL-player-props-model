@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-03T16:11:02.759955+00:00",
+  "details": {
+    "id": "weekly-week13-restore-20261203",
+    "kind": "learning_shadows",
+    "manifest_sha256": "f9fd90279a1ccc3d73c0555ea5d15d6f72b7fe14a7542a7ad00a485d1f9805dc"
+  },
+  "previous_sha256": "3a73219e262bf795a62582106d9ebe8c614857647ea4f4654a37d1ff1ce63867"
+}

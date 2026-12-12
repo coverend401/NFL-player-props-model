@@ -1,0 +1,11 @@
+{
+  "attempts": 1,
+  "checked_at": "2026-12-04T09:58:43.487Z",
+  "code": "AUTHENTICATED_RELEASE_VERIFIED",
+  "fixtures": 14,
+  "host": "https://nfl-props-research.streamlit.app",
+  "release_id": "weekly-week13-restore-20261203",
+  "selected_manifest_sha256": "3b062527133c59777136eb3563b4202486d3d3979804363074fa61912f0015ad",
+  "status": "PASS",
+  "workspaces": 9
+}

@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "collect_preview": "skipped",
+    "cycle": "success",
+    "regression (3.12)": "success",
+    "regression (3.14)": "success",
+    "verify_storage_host": "skipped"
+  },
+  "fingerprint": "7240d1e45b6206dc787b181a7b5a90b260157c0a1e15f14de16d470fa39f37ea",
+  "revision": "013703b1d1e6071529cd1d2aa4e32ece59eefc8e"
+}

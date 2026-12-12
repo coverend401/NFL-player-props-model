@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "(inputs.mode == 'verify-storage-host' || inputs.mode == 'verify-host') && 'cycle-not-requested' || 'cycle'": "skipped",
+    "cycle": "success",
+    "regression (3.12)": "success",
+    "regression (3.14)": "success",
+    "verify_storage_host": "skipped"
+  },
+  "fingerprint": "2c38f05f3fad5fc009d581bf3f32827287caa3e1bc5c19167beb5af73f5a46c5",
+  "revision": "8948aa4c41997a4d6c527155d29be0be1a6e6f6c"
+}

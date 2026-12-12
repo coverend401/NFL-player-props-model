@@ -1,0 +1,11 @@
+{
+  "files": {
+    "capture.json": "5741178125eca669de50d3a771d2237198c50bc66e097510f3ffb0aa003d29cc",
+    "coherence.parquet": "e64b615b46f4caba9ede60975928d2096e05be7fe828d34450264b92f550d0c9",
+    "predictions.parquet": "f892e04ea2cc7b59c11ad92e8211f8b19fa41148d5ed6f731353361ade45f175",
+    "teams.parquet": "2d7d9dd4a11035d315a7027658895041ccd2caeec3afba8170adedb0995ab084"
+  },
+  "id": "weekly-week13-restore-20261203",
+  "kind": "script_captures",
+  "schema": 1
+}

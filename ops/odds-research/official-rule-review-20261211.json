@@ -1,0 +1,59 @@
+{
+  "retrieved_at": "2026-12-11T10:39:35.445815+00:00",
+  "bookmaker": "draftkings",
+  "discovery_page": "https://sportsbook.draftkings.com/help/sport-rules/football",
+  "discovery_client_asset": "https://sportsbook.draftkings.com/assets/client.03a727250e2a60dd0369.js",
+  "client_sha256": "fe7af3b0129d6b5c9f2d6e55717c6f8e4c9cd1da127d50eb10288536d6645382",
+  "documents": [
+    {
+      "source": "https://sportsbook.draftkings.com/legal/contentstack-bucket/legal/sport_rules_dke/US-SB_ent/football.json",
+      "sha256": "7fab6ec692a2f0168ec8f2d34725f16e7043b490b35fe52c1868f6e307addbc5",
+      "bytes": 43184,
+      "http_status": 200,
+      "document_version": 30,
+      "source_updated_at": "2026-09-25T05:32:18.772Z"
+    },
+    {
+      "source": "https://sportsbook.draftkings.com/legal/contentstack-bucket/legal/general_rules_dke/US-SB_ent/generalRules.json",
+      "sha256": "a78f9544371789c72c51977f202a617fad398680b8656ca520d018282b0120f0",
+      "bytes": 51970,
+      "http_status": 200,
+      "document_version": 30,
+      "source_updated_at": "2026-07-10T05:54:52.325Z"
+    },
+    {
+      "source": "https://sportsbook.draftkings.com/legal/contentstack-bucket/legal/market_rules_dke/US-SB_ent/marketRules.json",
+      "sha256": "82544a815dbbaa706b5295622bf84cbc1efd44c5c74d5135af1ef87f01cafc16",
+      "bytes": 28720,
+      "http_status": 200,
+      "document_version": 37,
+      "source_updated_at": "2026-07-10T05:54:52.145Z"
+    }
+  ],
+  "participation": "at least one play in the applicable event, not explicitly offensive-only",
+  "overtime": "included in full-game football settlement; football-specific rule overrides general default",
+  "injury": "non-Under full-game NFL wagers accepted before first-half end can void for qualifying injury/illness absence from second half and timely team/league confirmation; unconditional settlements excepted",
+  "optional_protection": "Early Exit+ requires a purchased option and is not assumed or enabled",
+  "push": "straight full-stake refund; pushed parlay leg remains staked with remaining legs",
+  "postponement": "football-specific scheduling-week and seven-calendar-day provisions apply",
+  "interruption": "football-specific 72-hour and remaining-regulation-time conditions apply, with unconditional-settlement exceptions",
+  "jurisdiction": "anonymous US-SB help; general document names Crown WV Gaming Inc.; API quote jurisdiction not established",
+  "automatic_selection_rule_supported": false,
+  "reason": "Not equivalent to current offensive_participation_full_refund_push; do not silently map",
+  "fanduel": {
+    "status": "origin_access_denied",
+    "http_status": 403,
+    "verified_rules": false
+  },
+  "market_scope": [
+    "passing_yards",
+    "passing_attempts",
+    "completions",
+    "rushing_yards",
+    "rushing_attempts",
+    "qb_rushing_yards",
+    "qb_rushing_attempts",
+    "receiving_yards",
+    "receptions"
+  ]
+}

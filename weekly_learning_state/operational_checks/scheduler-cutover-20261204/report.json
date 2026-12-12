@@ -1,0 +1,76 @@
+{
+  "authenticated_production_forecasts_verified": false,
+  "certification": {
+    "complete_rows": 592,
+    "eligibility_counts": {
+      "eligible": 366,
+      "ineligible": 88,
+      "unresolved": 130
+    },
+    "exact_replay": true,
+    "fixtures": 13,
+    "forecast_rows": 678,
+    "models_verified": 9,
+    "top_picks": 22,
+    "top_two_rows": 22
+  },
+  "hosted_verification": {
+    "checked_at": "2026-12-04T10:51:46.065Z",
+    "code": "AUTHENTICATED_RELEASE_VERIFIED",
+    "deployed_commit": "1e1a46f8e2fd7d64f184bd1de4d7db4f0c4f75cb",
+    "fixtures": 13,
+    "release_id": "weekly-routine-47318273888-1",
+    "selection_storage_in_app": "READ_AVAILABLE",
+    "status": "PASS",
+    "workspaces": 9
+  },
+  "known_production_certifi_mismatch_resolved": false,
+  "main_changed_files": [
+    ".github/workflows/scheduled_research.yml"
+  ],
+  "manual_refresh_run": 47318273888,
+  "manual_refresh_status": "success",
+  "merge_sha": "b63572da2c3467804526067c61f89e5e392ab4bf",
+  "methodology_promoted": false,
+  "owner_approved_existing_production_compatibility_risk": true,
+  "paid_resources_created": false,
+  "prior_release_retained": "weekly-week13-restore-20261203",
+  "private_storage": {
+    "checked_at": "2026-12-04T10:44:47.595394+00:00",
+    "conditional_write": true,
+    "mode": "quoted_research_enabled",
+    "private": true,
+    "read_backs": 2,
+    "selection_records_created": 0,
+    "verified": true
+  },
+  "production_health_http": 303,
+  "production_pointer_unchanged": true,
+  "production_source_models_dependencies_data_unchanged": true,
+  "removed_rows": 57,
+  "removed_started_fixture": "2026_13_KC_LA",
+  "research_release": "weekly-routine-47318273888-1",
+  "reviewed_head": "93805750f577dd97a9d4953cec21ee8c9601005a",
+  "scheduler": {
+    "checked_at": "2026-12-04T10:57:36.144726+00:00",
+    "cron_utc": [
+      "0 12 * * 2",
+      "0 14 * * 2",
+      "0 10 * * 4",
+      "0 10 * * 5",
+      "0 16 * * 3",
+      "0 14 * * 6",
+      "35 23 * * 1",
+      "35 23 * * 4",
+      "0 7 * * 0",
+      "35 16 * * 0",
+      "35 19 * * 0"
+    ],
+    "next_window_utc": "2026-12-05T14:00:00+00:00",
+    "status": "registered_active",
+    "timing": "GitHub schedule windows are best effort, not guaranteed start times"
+  },
+  "sports_game_odds_requests": 0,
+  "ui_model_only_top_picks": 12,
+  "ui_model_only_top_two_rows": 22
+}

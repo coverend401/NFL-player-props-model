@@ -1,0 +1,11 @@
+{
+  "action": "refresh_candidate_readiness",
+  "at": "2026-12-08T22:48:56.682891+00:00",
+  "details": {
+    "reason": "Empty or mixed inference forecasts",
+    "reason_type": "ValueError",
+    "status": "blocked",
+    "target_week": 14
+  },
+  "previous_sha256": "48b4a2fa9e6bc95a468490a842f7fcc109788185f253289d2de436158a0a1e44"
+}

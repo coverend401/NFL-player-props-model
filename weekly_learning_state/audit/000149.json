@@ -1,0 +1,11 @@
+{
+  "action": "existing_bundle_imported_preserved",
+  "at": "2026-12-05T09:07:30.160055+00:00",
+  "details": {
+    "id": "odds-cutover-20261205",
+    "kind": "operational_checks",
+    "manifest_sha256": "8505b5d823d0d75fc53dcc9bd999ebb17ecb0b6856c2effd2b045531301edcdf",
+    "source_revision": "a6eb4595ed117a524ef82bd84d934656e399c7a9"
+  },
+  "previous_sha256": "0d0386169909177f284309e1b82fe0a24be806a453709f0ae26dfd6b48aba4fe"
+}
