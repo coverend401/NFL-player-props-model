@@ -196,7 +196,14 @@ async function verify({browserType, password, release, output, baseUrl = HOST, e
   return report;
 }
 
-module.exports = {verify, HOST, findAppFrame, verifyBookmakerQuotes};
+function requireUpcoming(release, now = Date.now()) {
+  const times = Object.values(release.game_kickoffs || {}).map(value => Date.parse(value));
+  if (!times.length || times.some(value => !Number.isFinite(value)) || !times.some(value => value - 3600000 > now)) {
+    throw new Error('STALE_RESEARCH_SLATE');
+  }
+}
+
+module.exports = {verify, HOST, findAppFrame, verifyBookmakerQuotes, requireUpcoming};
 if (require.main === module) {
   (async () => {
     const root = process.cwd();
@@ -205,6 +212,7 @@ if (require.main === module) {
     if (!directory.startsWith(path.join(root, 'research_inference_releases') + path.sep)) throw new Error('INVALID_RELEASE_PATH');
     const release = JSON.parse(fs.readFileSync(path.join(directory, 'manifest.json')));
     if (release.release_id !== pointer.release_id) throw new Error('WRONG_RELEASE');
+    requireUpcoming(release);
     const {chromium} = require(process.env.NFL_PLAYWRIGHT_ROOT || 'playwright');
     const executable = process.env.NFL_RESEARCH_BROWSER_EXECUTABLE || '';
     if (executable && !['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].includes(executable)) throw new Error('UNAPPROVED_BROWSER_EXECUTABLE');

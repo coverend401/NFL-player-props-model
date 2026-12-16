@@ -1,0 +1,64 @@
+{
+  "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+  "directory": "research_inference_releases/weekly-routine-49738996487-1",
+  "manifest_sha256": "2c38006cb0839f56217211b0c846f2696d3ca88965e7745178a69807d5fc63a0",
+  "prepared_at": "2026-12-16T23:47:01.670107+00:00",
+  "profile": "research_runtime_profiles/routine-weekly-routine-49738996487-1",
+  "release_id": "weekly-routine-49738996487-1",
+  "roof_challenger": {
+    "path": "roof_shadows/weekly-routine-49738996487-1",
+    "selection_promotion": false,
+    "status": "captured_shadow_only"
+  },
+  "run_id": "rollover-recovery-20261216",
+  "scheduler": {
+    "checked_at": "2026-12-16T23:47:01.670612+00:00",
+    "cron_utc": [
+      "0 12 * * 2",
+      "0 14 * * 2",
+      "0 10 * * 4",
+      "0 10 * * 5",
+      "0 16 * * 3",
+      "0 14 * * 6",
+      "35 23 * * 1",
+      "35 23 * * 4",
+      "0 7 * * 0",
+      "35 16 * * 0",
+      "35 19 * * 0",
+      "20 15 * * 0",
+      "25 18 * * 0",
+      "40 22 * * 0",
+      "50 23 * * 0",
+      "35 22 * * 1",
+      "30 22 * * 4",
+      "45 11 * * 0",
+      "0 13 * * 0"
+    ],
+    "next_window_utc": "2026-12-17T10:00:00+00:00",
+    "status": "registered_active",
+    "timing": "GitHub schedule windows are best effort, not guaranteed start times"
+  },
+  "settlement": {
+    "availability": {
+      "records": 798,
+      "status": "availability_recorded",
+      "unmatched": 2
+    },
+    "completed_cycles": [],
+    "performance_baseline": {
+      "commercial_scope": "Private quote journal required; forecast accuracy is not betting hit rate",
+      "path": "weekly_learning_state/performance_baselines/5e1056673b85408eabf3f6a8",
+      "scored_rows": 2247,
+      "status": "updated"
+    },
+    "private_settlement": [
+      {
+        "status": "private_storage_not_configured"
+      }
+    ],
+    "waiting_for_authorised_cutoff": [
+      "weekly-routine-49738996487-1"
+    ]
+  },
+  "status": "prepared_not_published"
+}

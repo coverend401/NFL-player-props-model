@@ -48,5 +48,6 @@ const {verify, HOST, findAppFrame, verifyBookmakerQuotes} = require('../scripts/
   assert.equal(mounted,true);assert.equal(quoteReport.bookmaker_quote_sides_visible,483);
   const absentView={getByTestId:id=>id==='stDataFrame'?{first:()=>({waitFor:async()=>{const e=new Error('table absent');e.name='TimeoutError';throw e}})}:{filter:()=>({first:()=>quoteCaption})}};
   await assert.rejects(()=>verifyBookmakerQuotes(absentView,{}),{name:'TimeoutError'});
+  require('./hosted_freshness.cjs');
   console.log('Hosted verifier safety tests passed');
 })().catch(()=>{console.error('Hosted verifier safety test failed');process.exitCode=1});

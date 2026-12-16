@@ -332,7 +332,7 @@ def recent_candidate(store, now, max_age):
     return max(choices, key=lambda x: x[0])[1] if choices else None
 
 
-def prepare(store, run_id, *, reuse=True):
+def prepare(store, run_id, *, reuse=True, resume_directory=None):
     safe_id(run_id)
     existing = store.root / "routine_plans" / run_id
     if existing.exists():
@@ -344,6 +344,21 @@ def prepare(store, run_id, *, reuse=True):
     directory = (
         recent_candidate(store, now, policy["minimum_refresh_hours"]) if reuse else None
     )
+    if resume_directory is not None:
+        # Explicit recovery of a certified but unpublished interrupted build.
+        # Preserve its original prediction/source timestamps and all gates.
+        from .contract import validate_operational
+        from .slate_freshness import require_upcoming
+        from .sources import verify_snapshot
+
+        directory = Path(resume_directory).resolve()
+        authority(directory)
+        validate_operational(directory, ROOT, replay=True)
+        receipt = json.loads((directory / "admission.json").read_text())
+        verify_snapshot(ROOT / receipt["source_path"], max_age_hours=48)
+        manifest = json.loads((directory / "manifest.json").read_text())
+        if require_upcoming(manifest, now=now) != len(manifest["game_kickoffs"]):
+            raise ValueError("Interrupted candidate is no longer wholly predecision")
     if directory is None:
         from .operations import prepare_latest
 
@@ -445,30 +460,36 @@ if __name__ == "__main__":
     p.add_argument("--no-reuse", action="store_true")
     a = p.parse_args()
     store = Store(ROOT / "weekly_learning_state")
+    from .validation_session import validated_admissions
+
     try:
-        if a.stage == "prepare":
-            print(prepare(store, a.id, reuse=not a.no_reuse))
-        elif a.stage == "publish":
-            print(encoded(publish(store, store.root / "routine_plans" / a.id)))
-        else:
-            from research_platform.weekly_serving import ACTIVE, selected
+        with validated_admissions():
+            if a.stage == "prepare":
+                print(prepare(store, a.id, reuse=not a.no_reuse))
+            elif a.stage == "publish":
+                print(encoded(publish(store, store.root / "routine_plans" / a.id)))
+            else:
+                from research_platform.weekly_serving import ACTIVE, selected
 
-            from .availability import collect
-            from .code_trust import approved_code
+                from .availability import collect
+                from .code_trust import approved_code
 
-            approved_code(store)
-            if selected() is None:
-                raise ValueError(
-                    "No admitted current serving release for availability refresh"
-                )
-            profile = ROOT / json.loads(ACTIVE.read_text())["profile"]
-            mapping = json.loads((profile / "player_ids.json").read_text())
-            availability = collect(store, a.id, mapping)
-            from roof_research.integration import reassess as reassess_roof
+                approved_code(store)
+                if selected() is None:
+                    raise ValueError(
+                        "No admitted current serving release for availability refresh"
+                    )
+                from .slate_freshness import require_upcoming
 
-            selected_release = selected()[2]["release_id"]
-            availability["roof_challenger"] = reassess_roof(store, selected_release)
-            print(encoded(availability))
+                require_upcoming(selected()[2])
+                profile = ROOT / json.loads(ACTIVE.read_text())["profile"]
+                mapping = json.loads((profile / "player_ids.json").read_text())
+                availability = collect(store, a.id, mapping)
+                from roof_research.integration import reassess as reassess_roof
+
+                selected_release = selected()[2]["release_id"]
+                availability["roof_challenger"] = reassess_roof(store, selected_release)
+                print(encoded(availability))
     except (ValueError, OSError, KeyError, TypeError, AssertionError) as error:
         with store.transaction():
             store.publish(
