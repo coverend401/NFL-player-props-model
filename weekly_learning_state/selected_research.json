@@ -1,20 +1,20 @@
 {
   "checks": {
-    "complete_rows": 115,
+    "complete_rows": 751,
     "eligibility_counts": {
-      "eligible": 61,
-      "ineligible": 392,
-      "unresolved": 143
+      "eligible": 466,
+      "ineligible": 68,
+      "unresolved": 75
     },
     "exact_replay": true,
-    "fixtures": 2,
-    "forecast_rows": 115,
+    "fixtures": 16,
+    "forecast_rows": 856,
     "models_verified": 9,
-    "top_picks": 4,
-    "top_two_rows": 4
+    "top_picks": 28,
+    "top_two_rows": 28
   },
-  "manifest_sha256": "89a14f4e442aee083d6bf9c442a5d822a2b568d438972908126db4e1a8689946",
-  "path": "research_inference_releases/weekly-routine-49173784220-1",
-  "release_id": "weekly-routine-49173784220-1",
-  "selected_at": "2026-12-13T22:47:09.383186+00:00"
+  "manifest_sha256": "2c38006cb0839f56217211b0c846f2696d3ca88965e7745178a69807d5fc63a0",
+  "path": "research_inference_releases/weekly-routine-49738996487-1",
+  "release_id": "weekly-routine-49738996487-1",
+  "selected_at": "2026-12-17T00:41:03.835656+00:00"
 }

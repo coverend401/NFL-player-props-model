@@ -1,0 +1,9 @@
+{
+  "files": {
+    "publication.json": "176ba96ee4ab2451212be5bc4219e707246108ac287ad145e650c8984469e6e8",
+    "rollback.json": "955245012d1da647a15a03b4aeb632489ee87b7cf00853ef32de17d512ba2a82"
+  },
+  "id": "rollover-recovery-20261216",
+  "kind": "routine_publications",
+  "schema": 1
+}
