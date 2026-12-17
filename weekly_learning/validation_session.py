@@ -74,6 +74,10 @@ def validated_admissions():
             now=at,
         )
         repo, path = Path(repo).resolve(), Path(path).resolve()
+        if not path.is_relative_to(repo):
+            # Builder receipts are transient: validate fully on every call and
+            # do not retain their paths after the builder cleans up its inputs.
+            return cloned(repo, path, policy, now=at)
         key_policy = hashlib.sha256(
             json.dumps(policy, sort_keys=True).encode()
         ).hexdigest()

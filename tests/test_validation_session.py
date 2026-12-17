@@ -97,6 +97,30 @@ class ValidationSessionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "future admission"):
                 self.check("2026-12-14T00:00:00Z")
 
+    def test_temporary_receipt_can_be_cleaned_before_operation_exit(self):
+        with validated_admissions(), tempfile.TemporaryDirectory() as temp:
+            receipt = Path(temp) / "admission.json"
+            receipt.write_text(self.paths[-1].read_text())
+            admission.validate_receipt(
+                self.root, receipt, self.policy, now="2026-12-16T00:00:00Z"
+            )
+
+    def test_temporary_receipt_is_fully_revalidated_on_every_call(self):
+        with validated_admissions(), tempfile.TemporaryDirectory() as temp:
+            receipt = Path(temp) / "admission.json"
+            record = json.loads(self.paths[-1].read_text())
+            receipt.write_text(json.dumps(record))
+            admission.validate_receipt(
+                self.root, receipt, self.policy, now="2026-12-16T00:00:00Z"
+            )
+            record["created_at"] = "2026-12-16T00:00:00Z"
+            receipt.write_text(json.dumps(record))
+            result = admission.validate_receipt(
+                self.root, receipt, self.policy, now="2026-12-16T00:00:00Z"
+            )
+            self.assertEqual(result["created_at"], record["created_at"])
+            self.assertEqual(CALLS.count("admission.json"), 2)
+
     def test_seal_checked_even_on_cache_hit(self):
         with validated_admissions():
             self.check()
