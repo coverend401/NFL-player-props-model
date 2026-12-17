@@ -87,12 +87,14 @@ jobs:
           root=Path('weekly_learning_state')
           paths=[str(p) for p in root.iterdir() if p.name not in {'sources','builds'} and not p.name.startswith('.') and not p.name.endswith('.lock')]
           policy=json.loads(Path('weekly_learning/policy.json').read_text())
-          for source in (root/'sources').glob('*'):
-              receipt=source/'operational_admission.json'
-              if receipt.exists():
-                  try: validate_receipt(Path.cwd(),receipt,policy)
-                  except (OSError,ValueError,KeyError,TypeError): continue
-                  paths.append(str(source))
+          from weekly_learning.validation_session import validated_admissions
+          with validated_admissions():
+              for source in (root/'sources').glob('*'):
+                  receipt=source/'operational_admission.json'
+                  if receipt.exists():
+                      try: validate_receipt(Path.cwd(),receipt,policy)
+                      except (OSError,ValueError,KeyError,TypeError): continue
+                      paths.append(str(source))
           paths += [str(p) for p in Path('research_inference_releases').glob('weekly-*')]
           paths += [str(p) for p in Path('research_runtime_profiles').glob('routine-*')]
           # Never persist partial pointers, even if an earlier publication stage failed.

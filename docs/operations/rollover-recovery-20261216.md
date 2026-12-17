@@ -34,7 +34,13 @@ Existing immutable Week 14 completed reports are reused, not rewritten.
 
 No main workflow, scheduler pin, production dependency, model or quota changes.
 The existing pinned routine workflow checks out operational Python from
-`research-serving`, so the targeted fix takes effect without a main commit.
+`research-serving`, so the preparation fix takes effect without a main commit.
+Its persistence step is embedded in the pinned workflow itself and needs the
+same operation-scoped validation. The research workflow and CI replay helper
+are updated accordingly; activating the embedded persistence fix requires a
+separate, one-line main scheduler pin update, pending explicit owner approval.
+No main change is made here. The first CI run was superseded to cover this
+additional validation path, rather than accept a partial timeout correction.
 Existing scheduler windows remain best effort; next refresh is December 17,
 10:00 UTC. Bookmaker collection retains its separate budget, T−180/T−60 window,
 private storage and settlement-rule gates; stale December 11 quotes cannot be

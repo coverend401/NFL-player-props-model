@@ -82,7 +82,9 @@ def run(baseline):
         from weekly_learning import contract as module
     else:
         from research_platform import cloud_weekly_contract as module
-    with recorded_tie_validation(module):
+    from weekly_learning.validation_session import validated_admissions
+
+    with validated_admissions(), recorded_tie_validation(module):
         for profile, directory in CANDIDATES.items():
             certify(
                 baseline=baseline, verify=True, profile=profile, directory=directory

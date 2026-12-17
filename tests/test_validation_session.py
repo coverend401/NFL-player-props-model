@@ -105,3 +105,24 @@ class ValidationSessionTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "sealed"),
             ):
                 self.check()
+
+
+class ValidationIntegrationTests(unittest.TestCase):
+    def test_persistence_and_replay_each_open_validation_session(self):
+        from weekly_learning.store import ROOT
+
+        workflow = (ROOT / ".github/workflows/routine_learning.yml").read_text()
+        start = workflow.index(
+            "from weekly_learning.validation_session import validated_admissions"
+        )
+        end = workflow.index(
+            "paths += [str(p) for p in Path('research_inference_releases')", start
+        )
+        block = workflow[start:end]
+        self.assertIn("with validated_admissions():", block)
+        self.assertIn("for source in (root/'sources').glob('*'):", block)
+        self.assertIn("validate_receipt(Path.cwd(),receipt,policy)", block)
+        helper = (ROOT / "scripts/verify_frozen_weekly_replay.py").read_text()
+        self.assertIn(
+            "with validated_admissions(), recorded_tie_validation(module):", helper
+        )
