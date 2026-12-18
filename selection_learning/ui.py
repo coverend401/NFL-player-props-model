@@ -22,6 +22,9 @@ def backend():
 
 
 def render(frame, fixtures, release, mode, *, admitted_current=None):
+    from sgo_research.draftkings_ui import render as native_bookmaker
+
+    native_bookmaker(frame, release, mode=mode)
     scope = release.get("fixture_slate", {})
     week = f"{scope['season']}-{scope['week']:02d}" if scope else None
     if st.session_state.get("line_week") != week:
@@ -147,6 +150,12 @@ def render(frame, fixtures, release, mode, *, admitted_current=None):
                 try:
                     if not confirmed:
                         raise ValueError("Quote and settlement confirmation required")
+                    from sgo_research.draftkings import is_draftkings
+
+                    if is_draftkings(book):
+                        raise ValueError(
+                            "DraftKings requires the native bookmaker settlement adapter"
+                        )
                     r = live.loc[identity]
                     raw = {
                         "game_id": r.game_id,

@@ -10,6 +10,9 @@ from .store import ROOT, Store
 
 def render():
     st.markdown("### Weekly Learning")
+    from sgo_research.draftkings_ui import render as native_bookmaker
+
+    native_bookmaker(None, {}, mode="learning")
     from .performance import latest, selection_performance
 
     with st.expander("Measured performance and recurring weaknesses", expanded=True):

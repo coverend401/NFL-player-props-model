@@ -173,6 +173,36 @@ def admitted_propositions(snapshot, slate, release, forecasts, now, *, rules):
     rows, issues = comparisons(snapshot, slate, release, now)
     accepted = []
     for r in rows:
+        if r.get("bookmaker") == "draftkings":
+            from .draftkings import assess, quote_input
+
+            quote = quote_input(r)
+            matched = forecasts[
+                forecasts.game_id.eq(quote["game_id"])
+                & forecasts.player_id.eq(quote["player_id"])
+                & forecasts.market.eq(quote["market"])
+            ]
+            decision = (
+                assess(quote, matched.iloc[0].to_dict(), now=now)
+                if len(matched) == 1
+                else {
+                    "status": "withheld",
+                    "reasons": ["forecast_identity_or_eligibility_unavailable"],
+                }
+            )
+            if decision["status"] == "WATCH" and not set(
+                r.get("comparison_status", "").split("; ")
+            ) - {"settlement_rules_unverified", "UK_bookmaker_variant_unverified", ""}:
+                accepted.append(decision)
+            else:
+                issues.append(
+                    {
+                        "reason": "draftkings_native_restricted",
+                        "details": decision.get("reasons", []),
+                        "game_id": r.get("game_id"),
+                    }
+                )
+            continue
         rule = rules.get((r["bookmaker"], r["model_market"]))
         reasons = set(r.get("comparison_status", "").split("; "))
         if (

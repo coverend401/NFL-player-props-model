@@ -1,0 +1,61 @@
+{
+  "source_revision": "f309df2181b68c8958514e8860d726edd3f56626",
+  "files": {
+    "research_runtime_profiles/routine-weekly-routine-47318273888-1/certificate.json": {
+      "sha256": "cf737fbcf068ccad9b797a702ecc0f744ce66e2a7ac9cec7cf3373f39f88ba54",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/cf737fbcf068ccad9b797a702ecc0f744ce66e2a7ac9cec7cf3373f39f88ba54.json"
+    },
+    "research_runtime_profiles/routine-weekly-routine-47501351698-1/certificate.json": {
+      "sha256": "3c917f02219be89affcbfdeea6a4bde1120fbc1c60f85709cf718280c393cff2",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/3c917f02219be89affcbfdeea6a4bde1120fbc1c60f85709cf718280c393cff2.json"
+    },
+    "research_runtime_profiles/routine-weekly-routine-47671467546-1/certificate.json": {
+      "sha256": "24a3aa7e12dba66a1e13a6ff460f99b2dcec19ecdfb5ff42978295a9078f2da2",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/24a3aa7e12dba66a1e13a6ff460f99b2dcec19ecdfb5ff42978295a9078f2da2.json"
+    },
+    "research_runtime_profiles/routine-weekly-routine-48588037880-1/certificate.json": {
+      "sha256": "e63d4e59baf9dfea35b0cf07c5116a55d676aed23310591fe6a5ae2e30b5ba84",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/e63d4e59baf9dfea35b0cf07c5116a55d676aed23310591fe6a5ae2e30b5ba84.json"
+    },
+    "research_runtime_profiles/routine-weekly-routine-48702269437-1/certificate.json": {
+      "sha256": "73798592429ff976aad63bd9535ac53a7bdfcb6a05e8d91e5cd4967ef176aae5",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/73798592429ff976aad63bd9535ac53a7bdfcb6a05e8d91e5cd4967ef176aae5.json"
+    },
+    "research_runtime_profiles/routine-weekly-routine-initial-20261127/certificate.json": {
+      "sha256": "283654b841f23cf1e934ecb9310128c781c89ca76d6cc884628b708627d93c29",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/283654b841f23cf1e934ecb9310128c781c89ca76d6cc884628b708627d93c29.json"
+    },
+    "research_runtime_profiles/routine-weekly-week13-restore-20261203/certificate.json": {
+      "sha256": "ff5cf5c2ace896be1ffa60526c52a0d5c963a4ef0efece5bc56ff682724afd5f",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/ff5cf5c2ace896be1ffa60526c52a0d5c963a4ef0efece5bc56ff682724afd5f.json"
+    },
+    "research_runtime_profiles/week11-certifi-20261120-v1/certificate.json": {
+      "sha256": "39c5303fbadabfd09147e4fff33b834877820257136fbbf9d9472a257e22473d",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/39c5303fbadabfd09147e4fff33b834877820257136fbbf9d9472a257e22473d.json"
+    },
+    "research_runtime_profiles/week12-certifi-20261120-v1/certificate.json": {
+      "sha256": "d9ea2256ffc07599d1124490c76f2b2d5ac3564e0957869053ded51157677e31",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/d9ea2256ffc07599d1124490c76f2b2d5ac3564e0957869053ded51157677e31.json"
+    },
+    "research_runtime_profiles/week12-remaining-certifi-20261120-v1/certificate.json": {
+      "sha256": "ed2968330523de67c8bfc14b433182e0604ba93abf06e3883b7e12c3d97bd087",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/ed2968330523de67c8bfc14b433182e0604ba93abf06e3883b7e12c3d97bd087.json"
+    },
+    "research_runtime_profiles/routine-weekly-routine-48923169877-1/certificate.json": {
+      "sha256": "f11d17445e359f7bac09ad9ecc618471de3563560c246acbb85f62799ec36ce6",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/f11d17445e359f7bac09ad9ecc618471de3563560c246acbb85f62799ec36ce6.json"
+    },
+    "research_runtime_profiles/routine-weekly-routine-50091854507-1/certificate.json": {
+      "sha256": "ce2284a4a28911b362814f2bd98596aa53ff40bd5f68fcb10f897650460792e9",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/ce2284a4a28911b362814f2bd98596aa53ff40bd5f68fcb10f897650460792e9.json"
+    },
+    "research_runtime_profiles/routine-weekly-routine-49173784220-1/certificate.json": {
+      "sha256": "0e4f13c5c88c2da3cd82d722989b5352d6006a6c0a9a239458e5e0a6216bf43c",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/0e4f13c5c88c2da3cd82d722989b5352d6006a6c0a9a239458e5e0a6216bf43c.json"
+    },
+    "research_runtime_profiles/routine-weekly-routine-49738996487-1/certificate.json": {
+      "sha256": "e53ad089b97e8339c1a40e55c6216337a7850d9fb7a09f069fe8884529ab0e83",
+      "archive": "research_inputs/settlement/serving-before-draftkings-20261218/e53ad089b97e8339c1a40e55c6216337a7850d9fb7a09f069fe8884529ab0e83.json"
+    }
+  }
+}

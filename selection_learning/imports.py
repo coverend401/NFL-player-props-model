@@ -108,4 +108,11 @@ def normalise(frame, forecasts):
 
 
 def compare(frame, forecasts, *, now=None):
-    return [evaluate(r, forecasts, now=now) for r in normalise(frame, forecasts)]
+    from sgo_research.draftkings import is_draftkings
+
+    rows = normalise(frame, forecasts)
+    if any(is_draftkings(r.get("bookmaker")) for r in rows):
+        raise ValueError(
+            "DraftKings cannot be relabelled as generic offensive-participation settlement"
+        )
+    return [evaluate(r, forecasts, now=now) for r in rows]

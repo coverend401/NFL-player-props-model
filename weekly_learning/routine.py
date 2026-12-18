@@ -268,6 +268,18 @@ def settle_private(store):
             break
         if len(attempts) >= 4:
             break
+    from sgo_research.contracts import Unavailable as NativeUnavailable
+    from sgo_research.draftkings_paper import reconcile_available as native_settlement
+
+    try:
+        attempts.append(native_settlement(store))
+    except (ValueError, OSError, KeyError, TypeError, NativeUnavailable):
+        attempts.append(
+            {
+                "status": "native_settlement_pending; no generic fallback",
+                "champion_retained": True,
+            }
+        )
     return attempts
 
 

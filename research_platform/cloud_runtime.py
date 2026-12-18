@@ -66,6 +66,16 @@ def binding_paths():
     )
     files.update((ROOT / "selection_learning").glob("*.py"))
     files.update(
+        ROOT / p
+        for p in [
+            "sgo_research/draftkings.py",
+            "sgo_research/settlement_rules.json",
+            "sgo_research/draftkings_paper.py",
+            "sgo_research/draftkings_ui.py",
+            "research_inputs/settlement/draftkings-20261211/evidence.json",
+        ]
+    )
+    files.update(
         DIRECTORY / p for p in ["requirements.lock", "baseline_validation.json"]
     )
     return {str(p.relative_to(ROOT)): p for p in files}

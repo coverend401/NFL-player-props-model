@@ -21,10 +21,28 @@ def freeze_verified(
         for r in records
     ):
         raise Unavailable("Provider and settlement provenance missing")
+    from .draftkings import CONTRACT
+
+    native_records = [r for r in records if r.get("settlement_rule") == CONTRACT]
+    if native_records:
+        from .draftkings_paper import freeze as freeze_native
+
+        native_receipt = freeze_native(
+            journal, native_records, release_id, manifest_sha, now=now
+        )
+        records = [r for r in records if r.get("settlement_rule") != CONTRACT]
+        if not records:
+            return native_receipt
     before, version = journal.read()
-    already = {r['quote_id'] for e in before['events'] if e['kind']=='freeze' for r in e['payload']['records']}
-    records = [r for r in records if r['quote_id'] not in already]
-    if not records:return {'status':'already_frozen','new_selections':0}
+    already = {
+        r["quote_id"]
+        for e in before["events"]
+        if e["kind"] == "freeze"
+        for r in e["payload"]["records"]
+    }
+    records = [r for r in records if r["quote_id"] not in already]
+    if not records:
+        return {"status": "already_frozen", "new_selections": 0}
     after = freeze(
         before,
         records,
@@ -64,6 +82,7 @@ def closing_comparison(frozen, closing):
         }
     a, b = float(frozen["decimal_odds"]), float(closing["decimal_odds"])
     import math
+
     if not math.isfinite(a) or not math.isfinite(b) or a <= 1 or b <= 1:
         raise Unavailable("Invalid genuine prices")
     return {

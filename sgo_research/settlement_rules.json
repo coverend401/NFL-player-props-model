@@ -1,5 +1,16 @@
 {
   "schema": 1,
   "verified_rules": [],
-  "status": "Official FanDuel and DraftKings rule pages were proxy-blocked on 2026-12-04. No settlement rule is inferred from provider odds. Research benchmarks may be inspected; automatic selection admission remains closed."
+  "status": "DraftKings US-WV native interpretation verified from official edition retained 2026-12-11. Generic verified_rules remains empty; any-play/joint injury-void probability calibration and quote jurisdiction are not established.",
+  "native_contracts": [
+    {
+      "bookmaker": "draftkings",
+      "jurisdiction": "US-WV",
+      "contract": "draftkings-US-WV-full-game-v1",
+      "evidence_path": "research_inputs/settlement/draftkings-20261211/evidence.json",
+      "evidence_sha256": "27f06075c8532b4dbef27c8c74a1f24f54136495064537f9fa7a4b844c3aed8d",
+      "generic_contract_equivalent": false,
+      "automatic_admission": "native population, line-specific calibration and jurisdiction proof required; not presently supplied by frozen forecasts"
+    }
+  ]
 }

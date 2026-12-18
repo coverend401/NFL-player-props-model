@@ -26,6 +26,10 @@ def freeze(
     validate(state)
     if not records:
         raise ValueError("No actual quoted propositions to freeze")
+    from sgo_research.draftkings import is_draftkings
+
+    if any(is_draftkings(r.get("bookmaker")) for r in records):
+        raise ValueError("DraftKings requires its separate native paper journal")
     if any(
         not utc(r["retrieved_at"]) <= now < utc(r["expires_at"])
         or now >= utc(r["kickoff_at"]) - pd.Timedelta(minutes=60)
@@ -112,6 +116,10 @@ def settle_records(state, actuals, *, now, policy, receipt_id):
             continue
         capture = event["payload"]
         for r in capture["records"]:
+            from sgo_research.draftkings import is_draftkings
+
+            if is_draftkings(r.get("bookmaker")):
+                continue  # Legacy records stay immutable/pending; never generic-grade native voids.
             identity = event["id"] + ":" + r["quote_id"]
             if any(
                 e["kind"] == "settlement" and e["id"] == identity
