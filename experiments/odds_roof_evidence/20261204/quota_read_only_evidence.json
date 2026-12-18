@@ -1,0 +1,12 @@
+{
+  "conditional_updates_verified": true,
+  "github_auth": "explicit quota PAT",
+  "halt": "manual_review_required",
+  "mode": "lifetime_no_reset_v1",
+  "operation": "GET only",
+  "provider_calls": 0,
+  "records": 11,
+  "reservation_sum": 81,
+  "reserved_objects": 81,
+  "state_sha256": "10cd887070fa2f2c8f1316b121e28f09a72430015025aad9be844370569a10f7"
+}

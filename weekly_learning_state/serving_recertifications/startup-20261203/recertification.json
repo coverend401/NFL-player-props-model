@@ -1,0 +1,16 @@
+{
+  "after": {
+    "certificate_sha256": "9dd9404d7fb7eb8decdbf7cd606adb7d77c4ab15b05396806540dbbbcd83dd44",
+    "profile": "research_runtime_profiles/routine-weekly-routine-initial-20261127",
+    "release_id": "weekly-routine-initial-20261127"
+  },
+  "before": {
+    "certificate_sha256": "92484156889da621f7f7e9841cf8bed46798c76f9935813e6624ab02217d144f",
+    "profile": "research_runtime_profiles/routine-weekly-routine-initial-20261127",
+    "release_id": "weekly-routine-initial-20261127"
+  },
+  "forecast_values_changed": false,
+  "models_changed": false,
+  "reason": "Serve exact replay-certified snapshots with all transitive provenance hashes; remove historical reconstruction from web startup",
+  "training_contract_changed": false
+}

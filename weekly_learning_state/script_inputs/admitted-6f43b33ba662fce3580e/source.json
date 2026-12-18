@@ -1,0 +1,7 @@
+{
+  "admission_sha256": "6f43b33ba662fce3580ecf26bf56143a6a9e200903acba3bb140e0b914418298",
+  "retrieved_at": "2026-12-16T07:12:33.805026+00:00",
+  "sha256": "4db752372354ecec936b32361c8850706dcaea69cfc552058ea731b6a7696798",
+  "through_week": 14,
+  "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet"
+}

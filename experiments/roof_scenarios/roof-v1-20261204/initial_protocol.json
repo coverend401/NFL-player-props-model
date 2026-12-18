@@ -1,0 +1,29 @@
+{
+  "version": "roof-v1-20261204",
+  "status": "preregistered_shadow_only_no_promotion",
+  "historical_seasons": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "final_period": "2026 week 11 onward is not read for historical outcomes",
+  "folds": "annual point replicas trained before evaluation year; probability laws and reliability cells fit only earlier OOF seasons; evaluate 2023-2025",
+  "hypothetical_thresholds": "floor(mean(open_mu,closed_mu)+prior_OOF_residual_quantile)+0.5; quantiles 0.2,0.5,0.8; never bookmaker quotes",
+  "minimum_cell_player_games": 100,
+  "minimum_cell_weeks": 8,
+  "probability_band_width": 0.1,
+  "maximum_cell_calibration_gap": 0.05,
+  "maximum_scenario_probability_difference": 0.05,
+  "maximum_relative_interval_width": 3.0,
+  "minimum_conservative_probability": 0.5,
+  "uncertainty": "minimum of two one-sided 97.5% Wilson lower bounds; simultaneous 95% only under binomial sampling, NOT a complete model or dependence uncertainty bound",
+  "top_picks_count": 12,
+  "top_two_per_game": 2,
+  "promotion": "owner approval, verified pre-decision provenance, genuine quote evidence, independent prospective subset calibration and no material reliability regression required; this study cannot activate",
+  "independence": "previously inspected historical data; no fresh independent final test; no causal counterfactual roof claim",
+  "noninferiority_margin_hit_rate": 0.02,
+  "minimum_evaluation_player_games": 100,
+  "minimum_evaluation_weeks": 8,
+  "accumulator": "no joint probability or EV; report candidate overlap and Frechet bounds only"
+}

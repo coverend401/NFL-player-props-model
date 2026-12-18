@@ -1,0 +1,13 @@
+{
+  "files": {
+    "capture.json": "86555b21512c7363138e88b79d7b216cb214c2004170c72e2d875ec3b7f59cc2",
+    "experimental_context.parquet": "28c9834f862d49ab59ed0dd779c163eb73cc21534e5d60c109164c1d0410d115",
+    "forecasts.parquet": "e031bf69e67eaad4a3eee064024f85fe1100436da25525299ddc0040eac05a73",
+    "game_script.json": "fde56381ed7c21cfdfe531e544539cb07a8c0496445f12bad79dcd7a4e43311a",
+    "release_manifest.json": "3b062527133c59777136eb3563b4202486d3d3979804363074fa61912f0015ad",
+    "top_picks.parquet": "090408924154e8eb8d2b2aac1055b5543a687b25f24a8a59cff7cb218c8843ad"
+  },
+  "id": "weekly-week13-restore-20261203",
+  "kind": "captures",
+  "schema": 1
+}

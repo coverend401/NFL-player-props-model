@@ -1,0 +1,9 @@
+{
+  "checks": {
+    "cycle": "success",
+    "regression (3.12)": "success",
+    "regression (3.14)": "success"
+  },
+  "fingerprint": "dead71a3349b637304a60a16ac6f4fb6343e254b6c6af53092eaca6e3a09f2ae",
+  "revision": "7fa26f65091e8c4512c436bb68a6d7914897dcbd"
+}

@@ -1,0 +1,183 @@
+{
+  "games": [
+    {
+      "away_score": 13,
+      "away_team": "GB",
+      "completed_at": "2026-11-26T09:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_GB_LA",
+      "home_score": 26,
+      "home_team": "LA",
+      "kickoff_at": "2026-11-26T01:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 39,
+      "away_team": "CHI",
+      "completed_at": "2026-11-27T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_CHI_DET",
+      "home_score": 35,
+      "home_team": "DET",
+      "kickoff_at": "2026-11-26T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 39,
+      "away_team": "PHI",
+      "completed_at": "2026-11-27T05:30:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_PHI_DAL",
+      "home_score": 38,
+      "home_team": "DAL",
+      "kickoff_at": "2026-11-26T21:30:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 10,
+      "away_team": "KC",
+      "completed_at": "2026-11-27T09:20:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_KC_BUF",
+      "home_score": 13,
+      "home_team": "BUF",
+      "kickoff_at": "2026-11-27T01:20:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 5,
+      "away_team": "DEN",
+      "completed_at": "2026-11-28T04:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_DEN_PIT",
+      "home_score": 27,
+      "home_team": "PIT",
+      "kickoff_at": "2026-11-27T20:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 9,
+      "away_team": "NO",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_NO_CIN",
+      "home_score": 19,
+      "home_team": "CIN",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 23,
+      "away_team": "BAL",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_BAL_HOU",
+      "home_score": 26,
+      "home_team": "HOU",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 34,
+      "away_team": "NYG",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_NYG_IND",
+      "home_score": 30,
+      "home_team": "IND",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 20,
+      "away_team": "TEN",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_TEN_JAX",
+      "home_score": 37,
+      "home_team": "JAX",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 23,
+      "away_team": "NYJ",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_NYJ_MIA",
+      "home_score": 12,
+      "home_team": "MIA",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 14,
+      "away_team": "ATL",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_ATL_MIN",
+      "home_score": 28,
+      "home_team": "MIN",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 35,
+      "away_team": "NE",
+      "completed_at": "2026-11-30T05:05:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_NE_LAC",
+      "home_score": 10,
+      "home_team": "LAC",
+      "kickoff_at": "2026-11-29T21:05:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 27,
+      "away_team": "WAS",
+      "completed_at": "2026-11-30T05:25:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_WAS_ARI",
+      "home_score": 17,
+      "home_team": "ARI",
+      "kickoff_at": "2026-11-29T21:25:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 17,
+      "away_team": "SEA",
+      "completed_at": "2026-11-30T05:25:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_SEA_SF",
+      "home_score": 20,
+      "home_team": "SF",
+      "kickoff_at": "2026-11-29T21:25:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 16,
+      "away_team": "LV",
+      "completed_at": "2026-11-30T09:20:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_LV_CLE",
+      "home_score": 13,
+      "home_team": "CLE",
+      "kickoff_at": "2026-11-30T01:20:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 38,
+      "away_team": "CAR",
+      "completed_at": "2026-12-01T09:15:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_CAR_TB",
+      "home_score": 20,
+      "home_team": "TB",
+      "kickoff_at": "2026-12-01T01:15:00+00:00",
+      "week": 12
+    }
+  ],
+  "response_sha256": "b5a11f277a6942442c58e9223acfaded9fb6f14c2e88bf5e45f69792b9bc3a72",
+  "retrieved_at": "2026-12-05T08:53:50.693583+00:00",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=12&limit=100"
+}

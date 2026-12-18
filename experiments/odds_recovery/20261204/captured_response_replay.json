@@ -1,0 +1,13 @@
+{
+  "local_replay_of_actual_accepted_response": true,
+  "rows": 2,
+  "fixture_matched": 2,
+  "player_matched": 2,
+  "actual_line_probability_rows": 2,
+  "actual_line_ev_rows": 2,
+  "statuses": [
+    "UK_bookmaker_variant_unverified; settlement_rules_unverified"
+  ],
+  "issues": 0,
+  "provider_calls": 0
+}

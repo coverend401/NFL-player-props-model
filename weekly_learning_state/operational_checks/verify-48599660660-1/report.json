@@ -1,0 +1,130 @@
+{
+  "hosted": {
+    "attempts": 2,
+    "browser_version": "158.0.8127.88",
+    "checked_at": "2026-12-10T17:04:36.717Z",
+    "code": "HOST_RENDER_TIMEOUT",
+    "frame_origins": [
+      "https://nfl-props-research.streamlit.app",
+      "OTHER_ORIGIN"
+    ],
+    "frontend": {
+      "cors_error": false,
+      "failed_resources": [
+        {
+          "code": "ERR_ABORTED",
+          "same_origin": false,
+          "type": "script"
+        }
+      ],
+      "mime_error": false,
+      "page_error_types": [],
+      "script_responses": [
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": false,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": false,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": false,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": false,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": false,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": false,
+          "status": 200
+        },
+        {
+          "mime": "HTML",
+          "same_origin": false,
+          "status": 301
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": false,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": false,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        },
+        {
+          "mime": "JAVASCRIPT",
+          "same_origin": true,
+          "status": 200
+        }
+      ]
+    },
+    "host": "https://nfl-props-research.streamlit.app",
+    "http_status": 200,
+    "origin_matches": true,
+    "page_state": "STREAMLIT_SLEEPING",
+    "release_id": "weekly-routine-48588037880-1",
+    "schema": 1,
+    "stage": "password_field",
+    "status": "FAIL"
+  },
+  "real_outcomes_accessed": false,
+  "real_selections_created": false,
+  "storage": {
+    "checked_at": "2026-12-10T17:01:05.737271+00:00",
+    "explicit_selection_pat": true,
+    "journal_history_unchanged": true,
+    "private_repository_verified": true,
+    "repository_matches_expected": true,
+    "selection_records_created": 0,
+    "settlement_records_created": 0,
+    "stale_sha_rejected": true,
+    "status": "PASS",
+    "successful_health_writes": 2,
+    "verified_readbacks": 4
+  },
+  "verified_source_commit": "01bc11fdde43b66c19b4ec894d8dab1a89573f69"
+}

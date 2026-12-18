@@ -1,0 +1,205 @@
+{
+  "releases": {
+    "research_runtime_profiles/routine-weekly-routine-47318273888-1": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "c42e96dce91c8af97c5c03fa596ce20c3e6a3dcd4bdbc15219cc7b1543071d84",
+      "code_revision": "8948aa4c41997a4d6c527155d29be0be1a6e6f6c",
+      "manifest_sha256": "c43409c51299395e949836d1302c257eaf247c96dda89afff5f4fc99b365fe6e",
+      "path": "research_inference_releases/weekly-routine-47318273888-1",
+      "profile": "research_runtime_profiles/routine-weekly-routine-47318273888-1",
+      "published_at": "2026-12-04T10:44:48.995117+00:00",
+      "release_id": "weekly-routine-47318273888-1",
+      "serving_recertified_at": "2026-12-18T14:02:29.852534+00:00",
+      "storage": {
+        "checked_at": "2026-12-04T10:44:47.595394+00:00",
+        "conditional_write": true,
+        "mode": "quoted_research_enabled",
+        "private": true,
+        "read_backs": 2,
+        "selection_records_created": 0,
+        "verified": true
+      }
+    },
+    "research_runtime_profiles/routine-weekly-routine-47501351698-1": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "331378ddac45c384a3cc62f2a74e7c40650c53bd649ee8728efabb751f1f4c0a",
+      "code_revision": "eea1b9830cc51714c36314a7d0587d311b37157b",
+      "manifest_sha256": "1a3e35ea06a1af238f100b22d478098c9ba2abfe059b16130cf2ebfaa94df447",
+      "path": "research_inference_releases/weekly-routine-47501351698-1",
+      "profile": "research_runtime_profiles/routine-weekly-routine-47501351698-1",
+      "published_at": "2026-12-05T08:55:48.701789+00:00",
+      "release_id": "weekly-routine-47501351698-1",
+      "serving_recertified_at": "2026-12-18T14:02:53.296682+00:00",
+      "storage": {
+        "checked_at": "2026-12-05T08:55:47.164693+00:00",
+        "conditional_write": true,
+        "mode": "quoted_research_enabled",
+        "private": true,
+        "read_backs": 2,
+        "selection_records_created": 0,
+        "verified": true
+      }
+    },
+    "research_runtime_profiles/routine-weekly-routine-47671467546-1": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "3a84dc402415cd8eedfbe9cdf52529783debc65c777554ed86c930bf37d10441",
+      "code_revision": "ece43cc443a1941e2cac637fb7619a80404452d6",
+      "manifest_sha256": "5985608f354bf6d4bd7908dfbf408759d84dd338bd07f9b9ecc490768cfa9c36",
+      "path": "research_inference_releases/weekly-routine-47671467546-1",
+      "profile": "research_runtime_profiles/routine-weekly-routine-47671467546-1",
+      "published_at": "2026-12-06T16:14:21.711846+00:00",
+      "release_id": "weekly-routine-47671467546-1",
+      "serving_recertified_at": "2026-12-18T14:03:13.361799+00:00",
+      "storage": {
+        "checked_at": "2026-12-06T16:14:19.982469+00:00",
+        "conditional_write": true,
+        "mode": "quoted_research_enabled",
+        "private": true,
+        "read_backs": 2,
+        "selection_records_created": 0,
+        "verified": true
+      }
+    },
+    "research_runtime_profiles/routine-weekly-routine-48588037880-1": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "d2c17d01c148178145360a06be679626ca7675f4774311f8478020a990ad3a41",
+      "code_revision": "5244097",
+      "manifest_sha256": "63042a2e0a221774fcda8971464ecc38e305403543c24388f8ff25350f4d7b0a",
+      "path": "research_inference_releases/weekly-routine-48588037880-1",
+      "profile": "research_runtime_profiles/routine-weekly-routine-48588037880-1",
+      "published_at": "2026-12-10T16:23:24.711965+00:00",
+      "release_id": "weekly-routine-48588037880-1",
+      "serving_recertified_at": "2026-12-18T14:03:37.322899+00:00",
+      "storage": {
+        "mode": "forecast_only",
+        "reason": "Private quoted-selection storage is not configured",
+        "verified": false
+      }
+    },
+    "research_runtime_profiles/routine-weekly-routine-48702269437-1": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "a39bd26c74841bb9110e9116ef7435805555c6085897b1cd76421140ee85cf2a",
+      "code_revision": "8a591e064b73ceddf9706354eba8d0d52cd7e3d8",
+      "manifest_sha256": "a9fbc96966cfe81888d673221c9ae053498b46f226c5696694af7afc8a82a0e3",
+      "path": "research_inference_releases/weekly-routine-48702269437-1",
+      "profile": "research_runtime_profiles/routine-weekly-routine-48702269437-1",
+      "published_at": "2026-12-11T03:02:32.705134+00:00",
+      "release_id": "weekly-routine-48702269437-1",
+      "serving_recertified_at": "2026-12-18T14:04:00.459852+00:00",
+      "storage": {
+        "checked_at": "2026-12-11T03:02:30.956654+00:00",
+        "conditional_write": true,
+        "mode": "quoted_research_enabled",
+        "private": true,
+        "read_backs": 2,
+        "selection_records_created": 0,
+        "verified": true
+      }
+    },
+    "research_runtime_profiles/routine-weekly-routine-48923169877-1": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "a133d22fe207d101b71c04520e23d70de1e81afb3276276d0469158768ce17fe",
+      "code_revision": "78b0e5cfb1dc222e6b66c8858a161526173cb9c3",
+      "manifest_sha256": "6849b43a424ef4c00ae0ba64250272e0aa662e12d323bdb7972e8b59d9fc5b53",
+      "path": "research_inference_releases/weekly-routine-48923169877-1",
+      "profile": "research_runtime_profiles/routine-weekly-routine-48923169877-1",
+      "published_at": "2026-12-12T03:12:23.177155+00:00",
+      "release_id": "weekly-routine-48923169877-1",
+      "serving_recertified_at": "2026-12-18T14:04:23.774898+00:00",
+      "storage": {
+        "checked_at": "2026-12-12T03:12:21.484482+00:00",
+        "conditional_write": true,
+        "mode": "quoted_research_enabled",
+        "private": true,
+        "read_backs": 2,
+        "selection_records_created": 0,
+        "verified": true
+      }
+    },
+    "research_runtime_profiles/routine-weekly-routine-49173784220-1": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "f5246a26351ea4e8b2a76b316b175a2825fbed6689a73ca6557004a44ca5b4fa",
+      "code_revision": "78b0e5cfb1dc222e6b66c8858a161526173cb9c3",
+      "manifest_sha256": "89a14f4e442aee083d6bf9c442a5d822a2b568d438972908126db4e1a8689946",
+      "path": "research_inference_releases/weekly-routine-49173784220-1",
+      "profile": "research_runtime_profiles/routine-weekly-routine-49173784220-1",
+      "published_at": "2026-12-13T22:47:09.383186+00:00",
+      "release_id": "weekly-routine-49173784220-1",
+      "serving_recertified_at": "2026-12-18T14:04:45.781546+00:00",
+      "storage": {
+        "checked_at": "2026-12-13T22:47:07.716112+00:00",
+        "conditional_write": true,
+        "mode": "quoted_research_enabled",
+        "private": true,
+        "read_backs": 2,
+        "selection_records_created": 0,
+        "verified": true
+      }
+    },
+    "research_runtime_profiles/routine-weekly-routine-49738996487-1": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "9408bb5b3436ee8a903dbe780dbaed9f51a7584a139d4afbd208b4af47fe3184",
+      "code_revision": "9efeaa68a0601ef8c3255e499f0941cf44f34bff",
+      "manifest_sha256": "2c38006cb0839f56217211b0c846f2696d3ca88965e7745178a69807d5fc63a0",
+      "path": "research_inference_releases/weekly-routine-49738996487-1",
+      "profile": "research_runtime_profiles/routine-weekly-routine-49738996487-1",
+      "published_at": "2026-12-17T00:41:03.835656+00:00",
+      "release_id": "weekly-routine-49738996487-1",
+      "serving_recertified_at": "2026-12-18T14:05:10.349980+00:00",
+      "storage": {
+        "mode": "forecast_only",
+        "reason": "Private quoted-selection storage is not configured",
+        "verified": false
+      }
+    },
+    "research_runtime_profiles/routine-weekly-routine-50091854507-1": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "6c622bbd425fe81f642e69fbc985cb9fc456097a4edb1f305aa9db7f21781a01",
+      "code_revision": "9efeaa68a0601ef8c3255e499f0941cf44f34bff",
+      "manifest_sha256": "69dc3e8a1f4e99e289a7201c16f92b52db29f1c16824f1f98f6420e81b01fb71",
+      "path": "research_inference_releases/weekly-routine-50091854507-1",
+      "profile": "research_runtime_profiles/routine-weekly-routine-50091854507-1",
+      "published_at": "2026-12-17T16:13:22.796132+00:00",
+      "release_id": "weekly-routine-50091854507-1",
+      "serving_recertified_at": "2026-12-18T14:05:33.779157+00:00",
+      "storage": {
+        "mode": "forecast_only",
+        "reason": "Private storage failed verification; no quoted selection recording permitted",
+        "verified": false
+      }
+    },
+    "research_runtime_profiles/routine-weekly-routine-initial-20261127": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "570b2218a494ca0734ff779467a2b98d73013429c578c0cf79420dab88159269",
+      "code_revision": "3f9e96a7480bf1a572ac814a72b361c6b536ac27",
+      "manifest_sha256": "31e61ccb5ad2f71cb575eca27cca1213e20fd9e3b40e8b4c4693706a2ec828a0",
+      "path": "research_inference_releases/weekly-routine-initial-20261127",
+      "profile": "research_runtime_profiles/routine-weekly-routine-initial-20261127",
+      "published_at": "2026-11-27T16:44:40.911467+00:00",
+      "release_id": "weekly-routine-initial-20261127",
+      "serving_recertified_at": "2026-12-18T14:05:55.622944+00:00",
+      "storage": {
+        "mode": "forecast_only",
+        "reason": "Private quoted-selection storage is not configured",
+        "verified": false
+      }
+    },
+    "research_runtime_profiles/routine-weekly-week13-restore-20261203": {
+      "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+      "certificate_sha256": "6ad50b694c0283e29583779f38c688f7dbd5b5dcff96b8b6616a7fa2bcbb8271",
+      "code_revision": "7fa26f65091e8c4512c436bb68a6d7914897dcbd",
+      "manifest_sha256": "3b062527133c59777136eb3563b4202486d3d3979804363074fa61912f0015ad",
+      "path": "research_inference_releases/weekly-week13-restore-20261203",
+      "profile": "research_runtime_profiles/routine-weekly-week13-restore-20261203",
+      "published_at": "2026-12-03T11:50:49.219123+00:00",
+      "release_id": "weekly-week13-restore-20261203",
+      "serving_recertified_at": "2026-12-18T14:06:16.926603+00:00",
+      "storage": {
+        "mode": "forecast_only",
+        "reason": "Private quoted-selection storage is not configured",
+        "verified": false
+      }
+    }
+  },
+  "schema": 1
+}

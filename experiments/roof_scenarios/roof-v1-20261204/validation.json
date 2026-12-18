@@ -1,0 +1,55 @@
+{
+  "ci": "Final-head results recorded by GitHub checks, not inferred from local tests",
+  "cloud_full_suite_attempt": {
+    "errors": 26,
+    "failures": 23,
+    "reason": "Original training-release/archive tests deliberately require original certifi; full suite must use training lock",
+    "status": "FAIL",
+    "tests": 637
+  },
+  "cloud_serving_actual_entrypoint": {
+    "complete_rows": 592,
+    "fixtures": 13,
+    "provider_calls": 0,
+    "release_id": "weekly-routine-47318273888-1",
+    "status": "PASS",
+    "verification": "local authenticated AppTest; not hosted verification",
+    "workspaces": 9
+  },
+  "current_labelled_replay": {
+    "fixtures": 2,
+    "model_hashes_unchanged": 9,
+    "rows": 86,
+    "status": "all certified endpoints matched"
+  },
+  "exact_replay": {
+    "container_normalisation": "Arrow nested list/ndarray only; exact numerical equality retained",
+    "historical_points": 48926,
+    "maximum_absolute_error": 0.0,
+    "scenario_decisions": 2233,
+    "status": "PASS"
+  },
+  "full_original_python314_before_fixture_correction": {
+    "corrected_affected_test": "PASS on both runtimes",
+    "errors": 1,
+    "reason": "Synthetic zero/missing test lacked game_id needed for clustered diagnostic",
+    "skipped": 11,
+    "tests": 638
+  },
+  "full_python312_before_last_four_tests": {
+    "skipped": 59,
+    "status": "PASS",
+    "tests": 637
+  },
+  "new_focused_tests": {
+    "python312": {
+      "status": "PASS",
+      "tests": 25
+    },
+    "python314": {
+      "status": "PASS",
+      "tests": 25
+    }
+  },
+  "promotion": "NOT_ACTIVATED"
+}

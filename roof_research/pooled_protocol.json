@@ -1,0 +1,25 @@
+{
+  "version": "roof-pooling-v1-20261204",
+  "status": "research_only_no_activation",
+  "point_backbone": "immutable annual Stage1A replicas; no new point fitting; never reuse a point method selected on a later year as independent earlier-year evidence",
+  "folds": [
+    {"evaluate":2023,"law":"2022 weeks 1-8","calibrate":"2022 weeks 9-18"},
+    {"evaluate":2024,"law":"2022","calibrate":"2023"},
+    {"evaluate":2025,"law":"2022-2023","calibrate":"2024"}
+  ],
+  "methods": ["pooled","partial_roof"],
+  "grouping": "market-specific donor calibration across observed outdoor/open and dome/closed environments; position controls; no stadium-type inference of actual roof state",
+  "partial_pooling": "fixed L2 logistic calibration C=0.1; roof deviation and roof-logit interaction scaled 0.2; no tuning",
+  "minimum_calibration_effective_games":100,
+  "minimum_calibration_weeks":8,
+  "minimum_observed_open_validation_games_for_promotion":100,
+  "maximum_scenario_probability_difference":0.05,
+  "minimum_conservative_probability":0.5,
+  "maximum_relative_interval_width":3.0,
+  "uncertainty":"game-cluster sandwich covariance; simultaneous scenario normal lower bounds; approximate, not a joint-ticket probability guarantee",
+  "multiple_testing":"Holm across 18 market/method paired Brier tests; 500 game-cluster bootstrap replicates seed4100",
+  "thresholds":"one pregame hypothetical half-line per player-market game: midpoint scenario forecast plus prior-law-period residual quantile selected by fixed hash; quantiles 0.2,0.5,0.8; no genuine historical odds",
+  "promotion":"requires fresh prospective evidence, reliable predecision source vintages, sufficient observed-open validation, no material market/season regressions, owner-approved certification; no activation from this study",
+  "final_period":"no 2026 outcomes read",
+  "inspected_history":"2022-2025 already inspected; chronological diagnostics are not a fresh independent test"
+}

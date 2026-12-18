@@ -1,0 +1,18 @@
+{
+  "hosted": {
+    "attempts": 0,
+    "checked_at": "2026-12-04T09:32:16.116Z",
+    "code": "BROWSER_START_FAILED",
+    "host": "https://nfl-props-research.streamlit.app",
+    "release_id": "weekly-week13-restore-20261203",
+    "schema": 1,
+    "status": "FAIL"
+  },
+  "real_outcomes_accessed": false,
+  "real_selections_created": false,
+  "storage": {
+    "code": "PRIVATE_REPOSITORY_UNAVAILABLE",
+    "status": "FAIL"
+  },
+  "verified_source_commit": "b099df36e4ea3978eb5149d9379e70ebbe017dfa"
+}

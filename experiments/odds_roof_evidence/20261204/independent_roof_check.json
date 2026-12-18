@@ -1,0 +1,24 @@
+{
+  "fixture": "2024_04_PIT_IND",
+  "gameday": "2024-09-29",
+  "source_roof": "closed",
+  "stadium": "Lucas Oil Stadium",
+  "retrieved_at": "2026-12-04T19:26:28.219627+00:00",
+  "espn": {
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401671867",
+    "status": 200,
+    "sha256": "1c989d4d6c73ed6a39d243e43ea34ccd8ca6eedb1cbc7718f85eb5f77db5ef6f",
+    "weather": null,
+    "venue": {
+      "fullName": "Lucas Oil Stadium",
+      "indoor": null,
+      "grass": false
+    },
+    "explicit_roof_fields": {}
+  },
+  "pfr": {
+    "url": "https://www.pro-football-reference.com/boxscores/202409290clt.htm",
+    "error_type": "ProxyError",
+    "roof_confirmed": false
+  }
+}

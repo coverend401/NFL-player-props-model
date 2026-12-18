@@ -1,0 +1,75 @@
+{
+  "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+  "directory": "research_inference_releases/weekly-routine-47501351698-1",
+  "manifest_sha256": "1a3e35ea06a1af238f100b22d478098c9ba2abfe059b16130cf2ebfaa94df447",
+  "prepared_at": "2026-12-05T08:55:16.815364+00:00",
+  "profile": "research_runtime_profiles/routine-weekly-routine-47501351698-1",
+  "release_id": "weekly-routine-47501351698-1",
+  "roof_challenger": {
+    "error_type": "ValueError",
+    "selection_promotion": false,
+    "status": "roof_shadow_capture_blocked"
+  },
+  "run_id": "routine-47501351698-1",
+  "scheduler": {
+    "checked_at": "2026-12-05T08:55:16.816607+00:00",
+    "cron_utc": [
+      "0 12 * * 2",
+      "0 14 * * 2",
+      "0 10 * * 4",
+      "0 10 * * 5",
+      "0 16 * * 3",
+      "0 14 * * 6",
+      "35 23 * * 1",
+      "35 23 * * 4",
+      "0 7 * * 0",
+      "35 16 * * 0",
+      "35 19 * * 0"
+    ],
+    "next_window_utc": "2026-12-05T14:00:00+00:00",
+    "status": "registered_active",
+    "timing": "GitHub schedule windows are best effort, not guaranteed start times"
+  },
+  "settlement": {
+    "availability": {
+      "records": 799,
+      "status": "availability_recorded",
+      "unmatched": 1
+    },
+    "completed_cycles": [
+      "settle-f0b6327ce96f3d7b-a5d7e3d98e6aa8d2",
+      "settle-8b49f76168f0f903-ab2ad3b204af2ca7",
+      "settle-674d9207152e6793-ab2ad3b204af2ca7",
+      "settle-a0b56e854dc0f309-ab2ad3b204af2ca7"
+    ],
+    "performance_baseline": {
+      "commercial_scope": "Private quote journal required; forecast accuracy is not betting hit rate",
+      "path": "weekly_learning_state/performance_baselines/998cbca40cf81713e8d81d6e",
+      "scored_rows": 1023,
+      "status": "updated"
+    },
+    "private_settlement": [
+      {
+        "cycle": "settle-674d9207152e6793-ab2ad3b204af2ca7",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-8b49f76168f0f903-ab2ad3b204af2ca7",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-a0b56e854dc0f309-ab2ad3b204af2ca7",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-f0b6327ce96f3d7b-a5d7e3d98e6aa8d2",
+        "status": "no_frozen_selections"
+      }
+    ],
+    "waiting_for_authorised_cutoff": [
+      "weekly-week13-restore-20261203",
+      "weekly-routine-47318273888-1"
+    ]
+  },
+  "status": "prepared_not_published"
+}

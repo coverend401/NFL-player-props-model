@@ -1,0 +1,426 @@
+{
+  "checks": {
+    "complete_fixtures": 14,
+    "forecast_only_top": [
+      {
+        "game_id": "2026_15_DET_MIN",
+        "market": "receptions",
+        "player_id": "00-0036322"
+      },
+      {
+        "game_id": "2026_15_DAL_LA",
+        "market": "receiving_yards",
+        "player_id": "00-0036358"
+      },
+      {
+        "game_id": "2026_15_ATL_WAS",
+        "market": "receiving_yards",
+        "player_id": "00-0037238"
+      },
+      {
+        "game_id": "2026_15_CIN_CAR",
+        "market": "receptions",
+        "player_id": "00-0040124"
+      },
+      {
+        "game_id": "2026_15_NO_TB",
+        "market": "receptions",
+        "player_id": "00-0040129"
+      },
+      {
+        "game_id": "2026_15_BAL_PIT",
+        "market": "receptions",
+        "player_id": "00-0039064"
+      },
+      {
+        "game_id": "2026_15_SF_LAC",
+        "market": "receptions",
+        "player_id": "00-0039915"
+      },
+      {
+        "game_id": "2026_15_DET_MIN",
+        "market": "receptions",
+        "player_id": "00-0039065"
+      },
+      {
+        "game_id": "2026_15_SF_LAC",
+        "market": "rushing_yards",
+        "player_id": "00-0033280"
+      },
+      {
+        "game_id": "2026_15_BAL_PIT",
+        "market": "receiving_yards",
+        "player_id": "00-0035640"
+      },
+      {
+        "game_id": "2026_15_ATL_WAS",
+        "market": "receptions",
+        "player_id": "00-0036970"
+      },
+      {
+        "game_id": "2026_15_MIA_GB",
+        "market": "receptions",
+        "player_id": "00-0040667"
+      }
+    ],
+    "forecast_only_two": [
+      {
+        "game_id": "2026_15_DET_MIN",
+        "market": "receptions",
+        "player_id": "00-0036322"
+      },
+      {
+        "game_id": "2026_15_DAL_LA",
+        "market": "receiving_yards",
+        "player_id": "00-0036358"
+      },
+      {
+        "game_id": "2026_15_ATL_WAS",
+        "market": "receiving_yards",
+        "player_id": "00-0037238"
+      },
+      {
+        "game_id": "2026_15_CIN_CAR",
+        "market": "receptions",
+        "player_id": "00-0040124"
+      },
+      {
+        "game_id": "2026_15_NO_TB",
+        "market": "receptions",
+        "player_id": "00-0040129"
+      },
+      {
+        "game_id": "2026_15_BAL_PIT",
+        "market": "receptions",
+        "player_id": "00-0039064"
+      },
+      {
+        "game_id": "2026_15_SF_LAC",
+        "market": "receptions",
+        "player_id": "00-0039915"
+      },
+      {
+        "game_id": "2026_15_DET_MIN",
+        "market": "receptions",
+        "player_id": "00-0039065"
+      },
+      {
+        "game_id": "2026_15_SF_LAC",
+        "market": "rushing_yards",
+        "player_id": "00-0033280"
+      },
+      {
+        "game_id": "2026_15_BAL_PIT",
+        "market": "receiving_yards",
+        "player_id": "00-0035640"
+      },
+      {
+        "game_id": "2026_15_ATL_WAS",
+        "market": "receptions",
+        "player_id": "00-0036970"
+      },
+      {
+        "game_id": "2026_15_MIA_GB",
+        "market": "receptions",
+        "player_id": "00-0040667"
+      },
+      {
+        "game_id": "2026_15_NE_KC",
+        "market": "receptions",
+        "player_id": "00-0039067"
+      },
+      {
+        "game_id": "2026_15_CHI_BUF",
+        "market": "receiving_yards",
+        "player_id": "00-0039919"
+      },
+      {
+        "game_id": "2026_15_CLE_NYG",
+        "market": "receptions",
+        "player_id": "00-0039337"
+      },
+      {
+        "game_id": "2026_15_IND_TEN",
+        "market": "receptions",
+        "player_id": "00-0036223"
+      },
+      {
+        "game_id": "2026_15_SEA_PHI",
+        "market": "receiving_yards",
+        "player_id": "00-0038543"
+      },
+      {
+        "game_id": "2026_15_IND_TEN",
+        "market": "receptions",
+        "player_id": "00-0040128"
+      },
+      {
+        "game_id": "2026_15_NO_TB",
+        "market": "receptions",
+        "player_id": "00-0038129"
+      },
+      {
+        "game_id": "2026_15_CIN_CAR",
+        "market": "rushing_yards",
+        "player_id": "00-0036555"
+      },
+      {
+        "game_id": "2026_15_NE_KC",
+        "market": "rushing_yards",
+        "player_id": "00-0038134"
+      },
+      {
+        "game_id": "2026_15_CLE_NYG",
+        "market": "receptions",
+        "player_id": "00-0040663"
+      },
+      {
+        "game_id": "2026_15_CHI_BUF",
+        "market": "receptions",
+        "player_id": "00-0034827"
+      },
+      {
+        "game_id": "2026_15_SEA_PHI",
+        "market": "receptions",
+        "player_id": "00-0036912"
+      },
+      {
+        "game_id": "2026_15_DEN_LV",
+        "market": "receptions",
+        "player_id": "00-0039066"
+      },
+      {
+        "game_id": "2026_15_DEN_LV",
+        "market": "receptions",
+        "player_id": "00-0040134"
+      },
+      {
+        "game_id": "2026_15_DAL_LA",
+        "market": "rushing_attempts",
+        "player_id": "00-0036997"
+      },
+      {
+        "game_id": "2026_15_MIA_GB",
+        "market": "receiving_yards",
+        "player_id": "00-0038124"
+      }
+    ],
+    "frame_signature": "deffe12f5015d3738ac17fa818ba351cd616f9c398165b8cce722b897ca9ee1a",
+    "inference": {
+      "complete_rows": 745,
+      "eligibility_counts": {
+        "eligible": 462,
+        "ineligible": 68,
+        "unresolved": 79
+      },
+      "exact_replay": true,
+      "fixtures": 16,
+      "forecast_rows": 853,
+      "models_verified": 9,
+      "top_picks": 28,
+      "top_two_rows": 28
+    },
+    "pricing_checks": [
+      {
+        "line": 21.5,
+        "line_type": "synthetic certification query, not bookmaker quote",
+        "market": "completions",
+        "pricing": {
+          "unavailable": "The enhanced point forecast has not established reliable pricing; the unchanged certified comparison remains below."
+        }
+      },
+      {
+        "line": 27.5,
+        "line_type": "synthetic certification query, not bookmaker quote",
+        "market": "passing_attempts",
+        "pricing": {
+          "fair_over": 2.0698851370117377,
+          "fair_under": 1.9346797758057175,
+          "over": 0.48311859538432417,
+          "push": 0.0,
+          "under": 0.5168814046156758
+        }
+      },
+      {
+        "line": 171.5,
+        "line_type": "synthetic certification query, not bookmaker quote",
+        "market": "passing_yards",
+        "pricing": {
+          "fair_over": 1.9978708830531497,
+          "fair_under": 2.002133659758,
+          "over": 0.500532846482951,
+          "push": 0.0,
+          "under": 0.49946715351704896
+        }
+      },
+      {
+        "line": 1.5,
+        "line_type": "synthetic certification query, not bookmaker quote",
+        "market": "qb_rushing_attempts",
+        "pricing": {
+          "fair_over": 1.814860033406122,
+          "fair_under": 2.227204622884732,
+          "over": 0.551006679078829,
+          "push": 0.0,
+          "under": 0.44899332092117095
+        }
+      },
+      {
+        "line": 3.5,
+        "line_type": "synthetic certification query, not bookmaker quote",
+        "market": "qb_rushing_yards",
+        "pricing": {
+          "fair_over": 2.660214268661652,
+          "fair_under": 1.602331891055321,
+          "over": 0.3759095693081512,
+          "push": 0.0,
+          "q05": -3.0,
+          "q50": 1.0,
+          "q95": 22.0,
+          "under": 0.6240904306918489
+        }
+      },
+      {
+        "line": 49.5,
+        "line_type": "synthetic certification query, not bookmaker quote",
+        "market": "receiving_yards",
+        "pricing": {
+          "fair_over": 1.9282041442468314,
+          "fair_under": 2.077349208359143,
+          "over": 0.5186172859257111,
+          "push": 0.0,
+          "q05": 5.0,
+          "q50": 51.0,
+          "q95": 127.0,
+          "under": 0.481382714074289
+        }
+      },
+      {
+        "line": 4.5,
+        "line_type": "synthetic certification query, not bookmaker quote",
+        "market": "receptions",
+        "pricing": {
+          "fair_over": 1.969116480837489,
+          "fair_under": 2.031867706073705,
+          "over": 0.5078419736625677,
+          "push": 0.0,
+          "q05": 1.0,
+          "q50": 5.0,
+          "q95": 9.0,
+          "under": 0.492158026337432
+        }
+      },
+      {
+        "line": 5.5,
+        "line_type": "synthetic certification query, not bookmaker quote",
+        "market": "rushing_attempts",
+        "pricing": {
+          "fair_over": 1.9860167992614588,
+          "fair_under": 2.0141815035494477,
+          "over": 0.503520413509025,
+          "push": 0.0,
+          "q05": 0.0,
+          "q50": 6.0,
+          "q95": 17.0,
+          "under": 0.496479586490975
+        }
+      },
+      {
+        "line": 22.5,
+        "line_type": "synthetic certification query, not bookmaker quote",
+        "market": "rushing_yards",
+        "pricing": {
+          "fair_over": 2.0608159046629266,
+          "fair_under": 1.9426706326747125,
+          "over": 0.48524470222562804,
+          "push": 0.0,
+          "q05": 0.0,
+          "q50": 22.0,
+          "q95": 82.0,
+          "under": 0.5147552977743723
+        }
+      }
+    ],
+    "roof_only_fixtures": [
+      "2026_15_JAX_HOU",
+      "2026_15_NYJ_ARI"
+    ],
+    "selection_rows": 745
+  },
+  "runtime": {
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "PyJWT": "2.15.1",
+      "altair": "6.3.0",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "certifi": "2026.10.23",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.2",
+      "cryptography": "50.0.2",
+      "deprecation": "2.1.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "hyperframe": "6.1.0",
+      "idna": "3.20",
+      "itsdangerous": "2.2.0",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "multidict": "7.2.1",
+      "narwhals": "2.28.0",
+      "nflreadpy": "0.1.5",
+      "numpy": "2.5.4",
+      "packaging": "26.3",
+      "pandas": "3.1.1",
+      "pillow": "13.0.0",
+      "platformdirs": "4.14.5",
+      "polars": "2.1.0",
+      "polars-runtime-32": "2.1.0",
+      "postgrest": "2.34.1",
+      "propcache": "0.5.4",
+      "protobuf": "7.36.2",
+      "pyarrow": "24.0.0",
+      "pycparser": "3.12",
+      "pydantic": "2.14.3",
+      "pydantic-settings": "2.16.2",
+      "pydantic_core": "2.50.4",
+      "pydeck": "0.9.3",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "python-multipart": "0.0.33",
+      "realtime": "2.34.1",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "rpds-py": "2026.9.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "starlette": "1.10.0",
+      "storage3": "2.34.1",
+      "streamlit": "1.67.0",
+      "supabase": "2.34.1",
+      "supabase-auth": "2.34.1",
+      "supabase-functions": "2.34.1",
+      "threadpoolctl": "3.8.0",
+      "tqdm": "4.70.1",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "uvicorn": "0.54.0",
+      "watchdog": "7.1.0",
+      "websockets": "15.0.1",
+      "yarl": "1.25.1"
+    },
+    "python_build": "3.14.11",
+    "python_minor": "3.14"
+  },
+  "validated_at": "2026-12-17T15:46:13.393704+00:00"
+}

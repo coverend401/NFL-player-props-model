@@ -1,0 +1,9 @@
+{
+  "files": {
+    "predictions.parquet": "7ea555b506990c1bb6ab84c549f3cc1414e85cc62ac7930de7a14b45cf68d163",
+    "protocol.json": "83525d80cd20091427ec1da3d539f982e8fcba9c2975a3bd5b5e9d5c2aa77dcd"
+  },
+  "id": "weekly-week13-restore-20261203",
+  "kind": "learning_shadows",
+  "schema": 1
+}

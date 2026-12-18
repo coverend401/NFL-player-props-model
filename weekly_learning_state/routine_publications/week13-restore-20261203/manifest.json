@@ -1,0 +1,9 @@
+{
+  "files": {
+    "publication.json": "355b33a542b29a684b9b7b3f84c9f728d239348709b6bc5e6e252d74bd74a495",
+    "rollback.json": "870d2a616e0e02bec4b6d4f9b3d98d76293f97cea9b2339c1bf657de32bc21ce"
+  },
+  "id": "week13-restore-20261203",
+  "kind": "routine_publications",
+  "schema": 1
+}
