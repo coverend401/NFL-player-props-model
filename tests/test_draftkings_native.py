@@ -419,3 +419,32 @@ class DisplayTests(unittest.TestCase):
             self.assertEqual(
                 frozen_rankings(state, release, forecasts, now=at), ([], {})
             )
+
+
+class MixedCaptureTests(unittest.TestCase):
+    def test_combined_receipt_counts_native_capture_when_generic_is_already_frozen(
+        self,
+    ):
+        from selection_learning.store import append
+        from sgo_research.prospective_learning import freeze_verified
+        from tests.test_line_selections import record
+
+        j = MemoryJournal()
+        g = {
+            **record(),
+            "provider_response_sha256": "a" * 64,
+            "settlement_source": "synthetic source",
+        }
+        j.data[j.file] = append(
+            initial(), "freeze", "synthetic-old-freeze", NOW, {"records": [g]}
+        )
+        n = dk.assess(quote(), compatible(), now=NOW)
+        receipt = freeze_verified(
+            j, [g, n], "synthetic-release", "b" * 64, NOW, retention_terms_ack=True
+        )
+        self.assertEqual(receipt["new_selections"], 1)
+        self.assertEqual(receipt["native"]["new_selections"], 1)
+        self.assertEqual(receipt["generic"]["new_selections"], 0)
+        self.assertEqual(len(j.data[j.file]["events"]), 1)
+        native_state, _ = paper.native(j).read()
+        self.assertEqual(len(native_state["events"]), 1)

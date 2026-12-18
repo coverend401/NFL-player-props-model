@@ -23,6 +23,19 @@ def freeze_verified(
         raise Unavailable("Provider and settlement provenance missing")
     from .draftkings import CONTRACT
 
+    native_receipt = None
+
+    def combined(receipt):
+        if native_receipt is None:
+            return receipt
+        return {
+            "status": "separate_native_and_generic_paper_capture",
+            "new_selections": native_receipt["new_selections"]
+            + receipt["new_selections"],
+            "native": native_receipt,
+            "generic": receipt,
+        }
+
     native_records = [r for r in records if r.get("settlement_rule") == CONTRACT]
     if native_records:
         from .draftkings_paper import freeze as freeze_native
@@ -42,7 +55,7 @@ def freeze_verified(
     }
     records = [r for r in records if r["quote_id"] not in already]
     if not records:
-        return {"status": "already_frozen", "new_selections": 0}
+        return combined({"status": "already_frozen", "new_selections": 0})
     after = freeze(
         before,
         records,
@@ -51,13 +64,15 @@ def freeze_verified(
         forecast_manifest_sha256=manifest_sha,
     )
     if after == before:
-        return {"status": "already_frozen", "new_selections": 0}
+        return combined({"status": "already_frozen", "new_selections": 0})
     journal.write(before, after, version)
-    return {
-        "status": "privately_frozen",
-        "new_selections": len(records),
-        "settlement": "existing authorised full-week gate only",
-    }
+    return combined(
+        {
+            "status": "privately_frozen",
+            "new_selections": len(records),
+            "settlement": "existing authorised full-week gate only",
+        }
+    )
 
 
 def closing_comparison(frozen, closing):
