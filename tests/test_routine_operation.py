@@ -224,6 +224,10 @@ class PrivateRecoveryTests(unittest.TestCase):
                 ),
                 patch("selection_learning.store.GitHubJournal"),
                 patch(
+                    "sgo_research.draftkings_paper.reconcile_available",
+                    return_value={"status": "no_native_frozen_selections"},
+                ) as native_reconcile,
+                patch(
                     "selection_learning.settlement.reconcile_cycle",
                     side_effect=[
                         ValueError("temporary storage outage"),
@@ -233,8 +237,12 @@ class PrivateRecoveryTests(unittest.TestCase):
             ):
                 self.assertIn("blocked", settle_private(store)[0]["status"])
                 self.assertEqual(settle_private(store)[0]["status"], "reconciled")
-                self.assertEqual(settle_private(store), [])
+                self.assertEqual(
+                    settle_private(store), [{"status": "no_native_frozen_selections"}]
+                )
                 self.assertEqual(reconcile.call_count, 2)
+                self.assertEqual(native_reconcile.call_count, 3)
+                native_reconcile.assert_called_with(store)
 
 
 class TicketSettlementTests(unittest.TestCase):
