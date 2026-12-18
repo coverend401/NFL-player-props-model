@@ -86,8 +86,11 @@ original-runtime baseline and genuine Cloud-runtime exact-replay certification.
 Old certificate bytes are archived under
 `research_inputs/settlement/serving-before-draftkings-20261218/`; baseline model and
 forecast artifacts are unchanged. Roll back the paired research refs to the recorded
-pre-change commit f309df2181b68c8958514e8860d726edd3f56626 if necessary, retaining
-subsequent private journal history and scheduled data. Never reset the private ledger.
+pre-change commit f309df2181b68c8958514e8860d726edd3f56626 if necessary by preparing
+a new coordinated revert publication, not force-rewinding branch history. Retain
+the necessary Python 3.14.10 archive-CI pin, subsequent scheduled data and all private
+journal history. Revalidate and atomically publish both research refs. Never reset
+the private ledger.
 The active main scheduler and production are unchanged; its existing reusable
 workflow resolves the research source. No scheduler pin amendment is required.
 
