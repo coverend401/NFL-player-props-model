@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-22T20:18:31.414590+00:00",
+  "details": {
+    "id": "routine-51159121044-1",
+    "kind": "routine_publications",
+    "manifest_sha256": "8da87349d95b310e64ad179f3499fea3777450048dea620a4d45a7aa6ebdd600"
+  },
+  "previous_sha256": "533202f25dcfaf820c63c5f1d131a76c3b6dfaa9ce5c7b8d9ec47fc7c27dac2e"
+}
