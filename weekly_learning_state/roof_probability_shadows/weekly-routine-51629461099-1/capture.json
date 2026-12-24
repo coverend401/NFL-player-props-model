@@ -1,0 +1,11 @@
+{
+  "artifact_sha256": "cc7127903e33a957ca286859d21a2230418d2da99e7efa2b9cc96285393c064a",
+  "champion_retained": true,
+  "frozen_at": "2026-12-24T17:00:36.849123+00:00",
+  "genuine_bookmaker_prices": false,
+  "hypothetical_thresholds_only": true,
+  "point_capture_sha256": "5c974ddf6117366d41a7d625b15b4771dfcae39692a0d85ae5d4cc8a2a5c24a2",
+  "protocol_sha256": "d102ac975f1dddf2ce780039d13ee258b8913809479924fb677b94914208919e",
+  "release_id": "weekly-routine-51629461099-1",
+  "schema": "prospective_roof_probability_shadow_v1"
+}

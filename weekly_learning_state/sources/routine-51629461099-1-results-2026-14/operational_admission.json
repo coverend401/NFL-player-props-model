@@ -1,0 +1,1070 @@
+{
+  "allowed_games": [
+    {
+      "away_score": 3,
+      "away_team": "IND",
+      "completed_at": "2026-11-20T09:15:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_IND_HOU",
+      "home_score": 26,
+      "home_team": "HOU",
+      "kickoff_at": "2026-11-20T01:15:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 9,
+      "away_team": "MIA",
+      "completed_at": "2026-11-23T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_MIA_BUF",
+      "home_score": 26,
+      "home_team": "BUF",
+      "kickoff_at": "2026-11-22T18:00:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 33,
+      "away_team": "BAL",
+      "completed_at": "2026-11-23T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_BAL_CAR",
+      "home_score": 35,
+      "home_team": "CAR",
+      "kickoff_at": "2026-11-22T18:00:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 13,
+      "away_team": "NO",
+      "completed_at": "2026-11-23T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_NO_CHI",
+      "home_score": 21,
+      "home_team": "CHI",
+      "kickoff_at": "2026-11-22T18:00:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 30,
+      "away_team": "TEN",
+      "completed_at": "2026-11-23T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_TEN_DAL",
+      "home_score": 51,
+      "home_team": "DAL",
+      "kickoff_at": "2026-11-22T18:00:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 21,
+      "away_team": "TB",
+      "completed_at": "2026-11-23T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_TB_DET",
+      "home_score": 31,
+      "home_team": "DET",
+      "kickoff_at": "2026-11-22T18:00:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 7,
+      "away_team": "ARI",
+      "completed_at": "2026-11-23T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_ARI_KC",
+      "home_score": 34,
+      "home_team": "KC",
+      "kickoff_at": "2026-11-22T18:00:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 16,
+      "away_team": "PIT",
+      "completed_at": "2026-11-23T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_PIT_PHI",
+      "home_score": 19,
+      "home_team": "PHI",
+      "kickoff_at": "2026-11-22T18:00:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 27,
+      "away_team": "NYJ",
+      "completed_at": "2026-11-23T05:05:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_NYJ_LAC",
+      "home_score": 24,
+      "home_team": "LAC",
+      "kickoff_at": "2026-11-22T21:05:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 24,
+      "away_team": "LV",
+      "completed_at": "2026-11-23T05:25:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_LV_DEN",
+      "home_score": 38,
+      "home_team": "DEN",
+      "kickoff_at": "2026-11-22T21:25:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 18,
+      "away_team": "JAX",
+      "completed_at": "2026-11-23T05:25:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_JAX_NYG",
+      "home_score": 23,
+      "home_team": "NYG",
+      "kickoff_at": "2026-11-22T21:25:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 10,
+      "away_team": "MIN",
+      "completed_at": "2026-11-23T09:20:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_MIN_SF",
+      "home_score": 35,
+      "home_team": "SF",
+      "kickoff_at": "2026-11-23T01:20:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 20,
+      "away_team": "CIN",
+      "completed_at": "2026-11-24T09:15:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_11_CIN_WAS",
+      "home_score": 22,
+      "home_team": "WAS",
+      "kickoff_at": "2026-11-24T01:15:00+00:00",
+      "week": 11
+    },
+    {
+      "away_score": 13,
+      "away_team": "GB",
+      "completed_at": "2026-11-26T09:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_GB_LA",
+      "home_score": 26,
+      "home_team": "LA",
+      "kickoff_at": "2026-11-26T01:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 39,
+      "away_team": "CHI",
+      "completed_at": "2026-11-27T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_CHI_DET",
+      "home_score": 35,
+      "home_team": "DET",
+      "kickoff_at": "2026-11-26T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 39,
+      "away_team": "PHI",
+      "completed_at": "2026-11-27T05:30:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_PHI_DAL",
+      "home_score": 38,
+      "home_team": "DAL",
+      "kickoff_at": "2026-11-26T21:30:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 10,
+      "away_team": "KC",
+      "completed_at": "2026-11-27T09:20:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_KC_BUF",
+      "home_score": 13,
+      "home_team": "BUF",
+      "kickoff_at": "2026-11-27T01:20:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 5,
+      "away_team": "DEN",
+      "completed_at": "2026-11-28T04:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_DEN_PIT",
+      "home_score": 27,
+      "home_team": "PIT",
+      "kickoff_at": "2026-11-27T20:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 9,
+      "away_team": "NO",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_NO_CIN",
+      "home_score": 19,
+      "home_team": "CIN",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 23,
+      "away_team": "BAL",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_BAL_HOU",
+      "home_score": 26,
+      "home_team": "HOU",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 34,
+      "away_team": "NYG",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_NYG_IND",
+      "home_score": 30,
+      "home_team": "IND",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 20,
+      "away_team": "TEN",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_TEN_JAX",
+      "home_score": 37,
+      "home_team": "JAX",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 23,
+      "away_team": "NYJ",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_NYJ_MIA",
+      "home_score": 12,
+      "home_team": "MIA",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 14,
+      "away_team": "ATL",
+      "completed_at": "2026-11-30T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_ATL_MIN",
+      "home_score": 28,
+      "home_team": "MIN",
+      "kickoff_at": "2026-11-29T18:00:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 35,
+      "away_team": "NE",
+      "completed_at": "2026-11-30T05:05:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_NE_LAC",
+      "home_score": 10,
+      "home_team": "LAC",
+      "kickoff_at": "2026-11-29T21:05:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 27,
+      "away_team": "WAS",
+      "completed_at": "2026-11-30T05:25:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_WAS_ARI",
+      "home_score": 17,
+      "home_team": "ARI",
+      "kickoff_at": "2026-11-29T21:25:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 17,
+      "away_team": "SEA",
+      "completed_at": "2026-11-30T05:25:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_SEA_SF",
+      "home_score": 20,
+      "home_team": "SF",
+      "kickoff_at": "2026-11-29T21:25:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 16,
+      "away_team": "LV",
+      "completed_at": "2026-11-30T09:20:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_LV_CLE",
+      "home_score": 13,
+      "home_team": "CLE",
+      "kickoff_at": "2026-11-30T01:20:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 38,
+      "away_team": "CAR",
+      "completed_at": "2026-12-01T09:15:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_12_CAR_TB",
+      "home_score": 20,
+      "home_team": "TB",
+      "kickoff_at": "2026-12-01T01:15:00+00:00",
+      "week": 12
+    },
+    {
+      "away_score": 17,
+      "away_team": "KC",
+      "completed_at": "2026-12-04T09:15:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_KC_LA",
+      "home_score": 10,
+      "home_team": "LA",
+      "kickoff_at": "2026-12-04T01:15:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 20,
+      "away_team": "DET",
+      "completed_at": "2026-12-07T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_DET_ATL",
+      "home_score": 12,
+      "home_team": "ATL",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 9,
+      "away_team": "JAX",
+      "completed_at": "2026-12-07T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_JAX_CHI",
+      "home_score": 27,
+      "home_team": "CHI",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 10,
+      "away_team": "CIN",
+      "completed_at": "2026-12-07T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_CIN_CLE",
+      "home_score": 27,
+      "home_team": "CLE",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 33,
+      "away_team": "GB",
+      "completed_at": "2026-12-07T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_GB_NO",
+      "home_score": 20,
+      "home_team": "NO",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 33,
+      "away_team": "SF",
+      "completed_at": "2026-12-07T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_SF_NYG",
+      "home_score": 23,
+      "home_team": "NYG",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 12,
+      "away_team": "LAC",
+      "completed_at": "2026-12-07T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_LAC_TB",
+      "home_score": 20,
+      "home_team": "TB",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 20,
+      "away_team": "WAS",
+      "completed_at": "2026-12-07T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_WAS_TEN",
+      "home_score": 27,
+      "home_team": "TEN",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 38,
+      "away_team": "PHI",
+      "completed_at": "2026-12-07T05:05:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_PHI_ARI",
+      "home_score": 39,
+      "home_team": "ARI",
+      "kickoff_at": "2026-12-06T21:05:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 10,
+      "away_team": "MIA",
+      "completed_at": "2026-12-07T05:05:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_MIA_DEN",
+      "home_score": 41,
+      "home_team": "DEN",
+      "kickoff_at": "2026-12-06T21:05:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 17,
+      "away_team": "CAR",
+      "completed_at": "2026-12-07T05:25:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_CAR_MIN",
+      "home_score": 30,
+      "home_team": "MIN",
+      "kickoff_at": "2026-12-06T21:25:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 24,
+      "away_team": "BUF",
+      "completed_at": "2026-12-07T05:25:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_BUF_NE",
+      "home_score": 26,
+      "home_team": "NE",
+      "kickoff_at": "2026-12-06T21:25:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 10,
+      "away_team": "HOU",
+      "completed_at": "2026-12-07T09:20:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_HOU_PIT",
+      "home_score": 13,
+      "home_team": "PIT",
+      "kickoff_at": "2026-12-07T01:20:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 10,
+      "away_team": "DAL",
+      "completed_at": "2026-12-08T09:15:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_13_DAL_SEA",
+      "home_score": 36,
+      "home_team": "SEA",
+      "kickoff_at": "2026-12-08T01:15:00+00:00",
+      "week": 13
+    },
+    {
+      "away_score": 10,
+      "away_team": "MIN",
+      "completed_at": "2026-12-11T09:15:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_MIN_NE",
+      "home_score": 9,
+      "home_team": "NE",
+      "kickoff_at": "2026-12-11T01:15:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 33,
+      "away_team": "TB",
+      "completed_at": "2026-12-14T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_TB_BAL",
+      "home_score": 32,
+      "home_team": "BAL",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 35,
+      "away_team": "NO",
+      "completed_at": "2026-12-14T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_NO_CAR",
+      "home_score": 52,
+      "home_team": "CAR",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 13,
+      "away_team": "ATL",
+      "completed_at": "2026-12-14T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_ATL_CLE",
+      "home_score": 27,
+      "home_team": "CLE",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 24,
+      "away_team": "TEN",
+      "completed_at": "2026-12-14T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_TEN_DET",
+      "home_score": 31,
+      "home_team": "DET",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 29,
+      "away_team": "CHI",
+      "completed_at": "2026-12-14T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_CHI_MIA",
+      "home_score": 23,
+      "home_team": "MIA",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 24,
+      "away_team": "DEN",
+      "completed_at": "2026-12-14T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_DEN_NYJ",
+      "home_score": 22,
+      "home_team": "NYJ",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 27,
+      "away_team": "IND",
+      "completed_at": "2026-12-14T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_IND_PHI",
+      "home_score": 0,
+      "home_team": "PHI",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 19,
+      "away_team": "HOU",
+      "completed_at": "2026-12-14T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_HOU_WAS",
+      "home_score": 22,
+      "home_team": "WAS",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 41,
+      "away_team": "LAC",
+      "completed_at": "2026-12-14T05:05:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_LAC_LV",
+      "home_score": 18,
+      "home_team": "LV",
+      "kickoff_at": "2026-12-13T21:05:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 20,
+      "away_team": "KC",
+      "completed_at": "2026-12-14T02:00:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_KC_CIN",
+      "home_score": 30,
+      "home_team": "CIN",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 10,
+      "away_team": "NYG",
+      "completed_at": "2026-12-14T05:25:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_NYG_SEA",
+      "home_score": 38,
+      "home_team": "SEA",
+      "kickoff_at": "2026-12-13T21:25:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 12,
+      "away_team": "LA",
+      "completed_at": "2026-12-14T05:25:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_LA_SF",
+      "home_score": 27,
+      "home_team": "SF",
+      "kickoff_at": "2026-12-13T21:25:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 40,
+      "away_team": "BUF",
+      "completed_at": "2026-12-14T09:20:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_BUF_GB",
+      "home_score": 37,
+      "home_team": "GB",
+      "kickoff_at": "2026-12-14T01:20:00+00:00",
+      "week": 14
+    },
+    {
+      "away_score": 9,
+      "away_team": "PIT",
+      "completed_at": "2026-12-15T09:15:00+00:00",
+      "confirmed_final": true,
+      "game_id": "2026_14_PIT_JAX",
+      "home_score": 27,
+      "home_team": "JAX",
+      "kickoff_at": "2026-12-15T01:15:00+00:00",
+      "week": 14
+    }
+  ],
+  "capture_manifest_sha256": "4f848744031dbc701cb6c546a8543ed70339dd451b767486029c044747603876",
+  "capture_path": "weekly_learning_state/captures/weekly-routine-48588037880-1",
+  "created_at": "2026-12-24T16:58:17.335232+00:00",
+  "models": {
+    "completions": {
+      "sha256": "70cd548f6bb3662e6b4608097cfc8ac2e9d53e781cc4fc19589fe6bc27abb093",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "passing_attempts": {
+      "sha256": "e021d5913a84a5901eb81c42a384cf014baf33fa8b349133284433d165effe5e",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "passing_yards": {
+      "sha256": "d249135ca74add185f9d35bbb10478bf2dd9c4ccfff71cd853116a311f190823",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "qb_rushing_attempts": {
+      "sha256": "0bee97eeae85e7ff3375a5f353b3f07b8bad11dfefc4e168cea4da02483684a3",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "qb_rushing_yards": {
+      "sha256": "07ae40c7b118cbb8af7e4aaa946a1f9f9ce987050c00820b2ef7cfc42424d2c5",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "receiving_yards": {
+      "sha256": "9925344a77f52a3e9dc58bad6105f6aca7c168b594d4184e8cd1844cd93b8e49",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "receptions": {
+      "sha256": "577caa4992b0bb50ac71f6f627d7b99ae215ae9534bb7413f2dd7d414c113b00",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "rushing_attempts": {
+      "sha256": "04f27a3625e81ee02a2d0e38edbd4c9457cc98536a119c8ae7937e67e411b4fd",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "rushing_yards": {
+      "sha256": "7535c2e27ff1b5799d213f8d6a39fd2b7566476b7858d0eb8355ff7edce540b3",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    }
+  },
+  "policy_sha256": "6c11959081e22a962588e49d36e16bb760d63d8752af4392a6869bebc0076224",
+  "previous_admissions": [
+    {
+      "path": "weekly_learning_state/sources/restore-20261203-results-2026-11/operational_admission.json",
+      "sha256": "b8748c93b2a9c80a77af263369a9a66bbcef2bbbff14698172140e7fb315e951"
+    },
+    {
+      "path": "weekly_learning_state/sources/restore-20261203-results-2026-12/operational_admission.json",
+      "sha256": "8a5522699c7deb98e989f2a74cbd559766aea351349304fcf14c8c8a41819eed"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-47318273888-1/operational_admission.json",
+      "sha256": "8b5bad4bb56f1c5bb1c14dd1b873f53068e6a8d18f4b5b4eec9d38b9d46c20c8"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-47501351698-1/operational_admission.json",
+      "sha256": "fc3f1a7ba8a676d9b8b9eb915471e7b85ff2e63607c2a882f061964d2915c92e"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-47501351698-1-results-2026-11/operational_admission.json",
+      "sha256": "a5d7e3d98e6aa8d2fec3615663d0d384ce11c987616f8b8d9cedbd9158982dc4"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-47501351698-1-results-2026-12/operational_admission.json",
+      "sha256": "ab2ad3b204af2ca7e7e170834e2afc8754652b0bcf2dc4f1e560e0f2b55ad530"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-47671467546-1/operational_admission.json",
+      "sha256": "e878db01d79f42e4d2d44e1fc11b01e6a0f118a1637bfb3ac58b7446ebf1e71f"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-47671467546-1-results-2026-11/operational_admission.json",
+      "sha256": "3f68cbe2dad5cb446524221ead87ff9a96077158f58fda7361bef6aebfd44228"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-47671467546-1-results-2026-12/operational_admission.json",
+      "sha256": "c7522510bee1f4e015d04958b819fb23d20f815b7697e882ab837292a395e591"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48180023902-1/operational_admission.json",
+      "sha256": "0b25d8c8624e96d1714cb398c08aba6d52b7c3809288cdcd4970268c9e2dc6e6"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48180023902-1-results-2026-11/operational_admission.json",
+      "sha256": "a61115247df295c8c2c66cb827e2ad95e2de1a8e84f6c598e0c3d09e16461f02"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48180023902-1-results-2026-12/operational_admission.json",
+      "sha256": "252a0bd0ed05d4534d892fb11787c0740f16d7aff65c23c529e64930aa7afeb8"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48180023902-1-results-2026-13/operational_admission.json",
+      "sha256": "0b35c1ef37117e03c8b0edc07ea563816c883a55108adbe11cde8af40de53f78"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48197230495-1/operational_admission.json",
+      "sha256": "9a0a74a5b8fd370dda4b50372d197e91c6cf22b5ea2b826558aff8eab9a25e1b"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48588037880-1/operational_admission.json",
+      "sha256": "c865facd207ede6e4c9e7e4c4c8547760a8e170e21bb9b2a7baadd5236700797"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48588037880-1-results-2026-11/operational_admission.json",
+      "sha256": "b75d6d0ed0f1f631c712f2f6d133bc8aab1c8db2a990855781877b95fb80e23d"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48588037880-1-results-2026-12/operational_admission.json",
+      "sha256": "b497ca44a3153ffeb45b18b62e8c553829a128407677738ac8de79536aaf0fe5"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48588037880-1-results-2026-13/operational_admission.json",
+      "sha256": "218a0cdb9f9a29ed7a86de59e48113de963d95c0d7ebc04f28f6f6ecdc3ee991"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48702269437-1/operational_admission.json",
+      "sha256": "221476fe56869cb1f63bdc10adbc5fcaf9fa4baa539c41a259468cffe5e13057"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48923169877-1/operational_admission.json",
+      "sha256": "3de59ba6712d1cddd6e36437760c1fbfc2a4bc5365a2004276840d00f919cf2c"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48923169877-1-results-2026-11/operational_admission.json",
+      "sha256": "29c32fda3b44adf466f62d9d448b6808914d982bfa432d7838d42226c024bf44"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48923169877-1-results-2026-12/operational_admission.json",
+      "sha256": "5c2a5df2ebbbc915f5f4c7853c0cba743dafc5a1e9e557cd2414ba10c09dda9e"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-48923169877-1-results-2026-13/operational_admission.json",
+      "sha256": "0a26d2328b4652d4d6d4f245c02cb9d8185a3bcea88110a6189276ae62d7e83b"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-49173784220-1/operational_admission.json",
+      "sha256": "621a1dd3b8ccb9341d162614d72c18a675aefb8e4d70cbe298bfdc134afa130e"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-49173784220-1-results-2026-11/operational_admission.json",
+      "sha256": "ec546b1bdb721f6e8ba4434f035eb571e4a903150cb79813b27d866367e00272"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-49173784220-1-results-2026-12/operational_admission.json",
+      "sha256": "acab6baea14e0abeb6e31cb63211b3d11eb1367a90f48c0e4b772ec851d25a24"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-49173784220-1-results-2026-13/operational_admission.json",
+      "sha256": "3667af2fc69bcd3571d4aa8a6e3e9019b02bebbeeab94356ebd05fed1f6f936c"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-49738996487-1-results-2026-11/operational_admission.json",
+      "sha256": "ad22188d7d044102881bb0e18080a532551028fabee98a685aaec53b03cee19f"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-49738996487-1-results-2026-12/operational_admission.json",
+      "sha256": "450696b89c00fd7bb79dd97cc8fce9b2e3f61f461fa44ef3c37359d7f8377fd4"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-49738996487-1-results-2026-13/operational_admission.json",
+      "sha256": "1b5132b2d9088ea7c11f703dfb9da44a59fcd4a9409abbf5897c635804cee8ab"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-50091854507-1-results-2026-11/operational_admission.json",
+      "sha256": "778c93d667edaebecad690af4f02a615bfaf1960b5f0f3092565628378507c7f"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-50091854507-1-results-2026-12/operational_admission.json",
+      "sha256": "3b5a9d4c42ded2694b364d3efa1779d6421631842ef54851f2e8ebc8ef7e69d3"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-50091854507-1-results-2026-13/operational_admission.json",
+      "sha256": "6ad1309a45d2c53c1ac7c1860e140f8f57eda90d03ee426b6efa747f5028dac3"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-50334110302-1-results-2026-11/operational_admission.json",
+      "sha256": "fa54a9fa83785889b44a866d6aebdeaca4238e74e099add694491edc2931058a"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-50334110302-1-results-2026-12/operational_admission.json",
+      "sha256": "58ee11a9dc0afc0867998582a177326497463b62f55f6df2fdb443640effacb0"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-50334110302-1-results-2026-13/operational_admission.json",
+      "sha256": "b626903991897a845a5a18201413b915f5aa60246b2a850f6146fbb14ed7c62c"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-50628797207-1-results-2026-11/operational_admission.json",
+      "sha256": "c62ede8eecf22a5f3097fdd685b34dde570037a43143fc718f5d799be9031055"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-50628797207-1-results-2026-12/operational_admission.json",
+      "sha256": "aa950ac8bf7411986a2825a6782de42966ffb2126e275544bf49e7744e5876f6"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-50628797207-1-results-2026-13/operational_admission.json",
+      "sha256": "e189ebb16b3038a0c558425a35bc8198c7a06f3338b4142ed99e92c6241a101a"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-51136576259-1-results-2026-11/operational_admission.json",
+      "sha256": "4a66fb1edee9c57b665eb1413e4ac3a854bc45a1baa042be74c4657b706357f5"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-51136576259-1-results-2026-12/operational_admission.json",
+      "sha256": "09b3d5d6724e6da3250f083b791528ff52249b7b92d867d63f8fb3b9f06a7f58"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-51136576259-1-results-2026-13/operational_admission.json",
+      "sha256": "e63fe11b841162d92357a14fe83f8c6d55e943448e49e33745c0ff4843cd1fe5"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-51629461099-1-results-2026-11/operational_admission.json",
+      "sha256": "78ba7b21c550a359c970d6cba50c90a0a7439c030c3aac9173a841152076f392"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-51629461099-1-results-2026-12/operational_admission.json",
+      "sha256": "ad9d70e2fd2fd71c91885ff8e261ea7bb9bb4ad73b4813e6a47ba5b4158d269c"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-51629461099-1-results-2026-13/operational_admission.json",
+      "sha256": "6eea53f4945244e1944db34c443e4cc931961cdb9d663f6f03135b4aba8359d7"
+    },
+    {
+      "path": "weekly_learning_state/sources/routine-initial-20261127/operational_admission.json",
+      "sha256": "c1ddb7d87e1ace7519e99c45086f15c501920a106d44ef1f45a17600a343258f"
+    },
+    {
+      "path": "weekly_learning_state/sources/week11-operational-20261124-queryfix/operational_admission.json",
+      "sha256": "de91d8f89a8a5a22d6f1f6599a7dc48068975aec4d4754949e4455e72796edbe"
+    },
+    {
+      "path": "weekly_learning_state/sources/week12-remaining-20261127/operational_admission.json",
+      "sha256": "88eba47efb8ed7dae5fa3adebe5161cefa14ad28f6dba6e4d5d0260fa7d1d989"
+    },
+    {
+      "path": "weekly_learning_state/sources/week13-restore-20261203/operational_admission.json",
+      "sha256": "6bf880a9b44a15861bb80e9b666b9d008f3d3874859f67ded7778549a48bb1bf"
+    }
+  ],
+  "proof": {
+    "games": [
+      {
+        "away_score": 10,
+        "away_team": "MIN",
+        "completed_at": "2026-12-11T09:15:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_MIN_NE",
+        "home_score": 9,
+        "home_team": "NE",
+        "kickoff_at": "2026-12-11T01:15:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 33,
+        "away_team": "TB",
+        "completed_at": "2026-12-14T02:00:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_TB_BAL",
+        "home_score": 32,
+        "home_team": "BAL",
+        "kickoff_at": "2026-12-13T18:00:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 35,
+        "away_team": "NO",
+        "completed_at": "2026-12-14T02:00:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_NO_CAR",
+        "home_score": 52,
+        "home_team": "CAR",
+        "kickoff_at": "2026-12-13T18:00:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 13,
+        "away_team": "ATL",
+        "completed_at": "2026-12-14T02:00:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_ATL_CLE",
+        "home_score": 27,
+        "home_team": "CLE",
+        "kickoff_at": "2026-12-13T18:00:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 24,
+        "away_team": "TEN",
+        "completed_at": "2026-12-14T02:00:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_TEN_DET",
+        "home_score": 31,
+        "home_team": "DET",
+        "kickoff_at": "2026-12-13T18:00:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 29,
+        "away_team": "CHI",
+        "completed_at": "2026-12-14T02:00:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_CHI_MIA",
+        "home_score": 23,
+        "home_team": "MIA",
+        "kickoff_at": "2026-12-13T18:00:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 24,
+        "away_team": "DEN",
+        "completed_at": "2026-12-14T02:00:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_DEN_NYJ",
+        "home_score": 22,
+        "home_team": "NYJ",
+        "kickoff_at": "2026-12-13T18:00:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 27,
+        "away_team": "IND",
+        "completed_at": "2026-12-14T02:00:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_IND_PHI",
+        "home_score": 0,
+        "home_team": "PHI",
+        "kickoff_at": "2026-12-13T18:00:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 19,
+        "away_team": "HOU",
+        "completed_at": "2026-12-14T02:00:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_HOU_WAS",
+        "home_score": 22,
+        "home_team": "WAS",
+        "kickoff_at": "2026-12-13T18:00:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 41,
+        "away_team": "LAC",
+        "completed_at": "2026-12-14T05:05:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_LAC_LV",
+        "home_score": 18,
+        "home_team": "LV",
+        "kickoff_at": "2026-12-13T21:05:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 20,
+        "away_team": "KC",
+        "completed_at": "2026-12-14T02:00:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_KC_CIN",
+        "home_score": 30,
+        "home_team": "CIN",
+        "kickoff_at": "2026-12-13T18:00:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 10,
+        "away_team": "NYG",
+        "completed_at": "2026-12-14T05:25:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_NYG_SEA",
+        "home_score": 38,
+        "home_team": "SEA",
+        "kickoff_at": "2026-12-13T21:25:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 12,
+        "away_team": "LA",
+        "completed_at": "2026-12-14T05:25:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_LA_SF",
+        "home_score": 27,
+        "home_team": "SF",
+        "kickoff_at": "2026-12-13T21:25:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 40,
+        "away_team": "BUF",
+        "completed_at": "2026-12-14T09:20:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_BUF_GB",
+        "home_score": 37,
+        "home_team": "GB",
+        "kickoff_at": "2026-12-14T01:20:00+00:00",
+        "week": 14
+      },
+      {
+        "away_score": 9,
+        "away_team": "PIT",
+        "completed_at": "2026-12-15T09:15:00+00:00",
+        "confirmed_final": true,
+        "game_id": "2026_14_PIT_JAX",
+        "home_score": 27,
+        "home_team": "JAX",
+        "kickoff_at": "2026-12-15T01:15:00+00:00",
+        "week": 14
+      }
+    ],
+    "response_sha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
+    "retrieved_at": "2026-12-24T16:58:16.530085+00:00",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
+  },
+  "schema": "prospective_settlement_v1",
+  "season": 2026,
+  "settlement_cutoff": "2026-12-15T12:00:00+00:00",
+  "source_path": "weekly_learning_state/sources/routine-51629461099-1-results-2026-14",
+  "sources_sha256": "90c7c47aac7555b71191042b9a3acdabd2537434f2fc38aa139b9133d0fa2509",
+  "target_week": 15,
+  "through_week": 14
+}

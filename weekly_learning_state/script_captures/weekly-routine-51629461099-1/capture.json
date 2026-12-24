@@ -1,0 +1,30 @@
+{
+  "activation": false,
+  "baseline_manifest_sha256": "356f5066983eabbda6676d63e0f87218ae74a02315c979494cb6db61e8054d2b",
+  "baseline_release_id": "weekly-routine-51629461099-1",
+  "benchmark_final_period_used_for_selection": false,
+  "challenger_manifest_sha256": "adc7394fc3bc05e391e286837a83d1a92a8ad2ea7b0f7d7e37406e0bb2355e9c",
+  "challenger_sha256": "1a8948e7dc3a3f249acdaa436d1caefa4a57fb241a8d8508c48113e3dfdfc693",
+  "frozen_at": "2026-12-24T16:59:52.624976+00:00",
+  "game_kickoffs": {
+    "2026_16_ARI_NO": "2026-12-27T18:00:00+00:00",
+    "2026_16_BUF_DEN": "2026-12-25T21:30:00+00:00",
+    "2026_16_CAR_PIT": "2026-12-27T18:00:00+00:00",
+    "2026_16_CIN_IND": "2026-12-26T21:30:00+00:00",
+    "2026_16_CLE_BAL": "2026-12-27T18:00:00+00:00",
+    "2026_16_GB_CHI": "2026-12-25T18:00:00+00:00",
+    "2026_16_HOU_PHI": "2026-12-25T01:15:00+00:00",
+    "2026_16_JAX_DAL": "2026-12-28T01:20:00+00:00",
+    "2026_16_LAC_MIA": "2026-12-27T18:00:00+00:00",
+    "2026_16_LA_SEA": "2026-12-26T01:15:00+00:00",
+    "2026_16_NE_NYJ": "2026-12-27T18:00:00+00:00",
+    "2026_16_NYG_DET": "2026-12-29T01:15:00+00:00",
+    "2026_16_SF_KC": "2026-12-27T21:25:00+00:00",
+    "2026_16_TB_ATL": "2026-12-27T18:00:00+00:00",
+    "2026_16_TEN_LV": "2026-12-27T21:05:00+00:00",
+    "2026_16_WAS_MIN": "2026-12-27T01:00:00+00:00"
+  },
+  "prediction_at": "2026-12-24T16:59:26.772831+00:00",
+  "selected": false,
+  "tier": "genuine_predecision_experimental_capture_no_promotion"
+}
