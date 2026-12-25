@@ -1,0 +1,12 @@
+{
+  "action": "refresh_candidate_readiness",
+  "at": "2026-12-25T17:11:11.344831+00:00",
+  "details": {
+    "manifest_sha256": "d3d103cb48f6743b36dc99eb0998661e983618673eb1bf8cd21707665f70478e",
+    "path": "research_inference_releases/weekly-routine-51819496524-1",
+    "release_id": "weekly-routine-51819496524-1",
+    "status": "operational_candidate_certified_not_selected",
+    "target_week": 16
+  },
+  "previous_sha256": "cfcc0e345844f2c960c87c6b4193b741b5fcd2ca7fd66870feac32fed05efb2b"
+}
