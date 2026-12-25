@@ -1,0 +1,64 @@
+{
+  "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+  "directory": "research_inference_releases/weekly-routine-47318273888-1",
+  "manifest_sha256": "c43409c51299395e949836d1302c257eaf247c96dda89afff5f4fc99b365fe6e",
+  "prepared_at": "2026-12-04T10:44:07.127594+00:00",
+  "profile": "research_runtime_profiles/routine-weekly-routine-47318273888-1",
+  "release_id": "weekly-routine-47318273888-1",
+  "run_id": "routine-47318273888-1",
+  "scheduler": {
+    "checked_at": "2026-12-04T10:44:07.129045+00:00",
+    "cron_utc": [
+      "0 12 * * 2",
+      "0 14 * * 2",
+      "0 10 * * 4",
+      "0 10 * * 5",
+      "0 16 * * 3",
+      "0 14 * * 6",
+      "35 23 * * 1",
+      "35 23 * * 4",
+      "0 7 * * 0",
+      "35 16 * * 0",
+      "35 19 * * 0"
+    ],
+    "next_window_utc": "2026-12-05T14:00:00+00:00",
+    "status": "registered_active",
+    "timing": "GitHub schedule windows are best effort, not guaranteed start times"
+  },
+  "settlement": {
+    "availability": {
+      "records": 799,
+      "status": "availability_recorded",
+      "unmatched": 1
+    },
+    "completed_cycles": [],
+    "performance_baseline": {
+      "commercial_scope": "Private quote journal required; forecast accuracy is not betting hit rate",
+      "path": "weekly_learning_state/performance_baselines/f214c0de158bc7a5098e66b7",
+      "scored_rows": 1023,
+      "status": "updated"
+    },
+    "private_settlement": [
+      {
+        "cycle": "settle-674d9207152e6793-8a5522699c7deb98",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-8b49f76168f0f903-8a5522699c7deb98",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-a0b56e854dc0f309-8a5522699c7deb98",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-f0b6327ce96f3d7b-b8748c93b2a9c80a",
+        "status": "no_frozen_selections"
+      }
+    ],
+    "waiting_for_authorised_cutoff": [
+      "weekly-week13-restore-20261203"
+    ]
+  },
+  "status": "prepared_not_published"
+}

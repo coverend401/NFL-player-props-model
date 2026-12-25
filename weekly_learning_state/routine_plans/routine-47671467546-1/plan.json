@@ -1,0 +1,84 @@
+{
+  "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+  "directory": "research_inference_releases/weekly-routine-47671467546-1",
+  "manifest_sha256": "5985608f354bf6d4bd7908dfbf408759d84dd338bd07f9b9ecc490768cfa9c36",
+  "prepared_at": "2026-12-06T16:13:50.350852+00:00",
+  "profile": "research_runtime_profiles/routine-weekly-routine-47671467546-1",
+  "release_id": "weekly-routine-47671467546-1",
+  "roof_challenger": {
+    "path": "roof_shadows/weekly-routine-47671467546-1",
+    "selection_promotion": false,
+    "status": "captured_shadow_only"
+  },
+  "run_id": "routine-47671467546-1",
+  "scheduler": {
+    "checked_at": "2026-12-06T16:13:50.352053+00:00",
+    "cron_utc": [
+      "0 12 * * 2",
+      "0 14 * * 2",
+      "0 10 * * 4",
+      "0 10 * * 5",
+      "0 16 * * 3",
+      "0 14 * * 6",
+      "35 23 * * 1",
+      "35 23 * * 4",
+      "0 7 * * 0",
+      "35 16 * * 0",
+      "35 19 * * 0",
+      "20 15 * * 0",
+      "25 18 * * 0",
+      "40 22 * * 0",
+      "50 23 * * 0",
+      "35 22 * * 1",
+      "30 22 * * 4",
+      "45 11 * * 0",
+      "0 13 * * 0"
+    ],
+    "next_window_utc": "2026-12-06T16:35:00+00:00",
+    "status": "registered_active",
+    "timing": "GitHub schedule windows are best effort, not guaranteed start times"
+  },
+  "settlement": {
+    "availability": {
+      "records": 799,
+      "status": "availability_recorded",
+      "unmatched": 1
+    },
+    "completed_cycles": [
+      "settle-f0b6327ce96f3d7b-3f68cbe2dad5cb44",
+      "settle-8b49f76168f0f903-c7522510bee1f4e0",
+      "settle-674d9207152e6793-c7522510bee1f4e0",
+      "settle-a0b56e854dc0f309-c7522510bee1f4e0"
+    ],
+    "performance_baseline": {
+      "commercial_scope": "Private quote journal required; forecast accuracy is not betting hit rate",
+      "path": "weekly_learning_state/performance_baselines/1f2418c85e6455e37ad6fae0",
+      "scored_rows": 1023,
+      "status": "updated"
+    },
+    "private_settlement": [
+      {
+        "cycle": "settle-674d9207152e6793-c7522510bee1f4e0",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-8b49f76168f0f903-c7522510bee1f4e0",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-a0b56e854dc0f309-c7522510bee1f4e0",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-f0b6327ce96f3d7b-3f68cbe2dad5cb44",
+        "status": "no_frozen_selections"
+      }
+    ],
+    "waiting_for_authorised_cutoff": [
+      "weekly-week13-restore-20261203",
+      "weekly-routine-47318273888-1",
+      "weekly-routine-47501351698-1"
+    ]
+  },
+  "status": "prepared_not_published"
+}

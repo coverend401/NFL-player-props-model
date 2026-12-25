@@ -1,0 +1,57 @@
+{
+  "account_response_proof": {
+    "credential_echo": false,
+    "credential_scan_complete": true,
+    "http_status": 200,
+    "raw_sha256": "9fa07ecc0f4aefbe20dd685a1cc292f6e84502de09ca3d6e6e88f230ad2cdd6f",
+    "response_bytes_observed": 645,
+    "size_exceeded": false
+  },
+  "completed_tasks": 0,
+  "fixtures_matched": 4,
+  "full_fixture_coverage_claimed": false,
+  "metadata_events_returned": 6,
+  "metadata_partial": true,
+  "model_forecasts_preserved": true,
+  "provider_usage": {
+    "per-day": {
+      "end": null,
+      "max_entities": 3000000,
+      "max_requests": 500000,
+      "used_entities": 6,
+      "used_requests": 1
+    },
+    "per-hour": {
+      "end": null,
+      "max_entities": 250000,
+      "max_requests": 50000,
+      "used_entities": 6,
+      "used_requests": 1
+    },
+    "per-minute": {
+      "end": null,
+      "max_entities": "unlimited",
+      "max_requests": 10,
+      "used_entities": null,
+      "used_requests": 1
+    },
+    "per-month": {
+      "end": null,
+      "max_entities": 2500,
+      "max_requests": "unlimited",
+      "used_entities": 39,
+      "used_requests": null
+    }
+  },
+  "rate_wait_seconds": 0.0,
+  "release_id": "weekly-routine-48588037880-1",
+  "results": [
+    {
+      "code": "Unavailable",
+      "fixture": "2026_14_CHI_MIA",
+      "status": "blocked"
+    }
+  ],
+  "status": "bounded_window",
+  "uncompleted_tasks": 4
+}

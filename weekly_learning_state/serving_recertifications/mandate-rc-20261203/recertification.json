@@ -1,0 +1,15 @@
+{
+  "after": {
+    "certificate_sha256": "04af2be0c3345f8dfb2f356ea0726741a694d3eb1a7fa21d5a4dbf49e4984ec7",
+    "profile": "research_runtime_profiles/routine-weekly-week13-restore-20261203",
+    "release_id": "weekly-week13-restore-20261203"
+  },
+  "before": {
+    "certificate_sha256": "04af2be0c3345f8dfb2f356ea0726741a694d3eb1a7fa21d5a4dbf49e4984ec7",
+    "profile": "research_runtime_profiles/routine-weekly-week13-restore-20261203",
+    "release_id": "weekly-week13-restore-20261203"
+  },
+  "forecast_values_changed": false,
+  "models_changed": false,
+  "reason": "Final versioned performance and private-paper accounting bindings; identical frozen forecasts and original models"
+}

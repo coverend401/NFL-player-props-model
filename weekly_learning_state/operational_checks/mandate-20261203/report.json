@@ -1,0 +1,14 @@
+{
+  "hosted_research": "Owner confirms application working; new mandate changes not yet deployed",
+  "main_commit": "ad6b545e2a0e132d336806aa56a99fbee0e9cd04",
+  "non_interference": "PASS",
+  "production_changes_made": false,
+  "production_hosted_verified": false,
+  "production_runtime": "Runtime package mismatch: certifi: expected 2026.10.23, found 2026.11.20",
+  "protected_production_files_changed": [],
+  "scheduler": {
+    "checked_at": "2026-12-03T16:31:13.698365+00:00",
+    "next_window_utc": null,
+    "status": "not_registered_on_main"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "action": "cumulative_performance_updated",
+  "at": "2026-12-20T13:06:15.318133+00:00",
+  "details": {
+    "baseline_id": "edc1e6135e10d12402ac7e4d",
+    "champion_changed": false,
+    "forecast_rows": 2671,
+    "scored_rows": 2247
+  },
+  "previous_sha256": "fa831e2dd1d64a76ee05e2344b2120a3df33c2510823bf6b83ea9ffcedf8f7ef"
+}

@@ -1,0 +1,33 @@
+# Approval template: ONLY this workflow belongs on main. No production code/data changes.
+name: Scheduled NFL research operation
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [refresh, availability]
+        default: refresh
+  schedule:
+    - cron: '0 12 * * 2'
+    - cron: '0 14 * * 2'
+    - cron: '0 10 * * 4'
+    - cron: '0 10 * * 5'
+    - cron: '0 16 * * 3'
+    - cron: '0 14 * * 6'
+    - cron: '35 23 * * 1'
+    - cron: '35 23 * * 4'
+    - cron: '0 7 * * 0'
+    - cron: '35 16 * * 0'
+    - cron: '35 19 * * 0'
+permissions:
+  contents: write
+  checks: read
+jobs:
+  research:
+    uses: coverend401/NFL-player-props-model/.github/workflows/routine_learning.yml@8948aa4c41997a4d6c527155d29be0be1a6e6f6c
+    with:
+      mode: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (contains(fromJSON('["0 16 * * 3","0 14 * * 6","35 16 * * 0","35 19 * * 0","35 23 * * 1","35 23 * * 4"]'), github.event.schedule) && 'availability' || 'refresh') }}
+    secrets:
+      NFL_SELECTION_GITHUB_REPOSITORY: ${{ secrets.NFL_SELECTION_GITHUB_REPOSITORY }}
+      NFL_SELECTION_GITHUB_TOKEN: ${{ secrets.NFL_SELECTION_GITHUB_TOKEN }}
+      NFL_RESEARCH_APP_PASSWORD: ${{ secrets.NFL_RESEARCH_APP_PASSWORD }}

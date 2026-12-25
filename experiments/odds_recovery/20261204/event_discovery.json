@@ -1,0 +1,61 @@
+{
+  "attempted_at": "2026-12-04T20:50:23.213722+00:00",
+  "requests": [
+    {
+      "path": "/account/usage",
+      "response_bytes_observed": 645,
+      "size_exceeded": false,
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "48279d85fc9dbfc109f485d24f4a3f3f69277be46ef36d630c8bd36bb75c0640"
+    },
+    {
+      "path": "/events",
+      "response_bytes_observed": 22446,
+      "size_exceeded": false,
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "fbdc5f99695cf1474793fa08c28fc1498d09a9de19ed82bdc07e93de1b184d25"
+    }
+  ],
+  "limits_before_discovery": {
+    "per-minute": {
+      "max_entities": "unlimited",
+      "used_entities": null,
+      "max_requests": 10,
+      "used_requests": 0,
+      "end": null
+    },
+    "per-hour": {
+      "max_entities": 250000,
+      "used_entities": 0,
+      "max_requests": 50000,
+      "used_requests": 0,
+      "end": null
+    },
+    "per-day": {
+      "max_entities": 3000000,
+      "used_entities": 0,
+      "max_requests": 500000,
+      "used_requests": 0,
+      "end": null
+    },
+    "per-month": {
+      "max_entities": 2500,
+      "used_entities": 25,
+      "max_requests": "unlimited",
+      "used_requests": null,
+      "end": null
+    }
+  },
+  "metadata_events": 1,
+  "pagination_followed": false,
+  "fixture": {
+    "eventID": "ESA0vOgMX581K3TPLTcO",
+    "game_id": "2026_13_GB_NO",
+    "kickoff": "2026-12-06T18:00:00+00:00"
+  },
+  "failure_code": "FIXTURE_OR_CONTRACT_VALIDATION_FAILED"
+}

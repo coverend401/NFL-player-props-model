@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-20T13:07:09.047825+00:00",
+  "details": {
+    "id": "admitted-38d6a5be1db85fa8eb0c",
+    "kind": "script_inputs",
+    "manifest_sha256": "b1345a29db3057aa2d95e788814fa9e6ea6fff1f7c93a1437c35899d08afb21c"
+  },
+  "previous_sha256": "eafae13d379b1430714ef2064cf881e486a71793a34a7c8313e08d69ba065426"
+}

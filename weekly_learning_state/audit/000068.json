@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-03T16:31:14.451816+00:00",
+  "details": {
+    "id": "mandate-20261203",
+    "kind": "operational_checks",
+    "manifest_sha256": "8343b22b2a5762f0efa1bc960b7858532af4de8efc9c226a62ecc8c8ee8107e3"
+  },
+  "previous_sha256": "2faaa96a551867e381d19f299facf4283ea81d3cc67e1ef334c154e6ad2d6c25"
+}

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "predictions.parquet": "57996e7844cdf6538cc30f5e9b5be316c6598e998140628383fd708b7d8a9287",
+    "protocol.json": "cd07b257d9d7d17e735bbd77ef48d902654a67b9819d05482c7626835e9715dc",
+    "training.parquet": "d9bed39118707383b0f88a262d53906387944cb8227efa84e9a1ec80bebaf3d1"
+  },
+  "id": "weekly-routine-50628797207-1",
+  "kind": "learning_shadows",
+  "schema": 1
+}

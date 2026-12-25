@@ -1,0 +1,10 @@
+{
+  "action": "research_week13_restoration_prepared",
+  "at": "2026-12-03T11:28:49.165724+00:00",
+  "details": {
+    "models_changed": false,
+    "release_id": "weekly-week13-restore-20261203",
+    "selected": false
+  },
+  "previous_sha256": "2ed9f1b00be7eb9fb55915f83f2c37e46d0484dc93b4de960a7458f70ccb39ff"
+}

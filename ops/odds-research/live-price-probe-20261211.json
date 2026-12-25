@@ -1,0 +1,37 @@
+{
+  "fixture": "2026_14_CHI_MIA",
+  "maximum_provider_calls": 5,
+  "maximum_reserved_objects": 5,
+  "stage": "final_account",
+  "metadata_events": 1,
+  "status": "accepted",
+  "quote_sides": 2,
+  "books": [
+    "draftkings"
+  ],
+  "markets": [
+    "Passing Yards"
+  ],
+  "security": {
+    "response_bytes_observed": 7547,
+    "size_exceeded": false,
+    "credential_echo": false,
+    "credential_scan_complete": true,
+    "http_status": 200,
+    "raw_sha256": "94e7d8a79c71f89415e6265cdeccd92284ad6876584a95badfd56d1a07cabb46"
+  },
+  "timestamps_present": true,
+  "provider_usage": {
+    "max_entities": 2500,
+    "used_entities": 42,
+    "max_requests": "unlimited",
+    "used_requests": null,
+    "end": null
+  },
+  "matching_math": {
+    "paired_sides": 2,
+    "actual_line_probability_math": "PASS",
+    "eligible_selections": 0,
+    "rules_not_admitted": true
+  }
+}

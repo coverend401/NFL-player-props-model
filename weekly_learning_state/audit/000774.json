@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-24T16:59:54.359662+00:00",
+  "details": {
+    "id": "weekly-routine-51629461099-1",
+    "kind": "learning_shadows",
+    "manifest_sha256": "6ca195c0bebf6ecb145cf6cea7e5d18d26914dd1f3cfc56dddcc60ff533b5918"
+  },
+  "previous_sha256": "83429a8d59aba38f6290192280cbacdffb73ce383111a7a84047bf817701f3bd"
+}

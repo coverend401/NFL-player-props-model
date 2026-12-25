@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-03T16:58:10.023346+00:00",
+  "details": {
+    "id": "mandate-rc-20261203",
+    "kind": "serving_recertifications",
+    "manifest_sha256": "2a33e63f75cd57cab0a73933cf79836016cae4e09c8b3772f2099bbd50cad5fa"
+  },
+  "previous_sha256": "2ddca8bc6f3c643986474c6d8991c39ae86fc6d168053c6f63c6cefa248850b6"
+}

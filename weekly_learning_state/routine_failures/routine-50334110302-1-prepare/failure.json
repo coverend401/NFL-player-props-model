@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-18T16:11:37.735426+00:00",
+  "error_type": "FileNotFoundError",
+  "last_release_preserved": true,
+  "reason": "[Errno 2] No such file or directory: '/home/runner/work/NFL-player-props-model/NFL-player-props-model/research_inference_releases/.weekly-routine-50334110302-1-01xnidm6/candidate/admission.json'",
+  "stage": "prepare"
+}

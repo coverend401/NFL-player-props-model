@@ -1,0 +1,7 @@
+{
+  "code": "GITHUB_READ_401",
+  "fixture": "2026_15_SF_LAC",
+  "model_forecasts_preserved": true,
+  "stage": "quota_window_claim",
+  "status": "blocked"
+}

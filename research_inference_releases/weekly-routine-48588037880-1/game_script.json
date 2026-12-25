@@ -1,0 +1,1059 @@
+{
+  "method": "admitted_team_descriptive_v1",
+  "prediction_at": "2026-12-10T16:06:40.295875+00:00",
+  "feature_data_cutoff": "2026-12-10T16:06:36.362125+00:00",
+  "release_id": "weekly-routine-48588037880-1",
+  "projection_adjustments": false,
+  "fixtures": [
+    {
+      "game_id": "2026_14_ATL_CLE",
+      "team": "ATL",
+      "opponent": "CLE",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 35.0,
+      "carries_last3": 26.0,
+      "mean_margin_last8": -10.375,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 6,
+          "pass_attempts": 32.166666666666664,
+          "carries": 23.666666666666668
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 1,
+          "pass_attempts": 35.0,
+          "carries": 26.0
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 1,
+          "pass_attempts": 34.0,
+          "carries": 29.0
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_ATL_CLE",
+      "team": "CLE",
+      "opponent": "ATL",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 33.0,
+      "carries_last3": 25.0,
+      "mean_margin_last8": -0.5,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 1,
+          "pass_attempts": 41.0,
+          "carries": 15.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 6,
+          "pass_attempts": 34.0,
+          "carries": 26.666666666666668
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 1,
+          "pass_attempts": 21.0,
+          "carries": 31.0
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_BUF_GB",
+      "team": "BUF",
+      "opponent": "GB",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 32.666666666666664,
+      "carries_last3": 32.0,
+      "mean_margin_last8": 10.75,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 4,
+          "pass_attempts": 26.0,
+          "carries": 33.75
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 4,
+          "pass_attempts": 33.0,
+          "carries": 36.0
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_BUF_GB",
+      "team": "GB",
+      "opponent": "BUF",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 29.666666666666668,
+      "carries_last3": 19.0,
+      "mean_margin_last8": 4.625,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 2,
+          "pass_attempts": 29.0,
+          "carries": 15.5
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 1,
+          "pass_attempts": 45.0,
+          "carries": 19.0
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 5,
+          "pass_attempts": 34.6,
+          "carries": 27.2
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_CHI_MIA",
+      "team": "CHI",
+      "opponent": "MIA",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 33.666666666666664,
+      "carries_last3": 28.0,
+      "mean_margin_last8": 5.0,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 1,
+          "pass_attempts": 40.0,
+          "carries": 24.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 3,
+          "pass_attempts": 38.0,
+          "carries": 25.333333333333332
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 4,
+          "pass_attempts": 31.75,
+          "carries": 32.0
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_CHI_MIA",
+      "team": "MIA",
+      "opponent": "CHI",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 32.666666666666664,
+      "carries_last3": 19.666666666666668,
+      "mean_margin_last8": -10.0,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 4,
+          "pass_attempts": 31.0,
+          "carries": 20.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 4,
+          "pass_attempts": 28.25,
+          "carries": 31.0
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_DEN_NYJ",
+      "team": "DEN",
+      "opponent": "NYJ",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 34.666666666666664,
+      "carries_last3": 33.333333333333336,
+      "mean_margin_last8": 6.875,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 1,
+          "pass_attempts": 40.0,
+          "carries": 26.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 4,
+          "pass_attempts": 30.75,
+          "carries": 26.75
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 3,
+          "pass_attempts": 31.0,
+          "carries": 33.333333333333336
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_DEN_NYJ",
+      "team": "NYJ",
+      "opponent": "DEN",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 28.0,
+      "carries_last3": 29.666666666666668,
+      "mean_margin_last8": -4.75,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 2,
+          "pass_attempts": 36.5,
+          "carries": 24.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 5,
+          "pass_attempts": 28.6,
+          "carries": 28.8
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 1,
+          "pass_attempts": 22.0,
+          "carries": 29.0
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_HOU_WAS",
+      "team": "HOU",
+      "opponent": "WAS",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 36.0,
+      "carries_last3": 27.333333333333332,
+      "mean_margin_last8": 7.75,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 5,
+          "pass_attempts": 36.2,
+          "carries": 23.8
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 3,
+          "pass_attempts": 32.666666666666664,
+          "carries": 30.666666666666668
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_HOU_WAS",
+      "team": "WAS",
+      "opponent": "HOU",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 31.0,
+      "carries_last3": 26.0,
+      "mean_margin_last8": 1.5,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 6,
+          "pass_attempts": 32.666666666666664,
+          "carries": 24.5
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 2,
+          "pass_attempts": 29.5,
+          "carries": 28.0
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_IND_PHI",
+      "team": "IND",
+      "opponent": "PHI",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 25.333333333333332,
+      "carries_last3": 28.666666666666668,
+      "mean_margin_last8": -11.0,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 3,
+          "pass_attempts": 34.333333333333336,
+          "carries": 22.333333333333332
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 5,
+          "pass_attempts": 29.0,
+          "carries": 31.0
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_IND_PHI",
+      "team": "PHI",
+      "opponent": "IND",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 26.666666666666668,
+      "carries_last3": 22.666666666666668,
+      "mean_margin_last8": -6.5,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 4,
+          "pass_attempts": 37.0,
+          "carries": 23.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 4,
+          "pass_attempts": 30.0,
+          "carries": 21.5
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_KC_CIN",
+      "team": "KC",
+      "opponent": "CIN",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 37.333333333333336,
+      "carries_last3": 25.666666666666668,
+      "mean_margin_last8": 8.875,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 1,
+          "pass_attempts": 33.0,
+          "carries": 16.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 3,
+          "pass_attempts": 37.666666666666664,
+          "carries": 23.333333333333332
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 4,
+          "pass_attempts": 34.0,
+          "carries": 29.25
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_KC_CIN",
+      "team": "CIN",
+      "opponent": "KC",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 35.333333333333336,
+      "carries_last3": 21.666666666666668,
+      "mean_margin_last8": 8.0,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 1,
+          "pass_attempts": 47.0,
+          "carries": 17.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 3,
+          "pass_attempts": 40.0,
+          "carries": 21.333333333333332
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 4,
+          "pass_attempts": 30.5,
+          "carries": 24.5
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_LAC_LV",
+      "team": "LAC",
+      "opponent": "LV",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 27.666666666666668,
+      "carries_last3": 28.333333333333332,
+      "mean_margin_last8": -11.5,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 5,
+          "pass_attempts": 32.2,
+          "carries": 26.4
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 3,
+          "pass_attempts": 21.0,
+          "carries": 32.666666666666664
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_LAC_LV",
+      "team": "LV",
+      "opponent": "LAC",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 27.0,
+      "carries_last3": 27.0,
+      "mean_margin_last8": -10.0,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 5,
+          "pass_attempts": 35.8,
+          "carries": 19.6
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 3,
+          "pass_attempts": 27.333333333333332,
+          "carries": 28.666666666666668
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_LA_SF",
+      "team": "LA",
+      "opponent": "SF",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 23.666666666666668,
+      "carries_last3": 40.0,
+      "mean_margin_last8": 8.125,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 4,
+          "pass_attempts": 38.0,
+          "carries": 24.75
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 4,
+          "pass_attempts": 25.75,
+          "carries": 39.5
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_LA_SF",
+      "team": "SF",
+      "opponent": "LA",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 32.0,
+      "carries_last3": 26.333333333333332,
+      "mean_margin_last8": 8.125,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 1,
+          "pass_attempts": 40.0,
+          "carries": 23.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 4,
+          "pass_attempts": 30.25,
+          "carries": 27.25
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 3,
+          "pass_attempts": 28.666666666666668,
+          "carries": 31.666666666666668
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_MIN_NE",
+      "team": "MIN",
+      "opponent": "NE",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 38.0,
+      "carries_last3": 26.666666666666668,
+      "mean_margin_last8": 2.125,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 2,
+          "pass_attempts": 37.5,
+          "carries": 16.5
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 2,
+          "pass_attempts": 26.5,
+          "carries": 23.5
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 4,
+          "pass_attempts": 33.0,
+          "carries": 31.5
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_MIN_NE",
+      "team": "NE",
+      "opponent": "MIN",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 25.0,
+      "carries_last3": 28.0,
+      "mean_margin_last8": 2.25,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 2,
+          "pass_attempts": 34.5,
+          "carries": 19.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 4,
+          "pass_attempts": 27.0,
+          "carries": 29.5
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 2,
+          "pass_attempts": 28.0,
+          "carries": 32.0
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_NO_CAR",
+      "team": "NO",
+      "opponent": "CAR",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 35.333333333333336,
+      "carries_last3": 29.666666666666668,
+      "mean_margin_last8": -5.25,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 4,
+          "pass_attempts": 32.75,
+          "carries": 26.5
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 4,
+          "pass_attempts": 34.5,
+          "carries": 27.5
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_NO_CAR",
+      "team": "CAR",
+      "opponent": "NO",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 32.333333333333336,
+      "carries_last3": 25.0,
+      "mean_margin_last8": -2.75,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 3,
+          "pass_attempts": 36.666666666666664,
+          "carries": 18.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 3,
+          "pass_attempts": 33.0,
+          "carries": 29.0
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 2,
+          "pass_attempts": 34.0,
+          "carries": 30.0
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_NYG_SEA",
+      "team": "NYG",
+      "opponent": "SEA",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 31.666666666666668,
+      "carries_last3": 24.666666666666668,
+      "mean_margin_last8": 0.375,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 1,
+          "pass_attempts": 34.0,
+          "carries": 21.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 6,
+          "pass_attempts": 37.666666666666664,
+          "carries": 27.0
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 1,
+          "pass_attempts": 27.0,
+          "carries": 31.0
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_NYG_SEA",
+      "team": "SEA",
+      "opponent": "NYG",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 19.666666666666668,
+      "carries_last3": 33.666666666666664,
+      "mean_margin_last8": 4.875,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 1,
+          "pass_attempts": 34.0,
+          "carries": 19.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 3,
+          "pass_attempts": 36.0,
+          "carries": 25.666666666666668
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 4,
+          "pass_attempts": 21.75,
+          "carries": 37.5
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_PIT_JAX",
+      "team": "PIT",
+      "opponent": "JAX",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 29.333333333333332,
+      "carries_last3": 26.333333333333332,
+      "mean_margin_last8": 6.0,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 1,
+          "pass_attempts": 32.0,
+          "carries": 23.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 4,
+          "pass_attempts": 38.0,
+          "carries": 25.0
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 3,
+          "pass_attempts": 23.666666666666668,
+          "carries": 28.666666666666668
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_PIT_JAX",
+      "team": "JAX",
+      "opponent": "PIT",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 38.666666666666664,
+      "carries_last3": 22.0,
+      "mean_margin_last8": 8.5,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 1,
+          "pass_attempts": 38.0,
+          "carries": 24.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 3,
+          "pass_attempts": 42.333333333333336,
+          "carries": 24.0
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 4,
+          "pass_attempts": 27.25,
+          "carries": 30.75
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_TB_BAL",
+      "team": "TB",
+      "opponent": "BAL",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 35.666666666666664,
+      "carries_last3": 28.0,
+      "mean_margin_last8": 3.0,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 2,
+          "pass_attempts": 39.5,
+          "carries": 22.5
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 2,
+          "pass_attempts": 37.5,
+          "carries": 26.5
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 4,
+          "pass_attempts": 16.75,
+          "carries": 45.75
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_TB_BAL",
+      "team": "BAL",
+      "opponent": "TB",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 37.666666666666664,
+      "carries_last3": 23.666666666666668,
+      "mean_margin_last8": -9.375,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 3,
+          "pass_attempts": 26.333333333333332,
+          "carries": 26.666666666666668
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 5,
+          "pass_attempts": 35.2,
+          "carries": 25.8
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_TEN_DET",
+      "team": "TEN",
+      "opponent": "DET",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 30.333333333333332,
+      "carries_last3": 33.666666666666664,
+      "mean_margin_last8": -9.375,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 4,
+          "pass_attempts": 35.25,
+          "carries": 23.0
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 4,
+          "pass_attempts": 29.5,
+          "carries": 31.25
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    },
+    {
+      "game_id": "2026_14_TEN_DET",
+      "team": "DET",
+      "opponent": "TEN",
+      "recorded_games": 8,
+      "recent_games": 3,
+      "pass_attempts_last3": 31.0,
+      "carries_last3": 31.0,
+      "mean_margin_last8": 10.0,
+      "historical_final_margin_groups": [
+        {
+          "final_margin_group": "finished_behind_by_8_plus",
+          "games": 0,
+          "pass_attempts": null,
+          "carries": null
+        },
+        {
+          "final_margin_group": "finished_within_7",
+          "games": 3,
+          "pass_attempts": 31.0,
+          "carries": 34.333333333333336
+        },
+        {
+          "final_margin_group": "finished_ahead_by_8_plus",
+          "games": 5,
+          "pass_attempts": 29.0,
+          "carries": 31.2
+        }
+      ],
+      "interpretation": "A lead may support carries and chasing points may support passing. These are conditional football hypotheses, not predicted game-state probabilities or player adjustments.",
+      "missing": [
+        "No calibrated lead/trail occupancy probabilities",
+        "No unverified scheme, injury or personnel claims"
+      ]
+    }
+  ]
+}

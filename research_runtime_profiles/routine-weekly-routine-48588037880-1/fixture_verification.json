@@ -1,0 +1,86 @@
+{
+  "fixtures_verified": [
+    {
+      "game_id": "2026_14_MIN_NE",
+      "kickoff_at": "2026-12-11T01:15:00+00:00",
+      "provider_event_id": "401873109"
+    },
+    {
+      "game_id": "2026_14_KC_CIN",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "provider_event_id": "401873119"
+    },
+    {
+      "game_id": "2026_14_ATL_CLE",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "provider_event_id": "401873110"
+    },
+    {
+      "game_id": "2026_14_TEN_DET",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "provider_event_id": "401873117"
+    },
+    {
+      "game_id": "2026_14_CHI_MIA",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "provider_event_id": "401873111"
+    },
+    {
+      "game_id": "2026_14_DEN_NYJ",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "provider_event_id": "401873112"
+    },
+    {
+      "game_id": "2026_14_IND_PHI",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "provider_event_id": "401873114"
+    },
+    {
+      "game_id": "2026_14_HOU_WAS",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "provider_event_id": "401873113"
+    },
+    {
+      "game_id": "2026_14_NO_CAR",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "provider_event_id": "401873115"
+    },
+    {
+      "game_id": "2026_14_TB_BAL",
+      "kickoff_at": "2026-12-13T18:00:00+00:00",
+      "provider_event_id": "401873116"
+    },
+    {
+      "game_id": "2026_14_LAC_LV",
+      "kickoff_at": "2026-12-13T21:05:00+00:00",
+      "provider_event_id": "401873118"
+    },
+    {
+      "game_id": "2026_14_LA_SF",
+      "kickoff_at": "2026-12-13T21:25:00+00:00",
+      "provider_event_id": "401873120"
+    },
+    {
+      "game_id": "2026_14_NYG_SEA",
+      "kickoff_at": "2026-12-13T21:25:00+00:00",
+      "provider_event_id": "401873121"
+    },
+    {
+      "game_id": "2026_14_BUF_GB",
+      "kickoff_at": "2026-12-14T01:20:00+00:00",
+      "provider_event_id": "401873122"
+    },
+    {
+      "game_id": "2026_14_PIT_JAX",
+      "kickoff_at": "2026-12-15T01:15:00+00:00",
+      "provider_event_id": "401873123"
+    }
+  ],
+  "outcomes_decoded": false,
+  "response_sha256": "47743b2200880ec1057e7a3842c34fd3d299bacb3313cd7490d3ce4430ff3501",
+  "retrieved_at": "2026-12-10T16:08:07.922074+00:00",
+  "season": 2026,
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+  "status": "PASS",
+  "week": 14
+}

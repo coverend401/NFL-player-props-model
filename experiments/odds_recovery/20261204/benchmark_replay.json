@@ -1,0 +1,87 @@
+[
+  {
+    "position": "QB",
+    "groups": 4,
+    "markets": [
+      {
+        "market": "QB Rushing Yards",
+        "book_count": 2,
+        "bookmakers": [
+          "draftkings",
+          "fanduel"
+        ]
+      },
+      {
+        "market": "Passing Attempts",
+        "book_count": 2,
+        "bookmakers": [
+          "draftkings",
+          "fanduel"
+        ]
+      },
+      {
+        "market": "Passing Yards",
+        "book_count": 3,
+        "bookmakers": [
+          "betmgm",
+          "draftkings",
+          "fanduel"
+        ]
+      },
+      {
+        "market": "Completions",
+        "book_count": 3,
+        "bookmakers": [
+          "betmgm",
+          "draftkings",
+          "fanduel"
+        ]
+      }
+    ],
+    "replay_at_original_capture_only": true,
+    "provider_calls": 0
+  },
+  {
+    "position": "RB",
+    "groups": 4,
+    "markets": [
+      {
+        "market": "Rushing Yards",
+        "book_count": 3,
+        "bookmakers": [
+          "betmgm",
+          "draftkings",
+          "fanduel"
+        ]
+      },
+      {
+        "market": "Rushing Attempts",
+        "book_count": 2,
+        "bookmakers": [
+          "draftkings",
+          "fanduel"
+        ]
+      },
+      {
+        "market": "Receiving Yards",
+        "book_count": 3,
+        "bookmakers": [
+          "betmgm",
+          "draftkings",
+          "fanduel"
+        ]
+      },
+      {
+        "market": "Receptions",
+        "book_count": 3,
+        "bookmakers": [
+          "betmgm",
+          "draftkings",
+          "fanduel"
+        ]
+      }
+    ],
+    "replay_at_original_capture_only": true,
+    "provider_calls": 0
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "bookmaker": "draftkings",
+  "jurisdiction": "US-WV",
+  "context": "US-SB_ent / Crown WV Gaming Inc.; does not identify provider quote jurisdiction",
+  "retrieved_at": "2026-12-11T10:39:35.445815+00:00",
+  "sources": [
+    {
+      "source": "https://sportsbook.draftkings.com/legal/contentstack-bucket/legal/sport_rules_dke/US-SB_ent/football.json",
+      "sha256": "7fab6ec692a2f0168ec8f2d34725f16e7043b490b35fe52c1868f6e307addbc5",
+      "bytes": 43184,
+      "http_status": 200,
+      "document_version": 30,
+      "source_updated_at": "2026-09-25T05:32:18.772Z"
+    },
+    {
+      "source": "https://sportsbook.draftkings.com/legal/contentstack-bucket/legal/general_rules_dke/US-SB_ent/generalRules.json",
+      "sha256": "a78f9544371789c72c51977f202a617fad398680b8656ca520d018282b0120f0",
+      "bytes": 51970,
+      "http_status": 200,
+      "document_version": 30,
+      "source_updated_at": "2026-07-10T05:54:52.325Z"
+    },
+    {
+      "source": "https://sportsbook.draftkings.com/legal/contentstack-bucket/legal/market_rules_dke/US-SB_ent/marketRules.json",
+      "sha256": "82544a815dbbaa706b5295622bf84cbc1efd44c5c74d5135af1ef87f01cafc16",
+      "bytes": 28720,
+      "http_status": 200,
+      "document_version": 37,
+      "source_updated_at": "2026-07-10T05:54:52.145Z"
+    }
+  ],
+  "clauses": {
+    "participation": "Participation shall mean playing in at least one play in the applicable Event. Schedule and Format Changes For National Football League (\u201c NFL \u201d), Nat",
+    "injury": "Except for bets on the \u201cUnder\u201d Selection and except for bets where settlement is already Unconditionally Determined, bets on a single NFL regular season or NFL playoff Game that are accepted by DraftKings prior to the end of the first half of such Game and that are settled on the statistics recorded by a player based on the full time (including any overtime) of such Game will be voided if: (i) the player bet on does not Participate in the 2nd half of the Game, including any overtime, due to an injury or illness; and (ii) no later than 2 hours following the end of the applicable Game, team or league sources release a statement stating that such player left the Game due to injury or illness. For clarity, this paragraph does not apply to bets with Selection(s) that are settled on the statistics recorded by players participating in different Games. This paragraph also does not apply to Combined Player Performance Markets (including, but not limited to, Player Stack). Solely for customers who have purchased Early Exit+ with respect only to eligible markets, but except for bets on the \"Under\" Selection and except for bets where settlement is already Unconditionally Determined, bets on a single NFL regular season or NFL playoff Game that are accepted by DraftKings and are settled on the statistics recorded by a player based on the full time (including any overtime) of such Game will be voided if: (i) the player bet on Participates in the Game but leaves the Game due to an injury or illness and does not return; and (ii) no later than 2 hours following the end of the applicable Game",
+    "overtime": "All bets include overtime statistics. Any time period of play markets for the 2nd half or 4th quarter of a Game include overtime statistics for settlement purposes. For markets rel",
+    "nonparticipation": " Participation Unless a market is labelled as \u201call-in\u201d, \u201crun or not\u201d, or \u201call bets action\u201d, if a Selection for a bet does not Participate in a specific Event, all bets on such Selection for that Event will be voided.",
+    "push": "\u201c Push \u201d means a bet is settled as neither won nor lost (for example only, a bet on a 2-Way Moneyline Market (where \u201cDraw\u201d is not offered as a Selection) and the Game bet on ends in a draw, or a bet on a 2-Way Point Spread Market (where \u201cDraw\u201d is not offered as a Selection) with a spread of three points, and the Game ends with a score of 13 to 10) and only the stake amount of the bet is returned to the customer; provided that for a leg of a Parlay (as defined in the Market Rules), including a leg of a Same Game Parlay (as defined in the Market Rules) or Progressive Parlay (as defined in the Market Rules), that is settled as Push, the entire stake amount will not be returned and instead will remain on the Parlay with the remaining number of legs. \u201c Selection \u201d is any option or choice available to be bet on for a particular market on the DraftKings Platform. \u201c Syndicate Betting \u201d means an ",
+    "jurisdiction": "Crown WV Gaming Inc. (\u201c DraftKings \u201d) operates the DraftKings Sportsbook website ( www.sportsbook.draftkings.com ) (\u201cthe \u201c Website \u201d) and the DraftKings Sportsbook and Casino mobile application (the \u201c Mobile Application \u201d and, together with the Website, the \u201c DraftKings Platform \u201d) within West Virginia. The DraftKings Sportsbook and Casino Terms of Use located at https://sportsbook.draftkings.com/legal/wv-terms-of-use , as may be amended at any time and from time to time (the \u201c Terms \u201d), in DraftKings sole and absolute discretion, for any reason or no reason, together with (i) the General Rules set forth in Section II below, as may be amended",
+    "unconditional": "\u201c Unconditionally Determined \u201d means that before an Event is Concluded, settlement of a bet on that Event is certain and definitive. For example only, an over/under bet on 3.5 strikeouts thrown by Pitcher A in a regular season Major League Baseball game is Unconditionally Determined if Pitcher A is substituted out of the Game after throwing 4 strikeouts; however, if Running Back B has over 100 rushing yards in a Game, but the Game is suspended in the 3rd quarter, an over 100 rushing yards bet on Running Back B would not be Unconditionally Determined, as Running Back B could have accrued negative rushing yards if the Game was resumed. GENERAL RULES A. Methods of Funding a Bet A bet may be funded through debit cards, online banking, PayPal, Play+ Cards, bank wire transfers, cash at retail, site and promotional credits, and approved gift cards, and may include any other method approved by t"
+  }
+}
