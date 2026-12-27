@@ -1,0 +1,9 @@
+{
+  "files": {
+    "capture.json": "543b78daf0a08d39bd4aa97149a0626d314f8e1be03286058bbb347660fdd05f",
+    "predictions.parquet": "1db429a1de16e44163c7c57e55c5f508885657e223e18a07f0a51682bb39fa34"
+  },
+  "id": "weekly-routine-52121249833-1",
+  "kind": "roof_probability_shadows",
+  "schema": 1
+}
