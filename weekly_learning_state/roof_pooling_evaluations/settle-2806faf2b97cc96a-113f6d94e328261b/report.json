@@ -1,0 +1,9 @@
+{
+  "capture_manifest_sha256": "8f8114bae646d86622c5d74f198398601488cfb2a72beec6a6c2649aa3fef85a",
+  "champion_retained": true,
+  "independent_betting_results": false,
+  "missing_or_unresolved_roof": 32,
+  "receipt_sha256": "113f6d94e328261b86c1f812ce56efa29f8d280fcbf4cb3365d2b83e9c9421c7",
+  "scored": 262,
+  "status": "shadow_scored"
+}
