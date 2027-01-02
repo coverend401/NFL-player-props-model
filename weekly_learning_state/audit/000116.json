@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-05T08:47:00.173551+00:00",
+  "details": {
+    "id": "odds-activation-preflight-20261205",
+    "kind": "operational_checks",
+    "manifest_sha256": "d00c13e78b38c7682aacacc4fdcabffe55ddb04683f2867747d3e2d3db59f545"
+  },
+  "previous_sha256": "eecde10b7c6b5b224b7a05e6ef2f51706ea19dc5fea91edb61a853e442698aa8"
+}

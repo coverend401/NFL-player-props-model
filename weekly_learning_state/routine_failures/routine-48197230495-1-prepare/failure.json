@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-09T00:36:09.849170+00:00",
+  "error_type": "ValueError",
+  "last_release_preserved": true,
+  "reason": "Routine forecast refresh blocked: Empty or mixed inference forecasts",
+  "stage": "prepare"
+}

@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-27T19:51:50.594830+00:00",
+  "details": {
+    "id": "availability-52162422124-1",
+    "kind": "availability",
+    "manifest_sha256": "e6de554a68b84fac4120c43cc7a332ee929556b13dcc794795d69e4466f678b0"
+  },
+  "previous_sha256": "a3b029a80bb0bf9416e3dca7af015aed5e9ebfa281fc7a04cb79c982ea73869f"
+}

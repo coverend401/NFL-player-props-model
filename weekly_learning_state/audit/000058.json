@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-03T11:28:49.163859+00:00",
+  "details": {
+    "id": "week13-restore-20261203",
+    "kind": "routine_plans",
+    "manifest_sha256": "6c68a73f43d543ab8cfdcd8162659ee14cccb98795d364f2d9983f6257693423"
+  },
+  "previous_sha256": "b8328aff6c7cfe5a1e77da8b1b686cd8a8442dba45bf40fbdf1f409f81e2fcf7"
+}

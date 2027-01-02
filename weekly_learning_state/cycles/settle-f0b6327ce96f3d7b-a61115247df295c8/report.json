@@ -1,0 +1,7416 @@
+{
+  "admission_sha256": "a61115247df295c8c2c66cb827e2ad95e2de1a8e84f6c598e0c3d09e16461f02",
+  "candidate": {
+    "decision": "RETAIN_CHAMPION",
+    "reason": "Only independently qualified challengers may be promoted"
+  },
+  "capture": {
+    "capture_tier": "genuine_predecision_capture",
+    "complete_rows": 568,
+    "context_scope": "Separate pregame experimental context; not a structural input to champion forecasts",
+    "frozen_at": "2026-11-20T22:48:42.907541+00:00",
+    "game_kickoffs": {
+      "2026_11_ARI_KC": "2026-11-22T18:00:00+00:00",
+      "2026_11_BAL_CAR": "2026-11-22T18:00:00+00:00",
+      "2026_11_CIN_WAS": "2026-11-24T01:15:00+00:00",
+      "2026_11_JAX_NYG": "2026-11-22T18:00:00+00:00",
+      "2026_11_LV_DEN": "2026-11-22T21:25:00+00:00",
+      "2026_11_MIA_BUF": "2026-11-22T18:00:00+00:00",
+      "2026_11_MIN_SF": "2026-11-23T01:20:00+00:00",
+      "2026_11_NO_CHI": "2026-11-22T18:00:00+00:00",
+      "2026_11_NYJ_LAC": "2026-11-22T21:05:00+00:00",
+      "2026_11_PIT_PHI": "2026-11-22T21:25:00+00:00",
+      "2026_11_TB_DET": "2026-11-22T18:00:00+00:00",
+      "2026_11_TEN_DAL": "2026-11-22T18:00:00+00:00"
+    },
+    "models": {
+      "completions": {
+        "sha256": "70cd548f6bb3662e6b4608097cfc8ac2e9d53e781cc4fc19589fe6bc27abb093",
+        "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+        "training_cutoff": "2026-11-13T09:15:00+00:00"
+      },
+      "passing_attempts": {
+        "sha256": "e021d5913a84a5901eb81c42a384cf014baf33fa8b349133284433d165effe5e",
+        "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+        "training_cutoff": "2026-11-13T09:15:00+00:00"
+      },
+      "passing_yards": {
+        "sha256": "d249135ca74add185f9d35bbb10478bf2dd9c4ccfff71cd853116a311f190823",
+        "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+        "training_cutoff": "2026-11-13T09:15:00+00:00"
+      },
+      "qb_rushing_attempts": {
+        "sha256": "0bee97eeae85e7ff3375a5f353b3f07b8bad11dfefc4e168cea4da02483684a3",
+        "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+        "training_cutoff": "2026-11-13T09:15:00+00:00"
+      },
+      "qb_rushing_yards": {
+        "sha256": "07ae40c7b118cbb8af7e4aaa946a1f9f9ce987050c00820b2ef7cfc42424d2c5",
+        "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+        "training_cutoff": "2026-11-13T09:15:00+00:00"
+      },
+      "receiving_yards": {
+        "sha256": "9925344a77f52a3e9dc58bad6105f6aca7c168b594d4184e8cd1844cd93b8e49",
+        "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+        "training_cutoff": "2026-11-13T09:15:00+00:00"
+      },
+      "receptions": {
+        "sha256": "577caa4992b0bb50ac71f6f627d7b99ae215ae9534bb7413f2dd7d414c113b00",
+        "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+        "training_cutoff": "2026-11-13T09:15:00+00:00"
+      },
+      "rushing_attempts": {
+        "sha256": "04f27a3625e81ee02a2d0e38edbd4c9457cc98536a119c8ae7937e67e411b4fd",
+        "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+        "training_cutoff": "2026-11-13T09:15:00+00:00"
+      },
+      "rushing_yards": {
+        "sha256": "7535c2e27ff1b5799d213f8d6a39fd2b7566476b7858d0eb8355ff7edce540b3",
+        "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+        "training_cutoff": "2026-11-13T09:15:00+00:00"
+      }
+    },
+    "release_id": "research-week11-frozen-20261120-r2",
+    "source_manifest_sha256": "2ef8e0a19da56705e31d3af0f72b1b4dd71bd3a3a5d5a8c8fc4a5016d0e1a021",
+    "source_path": "research_inference_releases/research-week11-frozen-20261120-r2"
+  },
+  "champion_retained": true,
+  "cohort_metrics": [
+    {
+      "bias": -10.600000000000001,
+      "cohort": "player_id",
+      "mae": 10.600000000000001,
+      "market": "completions",
+      "n": 1,
+      "rmse": 10.600000000000001,
+      "value": "00-0023459",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.899999999999999,
+      "cohort": "player_id",
+      "mae": 4.899999999999999,
+      "market": "completions",
+      "n": 1,
+      "rmse": 4.899999999999999,
+      "value": "00-0029604",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.5,
+      "cohort": "player_id",
+      "mae": 1.5,
+      "market": "completions",
+      "n": 1,
+      "rmse": 1.5,
+      "value": "00-0030565",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.0,
+      "cohort": "player_id",
+      "mae": 2.0,
+      "market": "completions",
+      "n": 1,
+      "rmse": 2.0,
+      "value": "00-0033106",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -6.199999999999999,
+      "cohort": "player_id",
+      "mae": 6.199999999999999,
+      "market": "completions",
+      "n": 1,
+      "rmse": 6.199999999999999,
+      "value": "00-0033119",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.8999999999999986,
+      "cohort": "player_id",
+      "mae": 2.8999999999999986,
+      "market": "completions",
+      "n": 1,
+      "rmse": 2.8999999999999986,
+      "value": "00-0033873",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.0,
+      "cohort": "player_id",
+      "mae": 3.0,
+      "market": "completions",
+      "n": 1,
+      "rmse": 3.0,
+      "value": "00-0034855",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -7.699999999999999,
+      "cohort": "player_id",
+      "mae": 7.699999999999999,
+      "market": "completions",
+      "n": 1,
+      "rmse": 7.699999999999999,
+      "value": "00-0034857",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.1999999999999993,
+      "cohort": "player_id",
+      "mae": 3.1999999999999993,
+      "market": "completions",
+      "n": 1,
+      "rmse": 3.1999999999999993,
+      "value": "00-0036355",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.1000000000000014,
+      "cohort": "player_id",
+      "mae": 3.1000000000000014,
+      "market": "completions",
+      "n": 1,
+      "rmse": 3.1000000000000014,
+      "value": "00-0036442",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -5.899999999999999,
+      "cohort": "player_id",
+      "mae": 5.899999999999999,
+      "market": "completions",
+      "n": 1,
+      "rmse": 5.899999999999999,
+      "value": "00-0036971",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.3000000000000007,
+      "cohort": "player_id",
+      "mae": 1.3000000000000007,
+      "market": "completions",
+      "n": 1,
+      "rmse": 1.3000000000000007,
+      "value": "00-0037834",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.6000000000000014,
+      "cohort": "player_id",
+      "mae": 1.6000000000000014,
+      "market": "completions",
+      "n": 1,
+      "rmse": 1.6000000000000014,
+      "value": "00-0039150",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.0,
+      "cohort": "player_id",
+      "mae": 3.0,
+      "market": "completions",
+      "n": 1,
+      "rmse": 3.0,
+      "value": "00-0039398",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8999999999999986,
+      "cohort": "player_id",
+      "mae": 0.8999999999999986,
+      "market": "completions",
+      "n": 1,
+      "rmse": 0.8999999999999986,
+      "value": "00-0039732",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.5,
+      "cohort": "player_id",
+      "mae": 3.5,
+      "market": "completions",
+      "n": 1,
+      "rmse": 3.5,
+      "value": "00-0039910",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 6.600000000000001,
+      "cohort": "player_id",
+      "mae": 6.600000000000001,
+      "market": "completions",
+      "n": 1,
+      "rmse": 6.600000000000001,
+      "value": "00-0039918",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.6000000000000014,
+      "cohort": "player_id",
+      "mae": 1.6000000000000014,
+      "market": "completions",
+      "n": 1,
+      "rmse": 1.6000000000000014,
+      "value": "00-0039923",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.100000000000001,
+      "cohort": "player_id",
+      "mae": 4.100000000000001,
+      "market": "completions",
+      "n": 1,
+      "rmse": 4.100000000000001,
+      "value": "00-0040743",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -13.0,
+      "cohort": "player_id",
+      "mae": 13.0,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 13.0,
+      "value": "00-0023459",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -5.899999999999999,
+      "cohort": "player_id",
+      "mae": 5.899999999999999,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 5.899999999999999,
+      "value": "00-0029604",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 7.699999999999999,
+      "cohort": "player_id",
+      "mae": 7.699999999999999,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 7.699999999999999,
+      "value": "00-0030565",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 4.399999999999999,
+      "cohort": "player_id",
+      "mae": 4.399999999999999,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 4.399999999999999,
+      "value": "00-0033106",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -6.600000000000001,
+      "cohort": "player_id",
+      "mae": 6.600000000000001,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 6.600000000000001,
+      "value": "00-0033119",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.700000000000003,
+      "cohort": "player_id",
+      "mae": 3.700000000000003,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 3.700000000000003,
+      "value": "00-0033873",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -5.899999999999999,
+      "cohort": "player_id",
+      "mae": 5.899999999999999,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 5.899999999999999,
+      "value": "00-0034855",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -16.1,
+      "cohort": "player_id",
+      "mae": 16.1,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 16.1,
+      "value": "00-0034857",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 7.800000000000001,
+      "cohort": "player_id",
+      "mae": 7.800000000000001,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 7.800000000000001,
+      "value": "00-0036355",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.700000000000003,
+      "cohort": "player_id",
+      "mae": 4.700000000000003,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 4.700000000000003,
+      "value": "00-0036442",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -16.2,
+      "cohort": "player_id",
+      "mae": 16.2,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 16.2,
+      "value": "00-0036971",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.5,
+      "cohort": "player_id",
+      "mae": 2.5,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 2.5,
+      "value": "00-0037834",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.700000000000003,
+      "cohort": "player_id",
+      "mae": 2.700000000000003,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 2.700000000000003,
+      "value": "00-0039150",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6999999999999993,
+      "cohort": "player_id",
+      "mae": 0.6999999999999993,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 0.6999999999999993,
+      "value": "00-0039398",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.6000000000000014,
+      "cohort": "player_id",
+      "mae": 3.6000000000000014,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 3.6000000000000014,
+      "value": "00-0039732",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.800000000000001,
+      "cohort": "player_id",
+      "mae": 4.800000000000001,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 4.800000000000001,
+      "value": "00-0039910",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.600000000000001,
+      "cohort": "player_id",
+      "mae": 9.600000000000001,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 9.600000000000001,
+      "value": "00-0039918",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -10.100000000000001,
+      "cohort": "player_id",
+      "mae": 10.100000000000001,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 10.100000000000001,
+      "value": "00-0039923",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -11.0,
+      "cohort": "player_id",
+      "mae": 11.0,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 11.0,
+      "value": "00-0040743",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -18.19999999999999,
+      "cohort": "player_id",
+      "mae": 18.19999999999999,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 18.19999999999999,
+      "value": "00-0023459",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.0,
+      "cohort": "player_id",
+      "mae": 9.0,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 9.0,
+      "value": "00-0029604",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 26.30000000000001,
+      "cohort": "player_id",
+      "mae": 26.30000000000001,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 26.30000000000001,
+      "value": "00-0030565",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -21.0,
+      "cohort": "player_id",
+      "mae": 21.0,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 21.0,
+      "value": "00-0033106",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -65.30000000000001,
+      "cohort": "player_id",
+      "mae": 65.30000000000001,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 65.30000000000001,
+      "value": "00-0033119",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -61.89999999999998,
+      "cohort": "player_id",
+      "mae": 61.89999999999998,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 61.89999999999998,
+      "value": "00-0033873",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 12.199999999999989,
+      "cohort": "player_id",
+      "mae": 12.199999999999989,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 12.199999999999989,
+      "value": "00-0034855",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -70.80000000000001,
+      "cohort": "player_id",
+      "mae": 70.80000000000001,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 70.80000000000001,
+      "value": "00-0034857",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 74.6,
+      "cohort": "player_id",
+      "mae": 74.6,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 74.6,
+      "value": "00-0036355",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.39999999999997726,
+      "cohort": "player_id",
+      "mae": 0.39999999999997726,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 0.39999999999997726,
+      "value": "00-0036442",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -75.69999999999999,
+      "cohort": "player_id",
+      "mae": 75.69999999999999,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 75.69999999999999,
+      "value": "00-0036971",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -25.80000000000001,
+      "cohort": "player_id",
+      "mae": 25.80000000000001,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 25.80000000000001,
+      "value": "00-0037834",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -35.5,
+      "cohort": "player_id",
+      "mae": 35.5,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 35.5,
+      "value": "00-0039150",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -7.900000000000006,
+      "cohort": "player_id",
+      "mae": 7.900000000000006,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 7.900000000000006,
+      "value": "00-0039398",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -12.599999999999994,
+      "cohort": "player_id",
+      "mae": 12.599999999999994,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 12.599999999999994,
+      "value": "00-0039732",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -51.5,
+      "cohort": "player_id",
+      "mae": 51.5,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 51.5,
+      "value": "00-0039910",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 55.0,
+      "cohort": "player_id",
+      "mae": 55.0,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 55.0,
+      "value": "00-0039918",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 12.5,
+      "cohort": "player_id",
+      "mae": 12.5,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 12.5,
+      "value": "00-0039923",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -24.400000000000006,
+      "cohort": "player_id",
+      "mae": 24.400000000000006,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 24.400000000000006,
+      "value": "00-0040743",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.5,
+      "cohort": "player_id",
+      "mae": 3.5,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 3.5,
+      "value": "00-0023459",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8999999999999999,
+      "cohort": "player_id",
+      "mae": 0.8999999999999999,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.8999999999999999,
+      "value": "00-0029604",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.1,
+      "cohort": "player_id",
+      "mae": 1.1,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 1.1,
+      "value": "00-0030565",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.4,
+      "cohort": "player_id",
+      "mae": 3.4,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 3.4,
+      "value": "00-0033106",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8999999999999999,
+      "cohort": "player_id",
+      "mae": 0.8999999999999999,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.8999999999999999,
+      "value": "00-0033119",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.8,
+      "cohort": "player_id",
+      "mae": 2.8,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 2.8,
+      "value": "00-0033873",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -3.6,
+      "cohort": "player_id",
+      "mae": 3.6,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 3.6,
+      "value": "00-0034855",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 5.8,
+      "cohort": "player_id",
+      "mae": 5.8,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 5.8,
+      "value": "00-0034857",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -4.2,
+      "cohort": "player_id",
+      "mae": 4.2,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 4.2,
+      "value": "00-0036355",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6000000000000001,
+      "cohort": "player_id",
+      "mae": 0.6000000000000001,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.6000000000000001,
+      "value": "00-0036442",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.20000000000000018,
+      "cohort": "player_id",
+      "mae": 0.20000000000000018,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.20000000000000018,
+      "value": "00-0036971",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.6,
+      "cohort": "player_id",
+      "mae": 3.6,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 3.6,
+      "value": "00-0037834",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.0,
+      "cohort": "player_id",
+      "mae": 0.0,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.0,
+      "value": "00-0039150",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.2000000000000002,
+      "cohort": "player_id",
+      "mae": 1.2000000000000002,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 1.2000000000000002,
+      "value": "00-0039398",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.4000000000000004,
+      "cohort": "player_id",
+      "mae": 1.4000000000000004,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 1.4000000000000004,
+      "value": "00-0039732",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.9000000000000004,
+      "cohort": "player_id",
+      "mae": 0.9000000000000004,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.9000000000000004,
+      "value": "00-0039910",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.20000000000000018,
+      "cohort": "player_id",
+      "mae": 0.20000000000000018,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.20000000000000018,
+      "value": "00-0039918",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.5,
+      "cohort": "player_id",
+      "mae": 3.5,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 3.5,
+      "value": "00-0039923",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.5999999999999996,
+      "cohort": "player_id",
+      "mae": 1.5999999999999996,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 1.5999999999999996,
+      "value": "00-0040743",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -28.1,
+      "cohort": "player_id",
+      "mae": 28.1,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 28.1,
+      "value": "00-0023459",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.5,
+      "cohort": "player_id",
+      "mae": 2.5,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 2.5,
+      "value": "00-0029604",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 2.5999999999999996,
+      "cohort": "player_id",
+      "mae": 2.5999999999999996,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 2.5999999999999996,
+      "value": "00-0030565",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -11.2,
+      "cohort": "player_id",
+      "mae": 11.2,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 11.2,
+      "value": "00-0033106",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.9000000000000004,
+      "cohort": "player_id",
+      "mae": 1.9000000000000004,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 1.9000000000000004,
+      "value": "00-0033119",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 11.2,
+      "cohort": "player_id",
+      "mae": 11.2,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 11.2,
+      "value": "00-0033873",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -27.4,
+      "cohort": "player_id",
+      "mae": 27.4,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 27.4,
+      "value": "00-0034855",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 25.6,
+      "cohort": "player_id",
+      "mae": 25.6,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 25.6,
+      "value": "00-0034857",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -13.600000000000001,
+      "cohort": "player_id",
+      "mae": 13.600000000000001,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 13.600000000000001,
+      "value": "00-0036355",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.6,
+      "cohort": "player_id",
+      "mae": 9.6,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 9.6,
+      "value": "00-0036442",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 6.5,
+      "cohort": "player_id",
+      "mae": 6.5,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 6.5,
+      "value": "00-0036971",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 15.4,
+      "cohort": "player_id",
+      "mae": 15.4,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 15.4,
+      "value": "00-0037834",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 10.0,
+      "cohort": "player_id",
+      "mae": 10.0,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 10.0,
+      "value": "00-0039150",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 17.0,
+      "cohort": "player_id",
+      "mae": 17.0,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 17.0,
+      "value": "00-0039398",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 14.7,
+      "cohort": "player_id",
+      "mae": 14.7,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 14.7,
+      "value": "00-0039732",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -14.299999999999997,
+      "cohort": "player_id",
+      "mae": 14.299999999999997,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 14.299999999999997,
+      "value": "00-0039910",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.2,
+      "cohort": "player_id",
+      "mae": 9.2,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 9.2,
+      "value": "00-0039918",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -14.399999999999999,
+      "cohort": "player_id",
+      "mae": 14.399999999999999,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 14.399999999999999,
+      "value": "00-0039923",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -11.100000000000001,
+      "cohort": "player_id",
+      "mae": 11.100000000000001,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 11.100000000000001,
+      "value": "00-0040743",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 15.799999999999997,
+      "cohort": "player_id",
+      "mae": 15.799999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 15.799999999999997,
+      "value": "00-0030279",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -25.700000000000003,
+      "cohort": "player_id",
+      "mae": 25.700000000000003,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 25.700000000000003,
+      "value": "00-0030506",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -49.0,
+      "cohort": "player_id",
+      "mae": 49.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 49.0,
+      "value": "00-0031408",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 12.600000000000001,
+      "cohort": "player_id",
+      "mae": 12.600000000000001,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 12.600000000000001,
+      "value": "00-0031588",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0031610",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.600000000000001,
+      "cohort": "player_id",
+      "mae": 9.600000000000001,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 9.600000000000001,
+      "value": "00-0032464",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -9.4,
+      "cohort": "player_id",
+      "mae": 9.4,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 9.4,
+      "value": "00-0032764",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 27.299999999999997,
+      "cohort": "player_id",
+      "mae": 27.299999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 27.299999999999997,
+      "value": "00-0033280",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 26.299999999999997,
+      "cohort": "player_id",
+      "mae": 26.299999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 26.299999999999997,
+      "value": "00-0033288",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.9000000000000004,
+      "cohort": "player_id",
+      "mae": 2.9000000000000004,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 2.9000000000000004,
+      "value": "00-0033293",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -60.7,
+      "cohort": "player_id",
+      "mae": 60.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 60.7,
+      "value": "00-0033526",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 16.1,
+      "cohort": "player_id",
+      "mae": 16.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 16.1,
+      "value": "00-0033699",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -46.1,
+      "cohort": "player_id",
+      "mae": 46.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 46.1,
+      "value": "00-0033881",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 23.4,
+      "cohort": "player_id",
+      "mae": 23.4,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 23.4,
+      "value": "00-0033906",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 26.200000000000003,
+      "cohort": "player_id",
+      "mae": 26.200000000000003,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 26.200000000000003,
+      "value": "00-0033921",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 47.7,
+      "cohort": "player_id",
+      "mae": 47.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 47.7,
+      "value": "00-0034348",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 1.1000000000000014,
+      "cohort": "player_id",
+      "mae": 1.1000000000000014,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 1.1000000000000014,
+      "value": "00-0034351",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 23.799999999999997,
+      "cohort": "player_id",
+      "mae": 23.799999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 23.799999999999997,
+      "value": "00-0034753",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -34.7,
+      "cohort": "player_id",
+      "mae": 34.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 34.7,
+      "value": "00-0034827",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -51.4,
+      "cohort": "player_id",
+      "mae": 51.4,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 51.4,
+      "value": "00-0034829",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.1,
+      "cohort": "player_id",
+      "mae": 9.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 9.1,
+      "value": "00-0034844",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -38.9,
+      "cohort": "player_id",
+      "mae": 38.9,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 38.9,
+      "value": "00-0034960",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -10.399999999999999,
+      "cohort": "player_id",
+      "mae": 10.399999999999999,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 10.399999999999999,
+      "value": "00-0034975",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -15.700000000000003,
+      "cohort": "player_id",
+      "mae": 15.700000000000003,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 15.700000000000003,
+      "value": "00-0035229",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.8,
+      "cohort": "player_id",
+      "mae": 2.8,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 2.8,
+      "value": "00-0035250",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 11.8,
+      "cohort": "player_id",
+      "mae": 11.8,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 11.8,
+      "value": "00-0035500",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -39.5,
+      "cohort": "player_id",
+      "mae": 39.5,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 39.5,
+      "value": "00-0035537",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 47.4,
+      "cohort": "player_id",
+      "mae": 47.4,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 47.4,
+      "value": "00-0035640",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.0,
+      "cohort": "player_id",
+      "mae": 3.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 3.0,
+      "value": "00-0035644",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -9.399999999999999,
+      "cohort": "player_id",
+      "mae": 9.399999999999999,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 9.399999999999999,
+      "value": "00-0035689",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 20.799999999999997,
+      "cohort": "player_id",
+      "mae": 20.799999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 20.799999999999997,
+      "value": "00-0035719",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 21.7,
+      "cohort": "player_id",
+      "mae": 21.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 21.7,
+      "value": "00-0036040",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -7.9,
+      "cohort": "player_id",
+      "mae": 7.9,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 7.9,
+      "value": "00-0036139",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 5.0,
+      "cohort": "player_id",
+      "mae": 5.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 5.0,
+      "value": "00-0036158",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 3.0,
+      "cohort": "player_id",
+      "mae": 3.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 3.0,
+      "value": "00-0036259",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.0,
+      "cohort": "player_id",
+      "mae": 9.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 9.0,
+      "value": "00-0036275",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 34.1,
+      "cohort": "player_id",
+      "mae": 34.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 34.1,
+      "value": "00-0036309",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -14.5,
+      "cohort": "player_id",
+      "mae": 14.5,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 14.5,
+      "value": "00-0036322",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 10.1,
+      "cohort": "player_id",
+      "mae": 10.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 10.1,
+      "value": "00-0036331",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 22.799999999999997,
+      "cohort": "player_id",
+      "mae": 22.799999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 22.799999999999997,
+      "value": "00-0036410",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -7.9,
+      "cohort": "player_id",
+      "mae": 7.9,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 7.9,
+      "value": "00-0036425",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -37.6,
+      "cohort": "player_id",
+      "mae": 37.6,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 37.6,
+      "value": "00-0036550",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 22.1,
+      "cohort": "player_id",
+      "mae": 22.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 22.1,
+      "value": "00-0036555",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -15.299999999999997,
+      "cohort": "player_id",
+      "mae": 15.299999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 15.299999999999997,
+      "value": "00-0036613",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.6000000000000014,
+      "cohort": "player_id",
+      "mae": 3.6000000000000014,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 3.6000000000000014,
+      "value": "00-0036637",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -12.8,
+      "cohort": "player_id",
+      "mae": 12.8,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 12.8,
+      "value": "00-0036894",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 63.5,
+      "cohort": "player_id",
+      "mae": 63.5,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 63.5,
+      "value": "00-0036900",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 27.400000000000006,
+      "cohort": "player_id",
+      "mae": 27.400000000000006,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 27.400000000000006,
+      "value": "00-0036912",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -31.8,
+      "cohort": "player_id",
+      "mae": 31.8,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 31.8,
+      "value": "00-0036919",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 35.3,
+      "cohort": "player_id",
+      "mae": 35.3,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 35.3,
+      "value": "00-0036963",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 14.8,
+      "cohort": "player_id",
+      "mae": 14.8,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 14.8,
+      "value": "00-0036973",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -7.2,
+      "cohort": "player_id",
+      "mae": 7.2,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 7.2,
+      "value": "00-0037004",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 4.699999999999999,
+      "cohort": "player_id",
+      "mae": 4.699999999999999,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 4.699999999999999,
+      "value": "00-0037005",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.0,
+      "cohort": "player_id",
+      "mae": 1.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 1.0,
+      "value": "00-0037157",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 18.6,
+      "cohort": "player_id",
+      "mae": 18.6,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 18.6,
+      "value": "00-0037228",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -40.8,
+      "cohort": "player_id",
+      "mae": 40.8,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 40.8,
+      "value": "00-0037239",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -41.5,
+      "cohort": "player_id",
+      "mae": 41.5,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 41.5,
+      "value": "00-0037240",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 12.3,
+      "cohort": "player_id",
+      "mae": 12.3,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 12.3,
+      "value": "00-0037248",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 17.2,
+      "cohort": "player_id",
+      "mae": 17.2,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 17.2,
+      "value": "00-0037252",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 16.7,
+      "cohort": "player_id",
+      "mae": 16.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 16.7,
+      "value": "00-0037256",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -61.9,
+      "cohort": "player_id",
+      "mae": 61.9,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 61.9,
+      "value": "00-0037261",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 7.7,
+      "cohort": "player_id",
+      "mae": 7.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 7.7,
+      "value": "00-0037263",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 5.899999999999999,
+      "cohort": "player_id",
+      "mae": 5.899999999999999,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 5.899999999999999,
+      "value": "00-0037291",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 5.0,
+      "cohort": "player_id",
+      "mae": 5.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 5.0,
+      "value": "00-0037525",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.8999999999999986,
+      "cohort": "player_id",
+      "mae": 0.8999999999999986,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 0.8999999999999986,
+      "value": "00-0037614",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 27.5,
+      "cohort": "player_id",
+      "mae": 27.5,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 27.5,
+      "value": "00-0037740",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 8.600000000000001,
+      "cohort": "player_id",
+      "mae": 8.600000000000001,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 8.600000000000001,
+      "value": "00-0037742",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.399999999999999,
+      "cohort": "player_id",
+      "mae": 4.399999999999999,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 4.399999999999999,
+      "value": "00-0037744",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -27.299999999999997,
+      "cohort": "player_id",
+      "mae": 27.299999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 27.299999999999997,
+      "value": "00-0037809",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 10.299999999999997,
+      "cohort": "player_id",
+      "mae": 10.299999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 10.299999999999997,
+      "value": "00-0037838",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 12.3,
+      "cohort": "player_id",
+      "mae": 12.3,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 12.3,
+      "value": "00-0038046",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 10.899999999999999,
+      "cohort": "player_id",
+      "mae": 10.899999999999999,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 10.899999999999999,
+      "value": "00-0038120",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 7.1,
+      "cohort": "player_id",
+      "mae": 7.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 7.1,
+      "value": "00-0038454",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 28.799999999999997,
+      "cohort": "player_id",
+      "mae": 28.799999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 28.799999999999997,
+      "value": "00-0038544",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.8999999999999986,
+      "cohort": "player_id",
+      "mae": 1.8999999999999986,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 1.8999999999999986,
+      "value": "00-0038558",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -13.799999999999997,
+      "cohort": "player_id",
+      "mae": 13.799999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 13.799999999999997,
+      "value": "00-0038563",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 4.8,
+      "cohort": "player_id",
+      "mae": 4.8,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 4.8,
+      "value": "00-0038573",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.6999999999999993,
+      "cohort": "player_id",
+      "mae": 0.6999999999999993,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 0.6999999999999993,
+      "value": "00-0038597",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -52.5,
+      "cohort": "player_id",
+      "mae": 52.5,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 52.5,
+      "value": "00-0038606",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -7.2,
+      "cohort": "player_id",
+      "mae": 7.2,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 7.2,
+      "value": "00-0038611",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.6999999999999993,
+      "cohort": "player_id",
+      "mae": 3.6999999999999993,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 3.6999999999999993,
+      "value": "00-0038840",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 13.7,
+      "cohort": "player_id",
+      "mae": 13.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 13.7,
+      "value": "00-0038935",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -17.0,
+      "cohort": "player_id",
+      "mae": 17.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 17.0,
+      "value": "00-0038976",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -19.6,
+      "cohort": "player_id",
+      "mae": 19.6,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 19.6,
+      "value": "00-0038997",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -40.0,
+      "cohort": "player_id",
+      "mae": 40.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 40.0,
+      "value": "00-0039064",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -16.799999999999997,
+      "cohort": "player_id",
+      "mae": 16.799999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 16.799999999999997,
+      "value": "00-0039065",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 24.4,
+      "cohort": "player_id",
+      "mae": 24.4,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 24.4,
+      "value": "00-0039066",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 10.399999999999999,
+      "cohort": "player_id",
+      "mae": 10.399999999999999,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 10.399999999999999,
+      "value": "00-0039139",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 20.299999999999997,
+      "cohort": "player_id",
+      "mae": 20.299999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 20.299999999999997,
+      "value": "00-0039337",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 13.2,
+      "cohort": "player_id",
+      "mae": 13.2,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 13.2,
+      "value": "00-0039355",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -16.2,
+      "cohort": "player_id",
+      "mae": 16.2,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 16.2,
+      "value": "00-0039361",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.8000000000000007,
+      "cohort": "player_id",
+      "mae": 3.8000000000000007,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 3.8000000000000007,
+      "value": "00-0039364",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 12.7,
+      "cohort": "player_id",
+      "mae": 12.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 12.7,
+      "value": "00-0039365",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -6.0,
+      "cohort": "player_id",
+      "mae": 6.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 6.0,
+      "value": "00-0039391",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -43.4,
+      "cohort": "player_id",
+      "mae": 43.4,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 43.4,
+      "value": "00-0039424",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -6.799999999999997,
+      "cohort": "player_id",
+      "mae": 6.799999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 6.799999999999997,
+      "value": "00-0039491",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.5999999999999996,
+      "cohort": "player_id",
+      "mae": 1.5999999999999996,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 1.5999999999999996,
+      "value": "00-0039710",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.4000000000000004,
+      "cohort": "player_id",
+      "mae": 2.4000000000000004,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 2.4000000000000004,
+      "value": "00-0039794",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 23.7,
+      "cohort": "player_id",
+      "mae": 23.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 23.7,
+      "value": "00-0039868",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 1.1,
+      "cohort": "player_id",
+      "mae": 1.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 1.1,
+      "value": "00-0039874",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 1.9000000000000004,
+      "cohort": "player_id",
+      "mae": 1.9000000000000004,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 1.9000000000000004,
+      "value": "00-0039875",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.8000000000000007,
+      "cohort": "player_id",
+      "mae": 2.8000000000000007,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 2.8000000000000007,
+      "value": "00-0039880",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 13.799999999999997,
+      "cohort": "player_id",
+      "mae": 13.799999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 13.799999999999997,
+      "value": "00-0039890",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.5,
+      "cohort": "player_id",
+      "mae": 1.5,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 1.5,
+      "value": "00-0039894",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 20.6,
+      "cohort": "player_id",
+      "mae": 20.6,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 20.6,
+      "value": "00-0039901",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 8.200000000000003,
+      "cohort": "player_id",
+      "mae": 8.200000000000003,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 8.200000000000003,
+      "value": "00-0039915",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.0,
+      "cohort": "player_id",
+      "mae": 9.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 9.0,
+      "value": "00-0039919",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -30.9,
+      "cohort": "player_id",
+      "mae": 30.9,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 30.9,
+      "value": "00-0040024",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -63.8,
+      "cohort": "player_id",
+      "mae": 63.8,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 63.8,
+      "value": "00-0040122",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -5.700000000000003,
+      "cohort": "player_id",
+      "mae": 5.700000000000003,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 5.700000000000003,
+      "value": "00-0040124",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 23.700000000000003,
+      "cohort": "player_id",
+      "mae": 23.700000000000003,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 23.700000000000003,
+      "value": "00-0040126",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 41.1,
+      "cohort": "player_id",
+      "mae": 41.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 41.1,
+      "value": "00-0040129",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6000000000000014,
+      "cohort": "player_id",
+      "mae": 0.6000000000000014,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 0.6000000000000014,
+      "value": "00-0040134",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -29.3,
+      "cohort": "player_id",
+      "mae": 29.3,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 29.3,
+      "value": "00-0040187",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 8.0,
+      "cohort": "player_id",
+      "mae": 8.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 8.0,
+      "value": "00-0040198",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 11.5,
+      "cohort": "player_id",
+      "mae": 11.5,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 11.5,
+      "value": "00-0040236",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 13.399999999999999,
+      "cohort": "player_id",
+      "mae": 13.399999999999999,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 13.399999999999999,
+      "value": "00-0040237",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 5.6,
+      "cohort": "player_id",
+      "mae": 5.6,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 5.6,
+      "value": "00-0040238",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 8.8,
+      "cohort": "player_id",
+      "mae": 8.8,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 8.8,
+      "value": "00-0040277",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 13.0,
+      "cohort": "player_id",
+      "mae": 13.0,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 13.0,
+      "value": "00-0040298",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -19.1,
+      "cohort": "player_id",
+      "mae": 19.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 19.1,
+      "value": "00-0040363",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -11.8,
+      "cohort": "player_id",
+      "mae": 11.8,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 11.8,
+      "value": "00-0040506",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.7,
+      "cohort": "player_id",
+      "mae": 2.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 2.7,
+      "value": "00-0040644",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 11.6,
+      "cohort": "player_id",
+      "mae": 11.6,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 11.6,
+      "value": "00-0040646",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 8.6,
+      "cohort": "player_id",
+      "mae": 8.6,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 8.6,
+      "value": "00-0040666",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.1000000000000014,
+      "cohort": "player_id",
+      "mae": 3.1000000000000014,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 3.1000000000000014,
+      "value": "00-0040719",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 8.299999999999997,
+      "cohort": "player_id",
+      "mae": 8.299999999999997,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 8.299999999999997,
+      "value": "00-0040727",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 47.4,
+      "cohort": "player_id",
+      "mae": 47.4,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 47.4,
+      "value": "00-0040735",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 6.199999999999999,
+      "cohort": "player_id",
+      "mae": 6.199999999999999,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 6.199999999999999,
+      "value": "00-0040736",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 22.3,
+      "cohort": "player_id",
+      "mae": 22.3,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 22.3,
+      "value": "00-0040785",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 43.2,
+      "cohort": "player_id",
+      "mae": 43.2,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 43.2,
+      "value": "00-0040867",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.7,
+      "cohort": "player_id",
+      "mae": 0.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 0.7,
+      "value": "00-0040878",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 11.100000000000001,
+      "cohort": "player_id",
+      "mae": 11.100000000000001,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 11.100000000000001,
+      "value": "00-0040887",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -20.1,
+      "cohort": "player_id",
+      "mae": 20.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 20.1,
+      "value": "00-0040890",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -8.100000000000001,
+      "cohort": "player_id",
+      "mae": 8.100000000000001,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 8.100000000000001,
+      "value": "00-0041013",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -8.8,
+      "cohort": "player_id",
+      "mae": 8.8,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 8.8,
+      "value": "00-0041032",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -82.1,
+      "cohort": "player_id",
+      "mae": 82.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 82.1,
+      "value": "00-0041040",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 15.399999999999999,
+      "cohort": "player_id",
+      "mae": 15.399999999999999,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 15.399999999999999,
+      "value": "00-0041042",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -42.9,
+      "cohort": "player_id",
+      "mae": 42.9,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 42.9,
+      "value": "00-0041051",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.2999999999999998,
+      "cohort": "player_id",
+      "mae": 0.2999999999999998,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 0.2999999999999998,
+      "value": "00-0041052",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 10.9,
+      "cohort": "player_id",
+      "mae": 10.9,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 10.9,
+      "value": "00-0041067",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 15.1,
+      "cohort": "player_id",
+      "mae": 15.1,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 15.1,
+      "value": "00-0041099",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -21.7,
+      "cohort": "player_id",
+      "mae": 21.7,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 21.7,
+      "value": "00-0041100",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.6000000000000014,
+      "cohort": "player_id",
+      "mae": 3.6000000000000014,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 3.6000000000000014,
+      "value": "00-0041489",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 5.300000000000001,
+      "cohort": "player_id",
+      "mae": 5.300000000000001,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 5.300000000000001,
+      "value": "00-0041496",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 27.6,
+      "cohort": "player_id",
+      "mae": 27.6,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 27.6,
+      "value": "00-0041523",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 13.899999999999999,
+      "cohort": "player_id",
+      "mae": 13.899999999999999,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 13.899999999999999,
+      "value": "00-0041525",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 17.6,
+      "cohort": "player_id",
+      "mae": 17.6,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 17.6,
+      "value": "00-0041529",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 2.0,
+      "cohort": "player_id",
+      "mae": 2.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.0,
+      "value": "00-0030279",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.0,
+      "cohort": "player_id",
+      "mae": 2.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.0,
+      "value": "00-0030506",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.9000000000000004,
+      "cohort": "player_id",
+      "mae": 1.9000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.9000000000000004,
+      "value": "00-0031408",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.7999999999999998,
+      "cohort": "player_id",
+      "mae": 0.7999999999999998,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.7999999999999998,
+      "value": "00-0031588",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.3999999999999999,
+      "cohort": "player_id",
+      "mae": 0.3999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.3999999999999999,
+      "value": "00-0031610",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.2000000000000002,
+      "cohort": "player_id",
+      "mae": 1.2000000000000002,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.2000000000000002,
+      "value": "00-0032464",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.5,
+      "cohort": "player_id",
+      "mae": 2.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.5,
+      "value": "00-0032764",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.4000000000000004,
+      "cohort": "player_id",
+      "mae": 2.4000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.4000000000000004,
+      "value": "00-0033280",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.2,
+      "cohort": "player_id",
+      "mae": 2.2,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.2,
+      "value": "00-0033288",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8999999999999999,
+      "cohort": "player_id",
+      "mae": 0.8999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.8999999999999999,
+      "value": "00-0033293",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.6,
+      "cohort": "player_id",
+      "mae": 2.6,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.6,
+      "value": "00-0033526",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6000000000000001,
+      "cohort": "player_id",
+      "mae": 0.6000000000000001,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.6000000000000001,
+      "value": "00-0033699",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.2,
+      "cohort": "player_id",
+      "mae": 3.2,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 3.2,
+      "value": "00-0033881",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.5,
+      "cohort": "player_id",
+      "mae": 2.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.5,
+      "value": "00-0033906",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0033921",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.5,
+      "cohort": "player_id",
+      "mae": 3.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 3.5,
+      "value": "00-0034348",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 3.0999999999999996,
+      "cohort": "player_id",
+      "mae": 3.0999999999999996,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 3.0999999999999996,
+      "value": "00-0034351",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.4,
+      "cohort": "player_id",
+      "mae": 1.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.4,
+      "value": "00-0034753",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.0,
+      "cohort": "player_id",
+      "mae": 4.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 4.0,
+      "value": "00-0034827",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.8,
+      "cohort": "player_id",
+      "mae": 2.8,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.8,
+      "value": "00-0034829",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.7,
+      "cohort": "player_id",
+      "mae": 1.7,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.7,
+      "value": "00-0034844",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0034960",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.5,
+      "cohort": "player_id",
+      "mae": 1.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.5,
+      "value": "00-0034975",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.9000000000000004,
+      "cohort": "player_id",
+      "mae": 1.9000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.9000000000000004,
+      "value": "00-0035229",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0035250",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.1,
+      "cohort": "player_id",
+      "mae": 1.1,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.1,
+      "value": "00-0035500",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -5.3,
+      "cohort": "player_id",
+      "mae": 5.3,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 5.3,
+      "value": "00-0035537",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.7,
+      "cohort": "player_id",
+      "mae": 2.7,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.7,
+      "value": "00-0035640",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.30000000000000004,
+      "cohort": "player_id",
+      "mae": 0.30000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.30000000000000004,
+      "value": "00-0035644",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.0,
+      "cohort": "player_id",
+      "mae": 0.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.0,
+      "value": "00-0035689",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.2999999999999998,
+      "cohort": "player_id",
+      "mae": 0.2999999999999998,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.2999999999999998,
+      "value": "00-0035719",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.2,
+      "cohort": "player_id",
+      "mae": 2.2,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.2,
+      "value": "00-0036040",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -2.1,
+      "cohort": "player_id",
+      "mae": 2.1,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.1,
+      "value": "00-0036139",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.2,
+      "cohort": "player_id",
+      "mae": 1.2,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.2,
+      "value": "00-0036158",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -1.0,
+      "cohort": "player_id",
+      "mae": 1.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.0,
+      "value": "00-0036259",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0036275",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.6,
+      "cohort": "player_id",
+      "mae": 2.6,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.6,
+      "value": "00-0036309",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -1.4000000000000004,
+      "cohort": "player_id",
+      "mae": 1.4000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.4000000000000004,
+      "value": "00-0036322",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.3,
+      "cohort": "player_id",
+      "mae": 1.3,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.3,
+      "value": "00-0036331",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 2.8,
+      "cohort": "player_id",
+      "mae": 2.8,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.8,
+      "value": "00-0036410",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.30000000000000004,
+      "cohort": "player_id",
+      "mae": 0.30000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.30000000000000004,
+      "value": "00-0036425",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.10000000000000009,
+      "cohort": "player_id",
+      "mae": 0.10000000000000009,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.10000000000000009,
+      "value": "00-0036550",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.1,
+      "cohort": "player_id",
+      "mae": 3.1,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 3.1,
+      "value": "00-0036555",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.3999999999999999,
+      "cohort": "player_id",
+      "mae": 0.3999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.3999999999999999,
+      "value": "00-0036613",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.4,
+      "cohort": "player_id",
+      "mae": 1.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.4,
+      "value": "00-0036637",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.4,
+      "cohort": "player_id",
+      "mae": 2.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.4,
+      "value": "00-0036894",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.2,
+      "cohort": "player_id",
+      "mae": 2.2,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.2,
+      "value": "00-0036900",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0036912",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.4,
+      "cohort": "player_id",
+      "mae": 2.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.4,
+      "value": "00-0036919",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.0999999999999996,
+      "cohort": "player_id",
+      "mae": 1.0999999999999996,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.0999999999999996,
+      "value": "00-0036963",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.5,
+      "cohort": "player_id",
+      "mae": 2.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.5,
+      "value": "00-0036973",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.19999999999999996,
+      "cohort": "player_id",
+      "mae": 0.19999999999999996,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.19999999999999996,
+      "value": "00-0037004",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.4,
+      "cohort": "player_id",
+      "mae": 1.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.4,
+      "value": "00-0037005",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.3999999999999999,
+      "cohort": "player_id",
+      "mae": 0.3999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.3999999999999999,
+      "value": "00-0037157",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6000000000000001,
+      "cohort": "player_id",
+      "mae": 0.6000000000000001,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.6000000000000001,
+      "value": "00-0037228",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.1,
+      "cohort": "player_id",
+      "mae": 4.1,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 4.1,
+      "value": "00-0037239",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.6000000000000001,
+      "cohort": "player_id",
+      "mae": 0.6000000000000001,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.6000000000000001,
+      "value": "00-0037240",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0037248",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.7000000000000002,
+      "cohort": "player_id",
+      "mae": 0.7000000000000002,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.7000000000000002,
+      "value": "00-0037252",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.3,
+      "cohort": "player_id",
+      "mae": 2.3,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.3,
+      "value": "00-0037256",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -1.7000000000000002,
+      "cohort": "player_id",
+      "mae": 1.7000000000000002,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.7000000000000002,
+      "value": "00-0037261",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.5,
+      "cohort": "player_id",
+      "mae": 1.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.5,
+      "value": "00-0037263",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 1.0,
+      "cohort": "player_id",
+      "mae": 1.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.0,
+      "value": "00-0037291",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.30000000000000004,
+      "cohort": "player_id",
+      "mae": 0.30000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.30000000000000004,
+      "value": "00-0037525",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8999999999999999,
+      "cohort": "player_id",
+      "mae": 0.8999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.8999999999999999,
+      "value": "00-0037614",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.0999999999999996,
+      "cohort": "player_id",
+      "mae": 2.0999999999999996,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.0999999999999996,
+      "value": "00-0037740",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6000000000000001,
+      "cohort": "player_id",
+      "mae": 0.6000000000000001,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.6000000000000001,
+      "value": "00-0037742",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.5,
+      "cohort": "player_id",
+      "mae": 3.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 3.5,
+      "value": "00-0037744",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.20000000000000018,
+      "cohort": "player_id",
+      "mae": 0.20000000000000018,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.20000000000000018,
+      "value": "00-0037809",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.4000000000000004,
+      "cohort": "player_id",
+      "mae": 3.4000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 3.4000000000000004,
+      "value": "00-0037838",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8999999999999999,
+      "cohort": "player_id",
+      "mae": 0.8999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.8999999999999999,
+      "value": "00-0038046",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.10000000000000009,
+      "cohort": "player_id",
+      "mae": 0.10000000000000009,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.10000000000000009,
+      "value": "00-0038120",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6000000000000001,
+      "cohort": "player_id",
+      "mae": 0.6000000000000001,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.6000000000000001,
+      "value": "00-0038454",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.4,
+      "cohort": "player_id",
+      "mae": 1.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.4,
+      "value": "00-0038544",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.1,
+      "cohort": "player_id",
+      "mae": 1.1,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.1,
+      "value": "00-0038558",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.7000000000000002,
+      "cohort": "player_id",
+      "mae": 0.7000000000000002,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.7000000000000002,
+      "value": "00-0038563",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6,
+      "cohort": "player_id",
+      "mae": 0.6,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.6,
+      "value": "00-0038573",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -1.0,
+      "cohort": "player_id",
+      "mae": 1.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.0,
+      "value": "00-0038597",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.6,
+      "cohort": "player_id",
+      "mae": 4.6,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 4.6,
+      "value": "00-0038606",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.30000000000000004,
+      "cohort": "player_id",
+      "mae": 0.30000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.30000000000000004,
+      "value": "00-0038611",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.09999999999999998,
+      "cohort": "player_id",
+      "mae": 0.09999999999999998,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.09999999999999998,
+      "value": "00-0038840",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.4,
+      "cohort": "player_id",
+      "mae": 0.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.4,
+      "value": "00-0038896",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.20000000000000018,
+      "cohort": "player_id",
+      "mae": 0.20000000000000018,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.20000000000000018,
+      "value": "00-0038935",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.7,
+      "cohort": "player_id",
+      "mae": 0.7,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.7,
+      "value": "00-0038976",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0038997",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.5,
+      "cohort": "player_id",
+      "mae": 3.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 3.5,
+      "value": "00-0039064",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.7000000000000002,
+      "cohort": "player_id",
+      "mae": 0.7000000000000002,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.7000000000000002,
+      "value": "00-0039065",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.0,
+      "cohort": "player_id",
+      "mae": 2.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.0,
+      "value": "00-0039066",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.3999999999999999,
+      "cohort": "player_id",
+      "mae": 0.3999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.3999999999999999,
+      "value": "00-0039139",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.5999999999999996,
+      "cohort": "player_id",
+      "mae": 0.5999999999999996,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5999999999999996,
+      "value": "00-0039337",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.2,
+      "cohort": "player_id",
+      "mae": 1.2,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.2,
+      "value": "00-0039355",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.7000000000000002,
+      "cohort": "player_id",
+      "mae": 0.7000000000000002,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.7000000000000002,
+      "value": "00-0039361",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.10000000000000009,
+      "cohort": "player_id",
+      "mae": 0.10000000000000009,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.10000000000000009,
+      "value": "00-0039364",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.2,
+      "cohort": "player_id",
+      "mae": 1.2,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.2,
+      "value": "00-0039365",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.3999999999999999,
+      "cohort": "player_id",
+      "mae": 0.3999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.3999999999999999,
+      "value": "00-0039391",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.0,
+      "cohort": "player_id",
+      "mae": 4.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 4.0,
+      "value": "00-0039424",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.8999999999999999,
+      "cohort": "player_id",
+      "mae": 0.8999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.8999999999999999,
+      "value": "00-0039491",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.4,
+      "cohort": "player_id",
+      "mae": 0.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.4,
+      "value": "00-0039710",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.7,
+      "cohort": "player_id",
+      "mae": 0.7,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.7,
+      "value": "00-0039794",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.9,
+      "cohort": "player_id",
+      "mae": 1.9,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.9,
+      "value": "00-0039868",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0039874",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.30000000000000004,
+      "cohort": "player_id",
+      "mae": 0.30000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.30000000000000004,
+      "value": "00-0039875",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.10000000000000009,
+      "cohort": "player_id",
+      "mae": 0.10000000000000009,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.10000000000000009,
+      "value": "00-0039880",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.0,
+      "cohort": "player_id",
+      "mae": 1.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.0,
+      "value": "00-0039890",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.4,
+      "cohort": "player_id",
+      "mae": 1.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.4,
+      "value": "00-0039894",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6000000000000001,
+      "cohort": "player_id",
+      "mae": 0.6000000000000001,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.6000000000000001,
+      "value": "00-0039901",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.7999999999999998,
+      "cohort": "player_id",
+      "mae": 1.7999999999999998,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.7999999999999998,
+      "value": "00-0039915",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.3999999999999999,
+      "cohort": "player_id",
+      "mae": 0.3999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.3999999999999999,
+      "value": "00-0039919",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.0,
+      "cohort": "player_id",
+      "mae": 2.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.0,
+      "value": "00-0040024",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.2000000000000002,
+      "cohort": "player_id",
+      "mae": 1.2000000000000002,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.2000000000000002,
+      "value": "00-0040122",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.2000000000000002,
+      "cohort": "player_id",
+      "mae": 1.2000000000000002,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.2000000000000002,
+      "value": "00-0040124",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.5999999999999996,
+      "cohort": "player_id",
+      "mae": 1.5999999999999996,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.5999999999999996,
+      "value": "00-0040126",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.8,
+      "cohort": "player_id",
+      "mae": 2.8,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.8,
+      "value": "00-0040129",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0040134",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.5,
+      "cohort": "player_id",
+      "mae": 3.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 3.5,
+      "value": "00-0040187",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.8999999999999999,
+      "cohort": "player_id",
+      "mae": 0.8999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.8999999999999999,
+      "value": "00-0040198",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.3,
+      "cohort": "player_id",
+      "mae": 1.3,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.3,
+      "value": "00-0040236",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.10000000000000009,
+      "cohort": "player_id",
+      "mae": 0.10000000000000009,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.10000000000000009,
+      "value": "00-0040237",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0040238",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6,
+      "cohort": "player_id",
+      "mae": 0.6,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.6,
+      "value": "00-0040277",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.8,
+      "cohort": "player_id",
+      "mae": 0.8,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.8,
+      "value": "00-0040298",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.30000000000000004,
+      "cohort": "player_id",
+      "mae": 0.30000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.30000000000000004,
+      "value": "00-0040363",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.3999999999999999,
+      "cohort": "player_id",
+      "mae": 0.3999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.3999999999999999,
+      "value": "00-0040506",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.30000000000000004,
+      "cohort": "player_id",
+      "mae": 0.30000000000000004,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.30000000000000004,
+      "value": "00-0040644",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.1,
+      "cohort": "player_id",
+      "mae": 1.1,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.1,
+      "value": "00-0040646",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 1.0,
+      "cohort": "player_id",
+      "mae": 1.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.0,
+      "value": "00-0040666",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.4,
+      "cohort": "player_id",
+      "mae": 1.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.4,
+      "value": "00-0040719",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.0,
+      "cohort": "player_id",
+      "mae": 1.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.0,
+      "value": "00-0040727",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.7,
+      "cohort": "player_id",
+      "mae": 2.7,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.7,
+      "value": "00-0040735",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.2000000000000002,
+      "cohort": "player_id",
+      "mae": 1.2000000000000002,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.2000000000000002,
+      "value": "00-0040736",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.0,
+      "cohort": "player_id",
+      "mae": 1.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.0,
+      "value": "00-0040785",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.7,
+      "cohort": "player_id",
+      "mae": 3.7,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 3.7,
+      "value": "00-0040867",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.5,
+      "cohort": "player_id",
+      "mae": 0.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.5,
+      "value": "00-0040878",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.6000000000000001,
+      "cohort": "player_id",
+      "mae": 0.6000000000000001,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.6000000000000001,
+      "value": "00-0040887",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.7,
+      "cohort": "player_id",
+      "mae": 0.7,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.7,
+      "value": "00-0040890",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.6,
+      "cohort": "player_id",
+      "mae": 1.6,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.6,
+      "value": "00-0041013",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.0,
+      "cohort": "player_id",
+      "mae": 1.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.0,
+      "value": "00-0041032",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -5.7,
+      "cohort": "player_id",
+      "mae": 5.7,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 5.7,
+      "value": "00-0041040",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8999999999999999,
+      "cohort": "player_id",
+      "mae": 0.8999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.8999999999999999,
+      "value": "00-0041042",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.8,
+      "cohort": "player_id",
+      "mae": 0.8,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.8,
+      "value": "00-0041051",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.0,
+      "cohort": "player_id",
+      "mae": 0.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.0,
+      "value": "00-0041052",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.2,
+      "cohort": "player_id",
+      "mae": 1.2,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.2,
+      "value": "00-0041067",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 1.0,
+      "cohort": "player_id",
+      "mae": 1.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.0,
+      "value": "00-0041099",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -1.5,
+      "cohort": "player_id",
+      "mae": 1.5,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.5,
+      "value": "00-0041100",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.1,
+      "cohort": "player_id",
+      "mae": 2.1,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.1,
+      "value": "00-0041489",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.4,
+      "cohort": "player_id",
+      "mae": 1.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.4,
+      "value": "00-0041496",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.0,
+      "cohort": "player_id",
+      "mae": 2.0,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 2.0,
+      "value": "00-0041523",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8999999999999999,
+      "cohort": "player_id",
+      "mae": 0.8999999999999999,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.8999999999999999,
+      "value": "00-0041525",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.6,
+      "cohort": "player_id",
+      "mae": 1.6,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 1.6,
+      "value": "00-0041529",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.9000000000000004,
+      "cohort": "player_id",
+      "mae": 0.9000000000000004,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 0.9000000000000004,
+      "value": "00-0032764",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.3000000000000007,
+      "cohort": "player_id",
+      "mae": 1.3000000000000007,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 1.3000000000000007,
+      "value": "00-0033280",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8000000000000007,
+      "cohort": "player_id",
+      "mae": 0.8000000000000007,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 0.8000000000000007,
+      "value": "00-0033293",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.09999999999999964,
+      "cohort": "player_id",
+      "mae": 0.09999999999999964,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 0.09999999999999964,
+      "value": "00-0033526",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.0999999999999996,
+      "cohort": "player_id",
+      "mae": 1.0999999999999996,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 1.0999999999999996,
+      "value": "00-0033699",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 6.0,
+      "cohort": "player_id",
+      "mae": 6.0,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 6.0,
+      "value": "00-0033906",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.9,
+      "cohort": "player_id",
+      "mae": 4.9,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 4.9,
+      "value": "00-0034844",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.2999999999999998,
+      "cohort": "player_id",
+      "mae": 1.2999999999999998,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 1.2999999999999998,
+      "value": "00-0034975",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 7.300000000000001,
+      "cohort": "player_id",
+      "mae": 7.300000000000001,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 7.300000000000001,
+      "value": "00-0035250",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.6,
+      "cohort": "player_id",
+      "mae": 1.6,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 1.6,
+      "value": "00-0035537",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 4.5,
+      "cohort": "player_id",
+      "mae": 4.5,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 4.5,
+      "value": "00-0036139",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 7.9,
+      "cohort": "player_id",
+      "mae": 7.9,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 7.9,
+      "value": "00-0036158",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.1999999999999993,
+      "cohort": "player_id",
+      "mae": 3.1999999999999993,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 3.1999999999999993,
+      "value": "00-0036275",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.0,
+      "cohort": "player_id",
+      "mae": 1.0,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 1.0,
+      "value": "00-0036425",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -9.899999999999999,
+      "cohort": "player_id",
+      "mae": 9.899999999999999,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 9.899999999999999,
+      "value": "00-0036555",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 6.199999999999999,
+      "cohort": "player_id",
+      "mae": 6.199999999999999,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 6.199999999999999,
+      "value": "00-0036919",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.6999999999999993,
+      "cohort": "player_id",
+      "mae": 3.6999999999999993,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 3.6999999999999993,
+      "value": "00-0036973",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.7000000000000002,
+      "cohort": "player_id",
+      "mae": 0.7000000000000002,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 0.7000000000000002,
+      "value": "00-0037157",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.4000000000000004,
+      "cohort": "player_id",
+      "mae": 3.4000000000000004,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 3.4000000000000004,
+      "value": "00-0037228",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.8000000000000007,
+      "cohort": "player_id",
+      "mae": 2.8000000000000007,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 2.8000000000000007,
+      "value": "00-0037248",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.2,
+      "cohort": "player_id",
+      "mae": 9.2,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 9.2,
+      "value": "00-0037256",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 3.0999999999999996,
+      "cohort": "player_id",
+      "mae": 3.0999999999999996,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 3.0999999999999996,
+      "value": "00-0037263",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.6999999999999993,
+      "cohort": "player_id",
+      "mae": 1.6999999999999993,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 1.6999999999999993,
+      "value": "00-0037525",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -6.6,
+      "cohort": "player_id",
+      "mae": 6.6,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 6.6,
+      "value": "00-0038120",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 5.4,
+      "cohort": "player_id",
+      "mae": 5.4,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 5.4,
+      "value": "00-0038454",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 4.5,
+      "cohort": "player_id",
+      "mae": 4.5,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 4.5,
+      "value": "00-0038597",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.9000000000000004,
+      "cohort": "player_id",
+      "mae": 2.9000000000000004,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 2.9000000000000004,
+      "value": "00-0038611",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.3,
+      "cohort": "player_id",
+      "mae": 1.3,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 1.3,
+      "value": "00-0038896",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -4.199999999999999,
+      "cohort": "player_id",
+      "mae": 4.199999999999999,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 4.199999999999999,
+      "value": "00-0039139",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.3999999999999986,
+      "cohort": "player_id",
+      "mae": 1.3999999999999986,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 1.3999999999999986,
+      "value": "00-0039361",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 4.3,
+      "cohort": "player_id",
+      "mae": 4.3,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 4.3,
+      "value": "00-0039364",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.09999999999999964,
+      "cohort": "player_id",
+      "mae": 0.09999999999999964,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 0.09999999999999964,
+      "value": "00-0039391",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.6,
+      "cohort": "player_id",
+      "mae": 4.6,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 4.6,
+      "value": "00-0039794",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.7000000000000002,
+      "cohort": "player_id",
+      "mae": 0.7000000000000002,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 0.7000000000000002,
+      "value": "00-0039874",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.2,
+      "cohort": "player_id",
+      "mae": 3.2,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 3.2,
+      "value": "00-0039875",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.0,
+      "cohort": "player_id",
+      "mae": 2.0,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 2.0,
+      "value": "00-0040122",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.5999999999999996,
+      "cohort": "player_id",
+      "mae": 3.5999999999999996,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 3.5999999999999996,
+      "value": "00-0040198",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 5.699999999999999,
+      "cohort": "player_id",
+      "mae": 5.699999999999999,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 5.699999999999999,
+      "value": "00-0040236",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.5,
+      "cohort": "player_id",
+      "mae": 1.5,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 1.5,
+      "value": "00-0040238",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -3.5,
+      "cohort": "player_id",
+      "mae": 3.5,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 3.5,
+      "value": "00-0040644",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.0,
+      "cohort": "player_id",
+      "mae": 0.0,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 0.0,
+      "value": "00-0040666",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 4.9,
+      "cohort": "player_id",
+      "mae": 4.9,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 4.9,
+      "value": "00-0040719",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.6999999999999993,
+      "cohort": "player_id",
+      "mae": 1.6999999999999993,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 1.6999999999999993,
+      "value": "00-0040878",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -14.3,
+      "cohort": "player_id",
+      "mae": 14.3,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 14.3,
+      "value": "00-0041013",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 4.0,
+      "cohort": "player_id",
+      "mae": 4.0,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 4.0,
+      "value": "00-0041052",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -12.6,
+      "cohort": "player_id",
+      "mae": 12.6,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 12.6,
+      "value": "00-0041496",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -36.3,
+      "cohort": "player_id",
+      "mae": 36.3,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 36.3,
+      "value": "00-0032764",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 10.5,
+      "cohort": "player_id",
+      "mae": 10.5,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 10.5,
+      "value": "00-0033280",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 8.100000000000001,
+      "cohort": "player_id",
+      "mae": 8.100000000000001,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 8.100000000000001,
+      "value": "00-0033293",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.3999999999999986,
+      "cohort": "player_id",
+      "mae": 0.3999999999999986,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 0.3999999999999986,
+      "value": "00-0033526",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -9.5,
+      "cohort": "player_id",
+      "mae": 9.5,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 9.5,
+      "value": "00-0033699",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 26.0,
+      "cohort": "player_id",
+      "mae": 26.0,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 26.0,
+      "value": "00-0033906",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -25.9,
+      "cohort": "player_id",
+      "mae": 25.9,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 25.9,
+      "value": "00-0034844",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -46.4,
+      "cohort": "player_id",
+      "mae": 46.4,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 46.4,
+      "value": "00-0034975",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 24.8,
+      "cohort": "player_id",
+      "mae": 24.8,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 24.8,
+      "value": "00-0035250",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 8.2,
+      "cohort": "player_id",
+      "mae": 8.2,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 8.2,
+      "value": "00-0035537",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 25.5,
+      "cohort": "player_id",
+      "mae": 25.5,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 25.5,
+      "value": "00-0036139",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 39.5,
+      "cohort": "player_id",
+      "mae": 39.5,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 39.5,
+      "value": "00-0036158",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 12.299999999999997,
+      "cohort": "player_id",
+      "mae": 12.299999999999997,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 12.299999999999997,
+      "value": "00-0036275",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.7,
+      "cohort": "player_id",
+      "mae": 2.7,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 2.7,
+      "value": "00-0036425",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -52.3,
+      "cohort": "player_id",
+      "mae": 52.3,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 52.3,
+      "value": "00-0036555",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 27.9,
+      "cohort": "player_id",
+      "mae": 27.9,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 27.9,
+      "value": "00-0036919",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -36.2,
+      "cohort": "player_id",
+      "mae": 36.2,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 36.2,
+      "value": "00-0036973",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -11.5,
+      "cohort": "player_id",
+      "mae": 11.5,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 11.5,
+      "value": "00-0037157",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 31.200000000000003,
+      "cohort": "player_id",
+      "mae": 31.200000000000003,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 31.200000000000003,
+      "value": "00-0037228",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.7000000000000028,
+      "cohort": "player_id",
+      "mae": 0.7000000000000028,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 0.7000000000000028,
+      "value": "00-0037248",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 38.6,
+      "cohort": "player_id",
+      "mae": 38.6,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 38.6,
+      "value": "00-0037256",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 17.1,
+      "cohort": "player_id",
+      "mae": 17.1,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 17.1,
+      "value": "00-0037263",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.2999999999999972,
+      "cohort": "player_id",
+      "mae": 1.2999999999999972,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 1.2999999999999972,
+      "value": "00-0037525",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -31.4,
+      "cohort": "player_id",
+      "mae": 31.4,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 31.4,
+      "value": "00-0038120",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 24.6,
+      "cohort": "player_id",
+      "mae": 24.6,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 24.6,
+      "value": "00-0038454",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 43.0,
+      "cohort": "player_id",
+      "mae": 43.0,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 43.0,
+      "value": "00-0038597",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.6000000000000014,
+      "cohort": "player_id",
+      "mae": 1.6000000000000014,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 1.6000000000000014,
+      "value": "00-0038611",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 6.5,
+      "cohort": "player_id",
+      "mae": 6.5,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 6.5,
+      "value": "00-0038896",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -6.0,
+      "cohort": "player_id",
+      "mae": 6.0,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 6.0,
+      "value": "00-0039139",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 21.200000000000003,
+      "cohort": "player_id",
+      "mae": 21.200000000000003,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 21.200000000000003,
+      "value": "00-0039361",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 23.6,
+      "cohort": "player_id",
+      "mae": 23.6,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 23.6,
+      "value": "00-0039364",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.100000000000001,
+      "cohort": "player_id",
+      "mae": 4.100000000000001,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 4.100000000000001,
+      "value": "00-0039391",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -20.6,
+      "cohort": "player_id",
+      "mae": 20.6,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 20.6,
+      "value": "00-0039794",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.9000000000000004,
+      "cohort": "player_id",
+      "mae": 0.9000000000000004,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 0.9000000000000004,
+      "value": "00-0039874",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 16.7,
+      "cohort": "player_id",
+      "mae": 16.7,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 16.7,
+      "value": "00-0039875",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -48.8,
+      "cohort": "player_id",
+      "mae": 48.8,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 48.8,
+      "value": "00-0040122",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -13.200000000000003,
+      "cohort": "player_id",
+      "mae": 13.200000000000003,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 13.200000000000003,
+      "value": "00-0040198",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 46.0,
+      "cohort": "player_id",
+      "mae": 46.0,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 46.0,
+      "value": "00-0040236",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 8.1,
+      "cohort": "player_id",
+      "mae": 8.1,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 8.1,
+      "value": "00-0040238",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -21.6,
+      "cohort": "player_id",
+      "mae": 21.6,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 21.6,
+      "value": "00-0040644",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -31.0,
+      "cohort": "player_id",
+      "mae": 31.0,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 31.0,
+      "value": "00-0040666",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 28.5,
+      "cohort": "player_id",
+      "mae": 28.5,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 28.5,
+      "value": "00-0040719",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -6.200000000000003,
+      "cohort": "player_id",
+      "mae": 6.200000000000003,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 6.200000000000003,
+      "value": "00-0040878",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -64.8,
+      "cohort": "player_id",
+      "mae": 64.8,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 64.8,
+      "value": "00-0041013",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 37.5,
+      "cohort": "player_id",
+      "mae": 37.5,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 37.5,
+      "value": "00-0041052",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -59.4,
+      "cohort": "player_id",
+      "mae": 59.4,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 59.4,
+      "value": "00-0041496",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -6.199999999999999,
+      "cohort": "team",
+      "mae": 6.199999999999999,
+      "market": "completions",
+      "n": 1,
+      "rmse": 6.199999999999999,
+      "value": "BAL",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -7.699999999999999,
+      "cohort": "team",
+      "mae": 7.699999999999999,
+      "market": "completions",
+      "n": 1,
+      "rmse": 7.699999999999999,
+      "value": "BUF",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.6000000000000014,
+      "cohort": "team",
+      "mae": 1.6000000000000014,
+      "market": "completions",
+      "n": 1,
+      "rmse": 1.6000000000000014,
+      "value": "CAR",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 6.600000000000001,
+      "cohort": "team",
+      "mae": 6.600000000000001,
+      "market": "completions",
+      "n": 1,
+      "rmse": 6.600000000000001,
+      "value": "CHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.1000000000000014,
+      "cohort": "team",
+      "mae": 3.1000000000000014,
+      "market": "completions",
+      "n": 1,
+      "rmse": 3.1000000000000014,
+      "value": "CIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8999999999999986,
+      "cohort": "team",
+      "mae": 0.8999999999999986,
+      "market": "completions",
+      "n": 1,
+      "rmse": 0.8999999999999986,
+      "value": "DEN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.0,
+      "cohort": "team",
+      "mae": 2.0,
+      "market": "completions",
+      "n": 1,
+      "rmse": 2.0,
+      "value": "DET",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -5.899999999999999,
+      "cohort": "team",
+      "mae": 5.899999999999999,
+      "market": "completions",
+      "n": 1,
+      "rmse": 5.899999999999999,
+      "value": "JAX",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.8999999999999986,
+      "cohort": "team",
+      "mae": 2.8999999999999986,
+      "market": "completions",
+      "n": 1,
+      "rmse": 2.8999999999999986,
+      "value": "KC",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.1999999999999993,
+      "cohort": "team",
+      "mae": 3.1999999999999993,
+      "market": "completions",
+      "n": 1,
+      "rmse": 3.1999999999999993,
+      "value": "LAC",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.899999999999999,
+      "cohort": "team",
+      "mae": 4.899999999999999,
+      "market": "completions",
+      "n": 1,
+      "rmse": 4.899999999999999,
+      "value": "MIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.100000000000001,
+      "cohort": "team",
+      "mae": 4.100000000000001,
+      "market": "completions",
+      "n": 1,
+      "rmse": 4.100000000000001,
+      "value": "NO",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.6000000000000014,
+      "cohort": "team",
+      "mae": 1.6000000000000014,
+      "market": "completions",
+      "n": 1,
+      "rmse": 1.6000000000000014,
+      "value": "NYG",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.5,
+      "cohort": "team",
+      "mae": 1.5,
+      "market": "completions",
+      "n": 1,
+      "rmse": 1.5,
+      "value": "NYJ",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.0,
+      "cohort": "team",
+      "mae": 3.0,
+      "market": "completions",
+      "n": 1,
+      "rmse": 3.0,
+      "value": "PHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -10.600000000000001,
+      "cohort": "team",
+      "mae": 10.600000000000001,
+      "market": "completions",
+      "n": 1,
+      "rmse": 10.600000000000001,
+      "value": "PIT",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.3000000000000007,
+      "cohort": "team",
+      "mae": 1.3000000000000007,
+      "market": "completions",
+      "n": 1,
+      "rmse": 1.3000000000000007,
+      "value": "SF",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.0,
+      "cohort": "team",
+      "mae": 3.0,
+      "market": "completions",
+      "n": 1,
+      "rmse": 3.0,
+      "value": "TB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.5,
+      "cohort": "team",
+      "mae": 3.5,
+      "market": "completions",
+      "n": 1,
+      "rmse": 3.5,
+      "value": "WAS",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -6.600000000000001,
+      "cohort": "team",
+      "mae": 6.600000000000001,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 6.600000000000001,
+      "value": "BAL",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -16.1,
+      "cohort": "team",
+      "mae": 16.1,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 16.1,
+      "value": "BUF",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.700000000000003,
+      "cohort": "team",
+      "mae": 2.700000000000003,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 2.700000000000003,
+      "value": "CAR",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.600000000000001,
+      "cohort": "team",
+      "mae": 9.600000000000001,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 9.600000000000001,
+      "value": "CHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.700000000000003,
+      "cohort": "team",
+      "mae": 4.700000000000003,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 4.700000000000003,
+      "value": "CIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.6000000000000014,
+      "cohort": "team",
+      "mae": 3.6000000000000014,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 3.6000000000000014,
+      "value": "DEN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 4.399999999999999,
+      "cohort": "team",
+      "mae": 4.399999999999999,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 4.399999999999999,
+      "value": "DET",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -16.2,
+      "cohort": "team",
+      "mae": 16.2,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 16.2,
+      "value": "JAX",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.700000000000003,
+      "cohort": "team",
+      "mae": 3.700000000000003,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 3.700000000000003,
+      "value": "KC",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 7.800000000000001,
+      "cohort": "team",
+      "mae": 7.800000000000001,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 7.800000000000001,
+      "value": "LAC",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -5.899999999999999,
+      "cohort": "team",
+      "mae": 5.899999999999999,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 5.899999999999999,
+      "value": "MIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -11.0,
+      "cohort": "team",
+      "mae": 11.0,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 11.0,
+      "value": "NO",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -10.100000000000001,
+      "cohort": "team",
+      "mae": 10.100000000000001,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 10.100000000000001,
+      "value": "NYG",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 7.699999999999999,
+      "cohort": "team",
+      "mae": 7.699999999999999,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 7.699999999999999,
+      "value": "NYJ",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6999999999999993,
+      "cohort": "team",
+      "mae": 0.6999999999999993,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 0.6999999999999993,
+      "value": "PHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -13.0,
+      "cohort": "team",
+      "mae": 13.0,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 13.0,
+      "value": "PIT",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.5,
+      "cohort": "team",
+      "mae": 2.5,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 2.5,
+      "value": "SF",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -5.899999999999999,
+      "cohort": "team",
+      "mae": 5.899999999999999,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 5.899999999999999,
+      "value": "TB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.800000000000001,
+      "cohort": "team",
+      "mae": 4.800000000000001,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 4.800000000000001,
+      "value": "WAS",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -65.30000000000001,
+      "cohort": "team",
+      "mae": 65.30000000000001,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 65.30000000000001,
+      "value": "BAL",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -70.80000000000001,
+      "cohort": "team",
+      "mae": 70.80000000000001,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 70.80000000000001,
+      "value": "BUF",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -35.5,
+      "cohort": "team",
+      "mae": 35.5,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 35.5,
+      "value": "CAR",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 55.0,
+      "cohort": "team",
+      "mae": 55.0,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 55.0,
+      "value": "CHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.39999999999997726,
+      "cohort": "team",
+      "mae": 0.39999999999997726,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 0.39999999999997726,
+      "value": "CIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -12.599999999999994,
+      "cohort": "team",
+      "mae": 12.599999999999994,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 12.599999999999994,
+      "value": "DEN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -21.0,
+      "cohort": "team",
+      "mae": 21.0,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 21.0,
+      "value": "DET",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -75.69999999999999,
+      "cohort": "team",
+      "mae": 75.69999999999999,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 75.69999999999999,
+      "value": "JAX",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -61.89999999999998,
+      "cohort": "team",
+      "mae": 61.89999999999998,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 61.89999999999998,
+      "value": "KC",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 74.6,
+      "cohort": "team",
+      "mae": 74.6,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 74.6,
+      "value": "LAC",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.0,
+      "cohort": "team",
+      "mae": 9.0,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 9.0,
+      "value": "MIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -24.400000000000006,
+      "cohort": "team",
+      "mae": 24.400000000000006,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 24.400000000000006,
+      "value": "NO",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 12.5,
+      "cohort": "team",
+      "mae": 12.5,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 12.5,
+      "value": "NYG",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 26.30000000000001,
+      "cohort": "team",
+      "mae": 26.30000000000001,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 26.30000000000001,
+      "value": "NYJ",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -7.900000000000006,
+      "cohort": "team",
+      "mae": 7.900000000000006,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 7.900000000000006,
+      "value": "PHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -18.19999999999999,
+      "cohort": "team",
+      "mae": 18.19999999999999,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 18.19999999999999,
+      "value": "PIT",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -25.80000000000001,
+      "cohort": "team",
+      "mae": 25.80000000000001,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 25.80000000000001,
+      "value": "SF",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 12.199999999999989,
+      "cohort": "team",
+      "mae": 12.199999999999989,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 12.199999999999989,
+      "value": "TB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -51.5,
+      "cohort": "team",
+      "mae": 51.5,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 51.5,
+      "value": "WAS",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8999999999999999,
+      "cohort": "team",
+      "mae": 0.8999999999999999,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.8999999999999999,
+      "value": "BAL",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 5.8,
+      "cohort": "team",
+      "mae": 5.8,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 5.8,
+      "value": "BUF",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.0,
+      "cohort": "team",
+      "mae": 0.0,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.0,
+      "value": "CAR",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.20000000000000018,
+      "cohort": "team",
+      "mae": 0.20000000000000018,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.20000000000000018,
+      "value": "CHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6000000000000001,
+      "cohort": "team",
+      "mae": 0.6000000000000001,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.6000000000000001,
+      "value": "CIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.4000000000000004,
+      "cohort": "team",
+      "mae": 1.4000000000000004,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 1.4000000000000004,
+      "value": "DEN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.4,
+      "cohort": "team",
+      "mae": 3.4,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 3.4,
+      "value": "DET",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.20000000000000018,
+      "cohort": "team",
+      "mae": 0.20000000000000018,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.20000000000000018,
+      "value": "JAX",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.8,
+      "cohort": "team",
+      "mae": 2.8,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 2.8,
+      "value": "KC",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -4.2,
+      "cohort": "team",
+      "mae": 4.2,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 4.2,
+      "value": "LAC",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8999999999999999,
+      "cohort": "team",
+      "mae": 0.8999999999999999,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.8999999999999999,
+      "value": "MIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.5999999999999996,
+      "cohort": "team",
+      "mae": 1.5999999999999996,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 1.5999999999999996,
+      "value": "NO",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.5,
+      "cohort": "team",
+      "mae": 3.5,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 3.5,
+      "value": "NYG",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.1,
+      "cohort": "team",
+      "mae": 1.1,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 1.1,
+      "value": "NYJ",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.2000000000000002,
+      "cohort": "team",
+      "mae": 1.2000000000000002,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 1.2000000000000002,
+      "value": "PHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.5,
+      "cohort": "team",
+      "mae": 3.5,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 3.5,
+      "value": "PIT",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.6,
+      "cohort": "team",
+      "mae": 3.6,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 3.6,
+      "value": "SF",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -3.6,
+      "cohort": "team",
+      "mae": 3.6,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 3.6,
+      "value": "TB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.9000000000000004,
+      "cohort": "team",
+      "mae": 0.9000000000000004,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 0.9000000000000004,
+      "value": "WAS",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.9000000000000004,
+      "cohort": "team",
+      "mae": 1.9000000000000004,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 1.9000000000000004,
+      "value": "BAL",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 25.6,
+      "cohort": "team",
+      "mae": 25.6,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 25.6,
+      "value": "BUF",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 10.0,
+      "cohort": "team",
+      "mae": 10.0,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 10.0,
+      "value": "CAR",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.2,
+      "cohort": "team",
+      "mae": 9.2,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 9.2,
+      "value": "CHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.6,
+      "cohort": "team",
+      "mae": 9.6,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 9.6,
+      "value": "CIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 14.7,
+      "cohort": "team",
+      "mae": 14.7,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 14.7,
+      "value": "DEN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -11.2,
+      "cohort": "team",
+      "mae": 11.2,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 11.2,
+      "value": "DET",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 6.5,
+      "cohort": "team",
+      "mae": 6.5,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 6.5,
+      "value": "JAX",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 11.2,
+      "cohort": "team",
+      "mae": 11.2,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 11.2,
+      "value": "KC",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -13.600000000000001,
+      "cohort": "team",
+      "mae": 13.600000000000001,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 13.600000000000001,
+      "value": "LAC",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.5,
+      "cohort": "team",
+      "mae": 2.5,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 2.5,
+      "value": "MIN",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -11.100000000000001,
+      "cohort": "team",
+      "mae": 11.100000000000001,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 11.100000000000001,
+      "value": "NO",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -14.399999999999999,
+      "cohort": "team",
+      "mae": 14.399999999999999,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 14.399999999999999,
+      "value": "NYG",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.5999999999999996,
+      "cohort": "team",
+      "mae": 2.5999999999999996,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 2.5999999999999996,
+      "value": "NYJ",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 17.0,
+      "cohort": "team",
+      "mae": 17.0,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 17.0,
+      "value": "PHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -28.1,
+      "cohort": "team",
+      "mae": 28.1,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 28.1,
+      "value": "PIT",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 15.4,
+      "cohort": "team",
+      "mae": 15.4,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 15.4,
+      "value": "SF",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -27.4,
+      "cohort": "team",
+      "mae": 27.4,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 27.4,
+      "value": "TB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -14.299999999999997,
+      "cohort": "team",
+      "mae": 14.299999999999997,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 14.299999999999997,
+      "value": "WAS",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.0400000000000003,
+      "cohort": "team",
+      "mae": 6.08,
+      "market": "receiving_yards",
+      "n": 5,
+      "rmse": 6.833739825307955,
+      "value": "ARI",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": -10.416666666666666,
+      "cohort": "team",
+      "mae": 22.049999999999997,
+      "market": "receiving_yards",
+      "n": 6,
+      "rmse": 25.49486876477958,
+      "value": "BAL",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -13.11111111111111,
+      "cohort": "team",
+      "mae": 23.46666666666667,
+      "market": "receiving_yards",
+      "n": 9,
+      "rmse": 29.378034122263674,
+      "value": "BUF",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -1.599999999999999,
+      "cohort": "team",
+      "mae": 8.488888888888889,
+      "market": "receiving_yards",
+      "n": 9,
+      "rmse": 12.779149684805585,
+      "value": "CAR",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 9.512500000000001,
+      "cohort": "team",
+      "mae": 20.2375,
+      "market": "receiving_yards",
+      "n": 8,
+      "rmse": 25.28020470644967,
+      "value": "CHI",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": -0.6999999999999993,
+      "cohort": "team",
+      "mae": 36.9,
+      "market": "receiving_yards",
+      "n": 6,
+      "rmse": 43.54369453013069,
+      "value": "CIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.4875000000000007,
+      "cohort": "team",
+      "mae": 20.087500000000002,
+      "market": "receiving_yards",
+      "n": 8,
+      "rmse": 26.312378265751654,
+      "value": "DEN",
+      "zero_outcomes": 3
+    },
+    {
+      "bias": -1.7600000000000002,
+      "cohort": "team",
+      "mae": 21.56,
+      "market": "receiving_yards",
+      "n": 5,
+      "rmse": 25.97375598560978,
+      "value": "DET",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -14.871428571428572,
+      "cohort": "team",
+      "mae": 20.385714285714283,
+      "market": "receiving_yards",
+      "n": 7,
+      "rmse": 26.781790188751117,
+      "value": "JAX",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -6.375000000000001,
+      "cohort": "team",
+      "mae": 12.900000000000002,
+      "market": "receiving_yards",
+      "n": 8,
+      "rmse": 15.137040661899539,
+      "value": "KC",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": 9.0125,
+      "cohort": "team",
+      "mae": 10.5125,
+      "market": "receiving_yards",
+      "n": 8,
+      "rmse": 12.748872499166348,
+      "value": "LAC",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -9.319999999999999,
+      "cohort": "team",
+      "mae": 21.72,
+      "market": "receiving_yards",
+      "n": 5,
+      "rmse": 31.27791553156955,
+      "value": "LV",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 11.799999999999999,
+      "cohort": "team",
+      "mae": 12.599999999999998,
+      "market": "receiving_yards",
+      "n": 7,
+      "rmse": 15.276592739033326,
+      "value": "MIA",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": -5.4,
+      "cohort": "team",
+      "mae": 7.800000000000001,
+      "market": "receiving_yards",
+      "n": 8,
+      "rmse": 9.376566535784836,
+      "value": "MIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.16249999999999876,
+      "cohort": "team",
+      "mae": 21.6375,
+      "market": "receiving_yards",
+      "n": 8,
+      "rmse": 25.35130667243801,
+      "value": "NO",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": 16.580000000000002,
+      "cohort": "team",
+      "mae": 16.580000000000002,
+      "market": "receiving_yards",
+      "n": 5,
+      "rmse": 19.626461729002504,
+      "value": "NYG",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 8.666666666666666,
+      "cohort": "team",
+      "mae": 11.6,
+      "market": "receiving_yards",
+      "n": 6,
+      "rmse": 14.066153229176294,
+      "value": "NYJ",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 9.980000000000002,
+      "cohort": "team",
+      "mae": 22.34,
+      "market": "receiving_yards",
+      "n": 5,
+      "rmse": 27.04008136082434,
+      "value": "PHI",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 6.633333333333333,
+      "cohort": "team",
+      "mae": 15.366666666666665,
+      "market": "receiving_yards",
+      "n": 6,
+      "rmse": 21.73913521739078,
+      "value": "PIT",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 7.742857142857141,
+      "cohort": "team",
+      "mae": 21.74285714285714,
+      "market": "receiving_yards",
+      "n": 7,
+      "rmse": 25.861278280195553,
+      "value": "SF",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 6.540000000000001,
+      "cohort": "team",
+      "mae": 25.740000000000002,
+      "market": "receiving_yards",
+      "n": 5,
+      "rmse": 27.672694122546147,
+      "value": "TB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -6.028571428571427,
+      "cohort": "team",
+      "mae": 25.22857142857143,
+      "market": "receiving_yards",
+      "n": 7,
+      "rmse": 34.704384243410594,
+      "value": "WAS",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": -0.1,
+      "cohort": "team",
+      "mae": 1.3800000000000001,
+      "market": "receptions",
+      "n": 5,
+      "rmse": 1.8105247858010671,
+      "value": "ARI",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": -0.9,
+      "cohort": "team",
+      "mae": 1.5999999999999999,
+      "market": "receptions",
+      "n": 6,
+      "rmse": 1.9612920911140865,
+      "value": "BAL",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.1555555555555557,
+      "cohort": "team",
+      "mae": 1.5333333333333334,
+      "market": "receptions",
+      "n": 9,
+      "rmse": 2.332857094256359,
+      "value": "BUF",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.022222222222222268,
+      "cohort": "team",
+      "mae": 1.3111111111111111,
+      "market": "receptions",
+      "n": 9,
+      "rmse": 1.7365355036841477,
+      "value": "CAR",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.8374999999999999,
+      "cohort": "team",
+      "mae": 1.1375,
+      "market": "receptions",
+      "n": 8,
+      "rmse": 1.341174858100166,
+      "value": "CHI",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": -0.06666666666666672,
+      "cohort": "team",
+      "mae": 2.0666666666666664,
+      "market": "receptions",
+      "n": 6,
+      "rmse": 2.209072203437452,
+      "value": "CIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.32499999999999996,
+      "cohort": "team",
+      "mae": 1.6,
+      "market": "receptions",
+      "n": 8,
+      "rmse": 1.949358868961793,
+      "value": "DEN",
+      "zero_outcomes": 3
+    },
+    {
+      "bias": 0.21666666666666665,
+      "cohort": "team",
+      "mae": 0.5499999999999999,
+      "market": "receptions",
+      "n": 6,
+      "rmse": 0.6311365409587163,
+      "value": "DET",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -1.2857142857142858,
+      "cohort": "team",
+      "mae": 1.2857142857142858,
+      "market": "receptions",
+      "n": 7,
+      "rmse": 1.927248223318863,
+      "value": "JAX",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.36249999999999993,
+      "cohort": "team",
+      "mae": 1.1875,
+      "market": "receptions",
+      "n": 8,
+      "rmse": 1.2781823031164217,
+      "value": "KC",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": 0.41250000000000003,
+      "cohort": "team",
+      "mae": 0.9624999999999999,
+      "market": "receptions",
+      "n": 8,
+      "rmse": 1.0541584321154007,
+      "value": "LAC",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.6,
+      "cohort": "team",
+      "mae": 1.08,
+      "market": "receptions",
+      "n": 5,
+      "rmse": 1.1983321743156194,
+      "value": "LV",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.7000000000000001,
+      "cohort": "team",
+      "mae": 0.9571428571428571,
+      "market": "receptions",
+      "n": 7,
+      "rmse": 1.129475225808112,
+      "value": "MIA",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": -0.6000000000000001,
+      "cohort": "team",
+      "mae": 0.8250000000000002,
+      "market": "receptions",
+      "n": 8,
+      "rmse": 0.9924716620639605,
+      "value": "MIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.1250000000000001,
+      "cohort": "team",
+      "mae": 2.225,
+      "market": "receptions",
+      "n": 8,
+      "rmse": 2.566125484071268,
+      "value": "NO",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": 1.36,
+      "cohort": "team",
+      "mae": 1.6,
+      "market": "receptions",
+      "n": 5,
+      "rmse": 1.986957473123167,
+      "value": "NYG",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.6499999999999999,
+      "cohort": "team",
+      "mae": 1.0166666666666666,
+      "market": "receptions",
+      "n": 6,
+      "rmse": 1.1796892246124258,
+      "value": "NYJ",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.4,
+      "cohort": "team",
+      "mae": 2.2,
+      "market": "receptions",
+      "n": 5,
+      "rmse": 2.4673872821265816,
+      "value": "PHI",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.7333333333333334,
+      "cohort": "team",
+      "mae": 1.8333333333333333,
+      "market": "receptions",
+      "n": 6,
+      "rmse": 1.9765289440498124,
+      "value": "PIT",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.8857142857142858,
+      "cohort": "team",
+      "mae": 1.4285714285714286,
+      "market": "receptions",
+      "n": 7,
+      "rmse": 1.6792855623746668,
+      "value": "SF",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.019999999999999928,
+      "cohort": "team",
+      "mae": 1.3,
+      "market": "receptions",
+      "n": 5,
+      "rmse": 1.6941074346097416,
+      "value": "TB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.0571428571428572,
+      "cohort": "team",
+      "mae": 1.6285714285714286,
+      "market": "receptions",
+      "n": 7,
+      "rmse": 2.4089120247234317,
+      "value": "WAS",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": 1.1999999999999997,
+      "cohort": "team",
+      "mae": 1.9,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 2.2472205054244228,
+      "value": "ARI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.19999999999999973,
+      "cohort": "team",
+      "mae": 1.1,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 1.118033988749895,
+      "value": "BAL",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6666666666666665,
+      "cohort": "team",
+      "mae": 2.5333333333333337,
+      "market": "rushing_attempts",
+      "n": 3,
+      "rmse": 2.6229754097208007,
+      "value": "BUF",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -6.699999999999999,
+      "cohort": "team",
+      "mae": 6.699999999999999,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 7.424957912338628,
+      "value": "CAR",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 4.449999999999999,
+      "cohort": "team",
+      "mae": 4.449999999999999,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 4.622228899567826,
+      "value": "CHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.3,
+      "cohort": "team",
+      "mae": 2.3,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 3.1827660925679098,
+      "value": "CIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.3499999999999996,
+      "cohort": "team",
+      "mae": 10.25,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 10.51594028130628,
+      "value": "DEN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.4666666666666668,
+      "cohort": "team",
+      "mae": 3.266666666666666,
+      "market": "rushing_attempts",
+      "n": 3,
+      "rmse": 3.550586805961328,
+      "value": "DET",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 3.1,
+      "cohort": "team",
+      "mae": 3.1,
+      "market": "rushing_attempts",
+      "n": 3,
+      "rmse": 3.399509768579386,
+      "value": "JAX",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -14.3,
+      "cohort": "team",
+      "mae": 14.3,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 14.3,
+      "value": "KC",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.8333333333333333,
+      "cohort": "team",
+      "mae": 1.8333333333333333,
+      "market": "rushing_attempts",
+      "n": 3,
+      "rmse": 3.1182259913824937,
+      "value": "LAC",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -0.15000000000000036,
+      "cohort": "team",
+      "mae": 1.8499999999999996,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 1.856071119327058,
+      "value": "LV",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 1.4499999999999997,
+      "cohort": "team",
+      "mae": 2.15,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 2.593260495977988,
+      "value": "MIA",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.033333333333333805,
+      "cohort": "team",
+      "mae": 1.1666666666666667,
+      "market": "rushing_attempts",
+      "n": 3,
+      "rmse": 1.2288205727444506,
+      "value": "MIN",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 1.1500000000000004,
+      "cohort": "team",
+      "mae": 4.85,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 4.984475900232641,
+      "value": "NO",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 7.300000000000001,
+      "cohort": "team",
+      "mae": 7.300000000000001,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 7.300000000000001,
+      "value": "NYG",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -5.6,
+      "cohort": "team",
+      "mae": 5.6,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 5.688585061331157,
+      "value": "NYJ",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -4.9,
+      "cohort": "team",
+      "mae": 4.9,
+      "market": "rushing_attempts",
+      "n": 1,
+      "rmse": 4.9,
+      "value": "PHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.95,
+      "cohort": "team",
+      "mae": 3.95,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 3.988107320521854,
+      "value": "PIT",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.6500000000000004,
+      "cohort": "team",
+      "mae": 2.6500000000000004,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 2.9740544715926105,
+      "value": "SF",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 3.799999999999999,
+      "cohort": "team",
+      "mae": 3.799999999999999,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 4.4944410108488455,
+      "value": "TB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 5.1499999999999995,
+      "cohort": "team",
+      "mae": 5.1499999999999995,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 6.5517173321198765,
+      "value": "WAS",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 2.8000000000000007,
+      "cohort": "team",
+      "mae": 14.3,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 14.571547618561318,
+      "value": "ARI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -41.349999999999994,
+      "cohort": "team",
+      "mae": 41.349999999999994,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 41.657232265238164,
+      "value": "BAL",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 8.066666666666665,
+      "cohort": "team",
+      "mae": 8.533333333333333,
+      "market": "rushing_yards",
+      "n": 3,
+      "rmse": 10.748953437428224,
+      "value": "BUF",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -36.95,
+      "cohort": "team",
+      "mae": 36.95,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 40.01156082934031,
+      "value": "CAR",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 29.15,
+      "cohort": "team",
+      "mae": 29.15,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 33.66964508277449,
+      "value": "CHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 21.3,
+      "cohort": "team",
+      "mae": 21.7,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 30.406907110063003,
+      "value": "CIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -9.95,
+      "cohort": "team",
+      "mae": 49.45,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 50.44110427022787,
+      "value": "DEN",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 8.033333333333333,
+      "cohort": "team",
+      "mae": 12.033333333333333,
+      "market": "rushing_yards",
+      "n": 3,
+      "rmse": 14.551174064887915,
+      "value": "DET",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 12.733333333333334,
+      "cohort": "team",
+      "mae": 12.733333333333334,
+      "market": "rushing_yards",
+      "n": 3,
+      "rmse": 17.13106340345903,
+      "value": "JAX",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -64.8,
+      "cohort": "team",
+      "mae": 64.8,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 64.8,
+      "value": "KC",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.5,
+      "cohort": "team",
+      "mae": 19.900000000000002,
+      "market": "rushing_yards",
+      "n": 3,
+      "rmse": 22.97077853854037,
+      "value": "LAC",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -27.5,
+      "cohort": "team",
+      "mae": 27.5,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 34.78419181179864,
+      "value": "LV",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -6.150000000000001,
+      "cohort": "team",
+      "mae": 7.050000000000002,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 9.355479677707606,
+      "value": "MIA",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 4.033333333333332,
+      "cohort": "team",
+      "mae": 4.033333333333332,
+      "market": "rushing_yards",
+      "n": 3,
+      "rmse": 4.986314604327864,
+      "value": "MIN",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -5.100000000000001,
+      "cohort": "team",
+      "mae": 31.1,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 31.515393064342387,
+      "value": "NO",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 24.8,
+      "cohort": "team",
+      "mae": 24.8,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 24.8,
+      "value": "NYG",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -26.0,
+      "cohort": "team",
+      "mae": 26.0,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 26.554848898082625,
+      "value": "NYJ",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -25.9,
+      "cohort": "team",
+      "mae": 25.9,
+      "market": "rushing_yards",
+      "n": 1,
+      "rmse": 25.9,
+      "value": "PHI",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 28.35,
+      "cohort": "team",
+      "mae": 28.35,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 28.492893850923604,
+      "value": "PIT",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 24.0,
+      "cohort": "team",
+      "mae": 24.0,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 27.536339626028727,
+      "value": "SF",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 24.55,
+      "cohort": "team",
+      "mae": 24.55,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 24.77750996367472,
+      "value": "TB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 14.55,
+      "cohort": "team",
+      "mae": 24.05,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 28.108806449225124,
+      "value": "WAS",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": -2.0631578947368423,
+      "cohort": "position",
+      "mae": 3.8736842105263154,
+      "market": "completions",
+      "n": 19,
+      "rmse": 4.59782557302906,
+      "value": "QB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.4842105263157896,
+      "cohort": "position",
+      "mae": 7.2105263157894735,
+      "market": "passing_attempts",
+      "n": 19,
+      "rmse": 8.411458350306882,
+      "value": "QB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -14.768421052631581,
+      "cohort": "position",
+      "mae": 34.768421052631574,
+      "market": "passing_yards",
+      "n": 19,
+      "rmse": 42.71930415360743,
+      "value": "QB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.11578947368421054,
+      "cohort": "position",
+      "mae": 2.073684210526316,
+      "market": "qb_rushing_attempts",
+      "n": 19,
+      "rmse": 2.627185806744147,
+      "value": "QB",
+      "zero_outcomes": 3
+    },
+    {
+      "bias": 0.3210526315789474,
+      "cohort": "position",
+      "mae": 12.963157894736842,
+      "market": "qb_rushing_yards",
+      "n": 19,
+      "rmse": 14.946483480105032,
+      "value": "QB",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": -0.2622222222222227,
+      "cohort": "position",
+      "mae": 12.151111111111113,
+      "market": "receiving_yards",
+      "n": 45,
+      "rmse": 18.281551113379606,
+      "value": "RB",
+      "zero_outcomes": 9
+    },
+    {
+      "bias": -2.8499999999999996,
+      "cohort": "position",
+      "mae": 15.983333333333333,
+      "market": "receiving_yards",
+      "n": 30,
+      "rmse": 20.13584697332927,
+      "value": "TE",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 2.0876712328767133,
+      "cohort": "position",
+      "mae": 22.630136986301366,
+      "market": "receiving_yards",
+      "n": 73,
+      "rmse": 28.341962693417482,
+      "value": "WR",
+      "zero_outcomes": 14
+    },
+    {
+      "bias": -0.047826086956521734,
+      "cohort": "position",
+      "mae": 1.1695652173913043,
+      "market": "receptions",
+      "n": 46,
+      "rmse": 1.5545165612274559,
+      "value": "RB",
+      "zero_outcomes": 10
+    },
+    {
+      "bias": -0.07333333333333329,
+      "cohort": "position",
+      "mae": 1.5266666666666668,
+      "market": "receptions",
+      "n": 30,
+      "rmse": 1.875277757204694,
+      "value": "TE",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.17534246575342466,
+      "cohort": "position",
+      "mae": 1.4630136986301367,
+      "market": "receptions",
+      "n": 73,
+      "rmse": 1.8752168824337048,
+      "value": "WR",
+      "zero_outcomes": 14
+    },
+    {
+      "bias": 0.6217391304347827,
+      "cohort": "position",
+      "mae": 3.817391304347826,
+      "market": "rushing_attempts",
+      "n": 46,
+      "rmse": 4.947858561825114,
+      "value": "RB",
+      "zero_outcomes": 5
+    },
+    {
+      "bias": 0.12173913043478325,
+      "cohort": "position",
+      "mae": 23.004347826086956,
+      "market": "rushing_yards",
+      "n": 46,
+      "rmse": 28.4554801018378,
+      "value": "RB",
+      "zero_outcomes": 6
+    },
+    {
+      "bias": 3.0,
+      "cohort": "workload_band",
+      "mae": 3.0,
+      "market": "completions",
+      "n": 1,
+      "rmse": 3.0,
+      "value": "developing_history",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -2.3444444444444446,
+      "cohort": "workload_band",
+      "mae": 3.922222222222222,
+      "market": "completions",
+      "n": 18,
+      "rmse": 4.670593585877971,
+      "value": "established_history",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.6999999999999993,
+      "cohort": "workload_band",
+      "mae": 0.6999999999999993,
+      "market": "passing_attempts",
+      "n": 1,
+      "rmse": 0.6999999999999993,
+      "value": "developing_history",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.716666666666667,
+      "cohort": "workload_band",
+      "mae": 7.572222222222223,
+      "market": "passing_attempts",
+      "n": 18,
+      "rmse": 8.64037679219553,
+      "value": "established_history",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -7.900000000000006,
+      "cohort": "workload_band",
+      "mae": 7.900000000000006,
+      "market": "passing_yards",
+      "n": 1,
+      "rmse": 7.900000000000006,
+      "value": "developing_history",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -15.150000000000002,
+      "cohort": "workload_band",
+      "mae": 36.261111111111106,
+      "market": "passing_yards",
+      "n": 18,
+      "rmse": 43.850395918648466,
+      "value": "established_history",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -1.2000000000000002,
+      "cohort": "workload_band",
+      "mae": 1.2000000000000002,
+      "market": "qb_rushing_attempts",
+      "n": 1,
+      "rmse": 1.2000000000000002,
+      "value": "developing_history",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.05555555555555555,
+      "cohort": "workload_band",
+      "mae": 2.1222222222222222,
+      "market": "qb_rushing_attempts",
+      "n": 18,
+      "rmse": 2.684316590038432,
+      "value": "established_history",
+      "zero_outcomes": 3
+    },
+    {
+      "bias": 17.0,
+      "cohort": "workload_band",
+      "mae": 17.0,
+      "market": "qb_rushing_yards",
+      "n": 1,
+      "rmse": 17.0,
+      "value": "developing_history",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.6055555555555556,
+      "cohort": "workload_band",
+      "mae": 12.738888888888889,
+      "market": "qb_rushing_yards",
+      "n": 18,
+      "rmse": 14.82406077219659,
+      "value": "established_history",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": 5.333333333333333,
+      "cohort": "workload_band",
+      "mae": 19.633333333333336,
+      "market": "receiving_yards",
+      "n": 6,
+      "rmse": 23.167793737571706,
+      "value": "developing_history",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": 0.15248226950354618,
+      "cohort": "workload_band",
+      "mae": 18.14822695035461,
+      "market": "receiving_yards",
+      "n": 141,
+      "rmse": 24.20636602277113,
+      "value": "established_history",
+      "zero_outcomes": 22
+    },
+    {
+      "bias": 1.5999999999999996,
+      "cohort": "workload_band",
+      "mae": 1.5999999999999996,
+      "market": "receiving_yards",
+      "n": 1,
+      "rmse": 1.5999999999999996,
+      "value": "limited_history",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 0.41428571428571426,
+      "cohort": "workload_band",
+      "mae": 1.042857142857143,
+      "market": "receptions",
+      "n": 7,
+      "rmse": 1.1470458952083329,
+      "value": "developing_history",
+      "zero_outcomes": 3
+    },
+    {
+      "bias": 0.04184397163120568,
+      "cohort": "workload_band",
+      "mae": 1.4092198581560282,
+      "market": "receptions",
+      "n": 141,
+      "rmse": 1.8140312069692066,
+      "value": "established_history",
+      "zero_outcomes": 22
+    },
+    {
+      "bias": -0.4,
+      "cohort": "workload_band",
+      "mae": 0.4,
+      "market": "receptions",
+      "n": 1,
+      "rmse": 0.4,
+      "value": "limited_history",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -5.6499999999999995,
+      "cohort": "workload_band",
+      "mae": 6.95,
+      "market": "rushing_attempts",
+      "n": 2,
+      "rmse": 8.95684096096386,
+      "value": "developing_history",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 0.9068181818181816,
+      "cohort": "workload_band",
+      "mae": 3.675,
+      "market": "rushing_attempts",
+      "n": 44,
+      "rmse": 4.684815898197067,
+      "value": "established_history",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": -26.45,
+      "cohort": "workload_band",
+      "mae": 32.95,
+      "market": "rushing_yards",
+      "n": 2,
+      "rmse": 42.252869725025775,
+      "value": "developing_history",
+      "zero_outcomes": 1
+    },
+    {
+      "bias": 1.3295454545454546,
+      "cohort": "workload_band",
+      "mae": 22.55227272727273,
+      "market": "rushing_yards",
+      "n": 44,
+      "rmse": 27.66530892980988,
+      "value": "established_history",
+      "zero_outcomes": 5
+    }
+  ],
+  "completed_at": "2026-12-08T22:47:49.199689+00:00",
+  "cycle_id": "settle-f0b6327ce96f3d7b-a61115247df295c8",
+  "metrics": [
+    {
+      "bias": -2.0631578947368423,
+      "group": "market",
+      "mae": 3.8736842105263154,
+      "n": 19,
+      "rmse": 4.59782557302906,
+      "value": "completions",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.4842105263157896,
+      "group": "market",
+      "mae": 7.2105263157894735,
+      "n": 19,
+      "rmse": 8.411458350306882,
+      "value": "passing_attempts",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -14.768421052631581,
+      "group": "market",
+      "mae": 34.768421052631574,
+      "n": 19,
+      "rmse": 42.71930415360743,
+      "value": "passing_yards",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.11578947368421054,
+      "group": "market",
+      "mae": 2.073684210526316,
+      "n": 19,
+      "rmse": 2.627185806744147,
+      "value": "qb_rushing_attempts",
+      "zero_outcomes": 3
+    },
+    {
+      "bias": 0.3210526315789474,
+      "group": "market",
+      "mae": 12.963157894736842,
+      "n": 19,
+      "rmse": 14.946483480105032,
+      "value": "qb_rushing_yards",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": 0.3722972972972976,
+      "group": "market",
+      "mae": 18.096621621621622,
+      "n": 148,
+      "rmse": 24.083431839943184,
+      "value": "receiving_yards",
+      "zero_outcomes": 24
+    },
+    {
+      "bias": 0.056375838926174475,
+      "group": "market",
+      "mae": 1.385234899328859,
+      "n": 149,
+      "rmse": 1.782389618371318,
+      "value": "receptions",
+      "zero_outcomes": 25
+    },
+    {
+      "bias": 0.6217391304347827,
+      "group": "market",
+      "mae": 3.817391304347826,
+      "n": 46,
+      "rmse": 4.947858561825114,
+      "value": "rushing_attempts",
+      "zero_outcomes": 5
+    },
+    {
+      "bias": 0.12173913043478325,
+      "group": "market",
+      "mae": 23.004347826086956,
+      "n": 46,
+      "rmse": 28.4554801018378,
+      "value": "rushing_yards",
+      "zero_outcomes": 6
+    },
+    {
+      "bias": 0.9071428571428574,
+      "group": "team",
+      "mae": 4.978571428571429,
+      "n": 14,
+      "rmse": 6.99310885290451,
+      "value": "ARI",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": -10.776190476190475,
+      "group": "team",
+      "mae": 14.652380952380955,
+      "n": 21,
+      "rmse": 23.65090353655095,
+      "value": "BAL",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -5.703448275862069,
+      "group": "team",
+      "mae": 13.248275862068969,
+      "n": 29,
+      "rmse": 22.131269811022502,
+      "value": "BUF",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": -4.677777777777777,
+      "group": "team",
+      "mae": 8.344444444444445,
+      "n": 27,
+      "rmse": 15.12798486005079,
+      "value": "CAR",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": 9.223999999999998,
+      "group": "team",
+      "mae": 12.752,
+      "n": 25,
+      "rmse": 20.671255404546674,
+      "value": "CHI",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": 2.16190476190476,
+      "group": "team",
+      "mae": 14.295238095238094,
+      "n": 21,
+      "rmse": 25.259981525461708,
+      "value": "CIN",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -0.8039999999999992,
+      "group": "team",
+      "mae": 13.043999999999999,
+      "n": 25,
+      "rmse": 21.231570832135805,
+      "value": "DEN",
+      "zero_outcomes": 7
+    },
+    {
+      "bias": -0.5090909090909089,
+      "group": "team",
+      "mae": 9.045454545454545,
+      "n": 22,
+      "rmse": 14.538288007252373,
+      "value": "DET",
+      "zero_outcomes": 3
+    },
+    {
+      "bias": -6.267999999999998,
+      "group": "team",
+      "mae": 12.148000000000001,
+      "n": 25,
+      "rmse": 21.938067371580384,
+      "value": "JAX",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": -8.152173913043475,
+      "group": "team",
+      "mae": 11.926086956521738,
+      "n": 23,
+      "rmse": 21.09670281264864,
+      "value": "KC",
+      "zero_outcomes": 6
+    },
+    {
+      "bias": 5.118518518518517,
+      "group": "team",
+      "mae": 9.644444444444446,
+      "n": 27,
+      "rmse": 18.012485381801966,
+      "value": "LAC",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": -7.064285714285714,
+      "group": "team",
+      "mae": 12.33571428571428,
+      "n": 14,
+      "rmse": 22.87464285435481,
+      "value": "LV",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": 4.338888888888889,
+      "group": "team",
+      "mae": 6.294444444444445,
+      "n": 18,
+      "rmse": 10.08588122079573,
+      "value": "MIA",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": -1.2666666666666666,
+      "group": "team",
+      "mae": 3.9925925925925934,
+      "n": 27,
+      "rmse": 5.8917393520583206,
+      "value": "MIN",
+      "zero_outcomes": 3
+    },
+    {
+      "bias": -2.2879999999999994,
+      "group": "team",
+      "mae": 12.6,
+      "n": 25,
+      "rmse": 17.98806270836301,
+      "value": "NO",
+      "zero_outcomes": 8
+    },
+    {
+      "bias": 6.158823529411765,
+      "group": "team",
+      "mae": 9.711764705882352,
+      "n": 17,
+      "rmse": 13.4918057920136,
+      "value": "NYG",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": 1.5190476190476194,
+      "group": "team",
+      "mae": 8.480952380952381,
+      "n": 21,
+      "rmse": 12.783415595439049,
+      "value": "NYJ",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 2.2176470588235295,
+      "group": "team",
+      "mae": 10.782352941176471,
+      "n": 17,
+      "rmse": 16.70405023093642,
+      "value": "PHI",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": 1.2666666666666675,
+      "group": "team",
+      "mae": 11.485714285714284,
+      "n": 21,
+      "rmse": 16.80269252799908,
+      "value": "PIT",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": 4.699999999999999,
+      "group": "team",
+      "mae": 11.482608695652173,
+      "n": 23,
+      "rmse": 17.642919506012948,
+      "value": "SF",
+      "zero_outcomes": 4
+    },
+    {
+      "bias": 3.252631578947368,
+      "group": "team",
+      "mae": 12.842105263157894,
+      "n": 19,
+      "rmse": 17.8706757743399,
+      "value": "TB",
+      "zero_outcomes": 0
+    },
+    {
+      "bias": -3.321739130434783,
+      "group": "team",
+      "mae": 13.973913043478262,
+      "n": 23,
+      "rmse": 23.8019728813281,
+      "value": "WAS",
+      "zero_outcomes": 6
+    },
+    {
+      "bias": -4.022105263157894,
+      "group": "position",
+      "mae": 12.177894736842106,
+      "n": 95,
+      "rmse": 20.722601442056344,
+      "value": "QB",
+      "zero_outcomes": 7
+    },
+    {
+      "bias": 0.1103825136612022,
+      "group": "position",
+      "mae": 10.024043715846993,
+      "n": 183,
+      "rmse": 17.102046661145557,
+      "value": "RB",
+      "zero_outcomes": 30
+    },
+    {
+      "bias": -1.461666666666667,
+      "group": "position",
+      "mae": 8.755,
+      "n": 60,
+      "rmse": 14.29980769101459,
+      "value": "TE",
+      "zero_outcomes": 2
+    },
+    {
+      "bias": 1.131506849315069,
+      "group": "position",
+      "mae": 12.046575342465752,
+      "n": 146,
+      "rmse": 20.084612115637594,
+      "value": "WR",
+      "zero_outcomes": 28
+    }
+  ],
+  "mode": "operational",
+  "next_slate": {
+    "status": "routine_refresh_pending"
+  },
+  "roof_challenger": {
+    "path": null,
+    "selection_promotion": false,
+    "status": "no_predecision_roof_capture"
+  },
+  "sources_sha256": "541d92ef3660afe5531e0d43d9e9f19a320a150ed22cc5ee4710a18a351795b3",
+  "status": "completed_with_missing",
+  "status_counts": {
+    "missing_box_confirmed_participation": 14,
+    "missing_player_observation": 26,
+    "no_offensive_snaps_not_proof_of_inactive_or_void": 44,
+    "scored": 484
+  }
+}

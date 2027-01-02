@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2027-01-01T18:01:47.985066+00:00",
+  "details": {
+    "id": "weekly-routine-50334110302-1-3189eab343b62999",
+    "kind": "roof_evaluations",
+    "manifest_sha256": "81e4705fc10636cc19b2859263af97bc27cff4cf9c75ded0589e7ae8dea28326"
+  },
+  "previous_sha256": "f629fb2e4b80f89abadffab9bcb69ace0ba2c551bb92255fd53512bc16d45023"
+}

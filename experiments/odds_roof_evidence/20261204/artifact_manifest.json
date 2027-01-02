@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "purpose": "Research evidence integrity; not serving admission or method promotion",
+  "files": {
+    "historical_roof_metadata.parquet": "ac583ca9ea0a187bab7e794ff5b3af84d5927460f231bfacc9d3b9674e432167",
+    "hosted_baseline_verification.json": "fe11b6ee880593cccd2eab895035da58499390ea7592af79fdcadc32a5b4f549",
+    "independent_roof_check.json": "77d9147349a32245c905683524555befae077ca06d25ec63668dba5dc46f5c3e",
+    "matched_rankings.json": "83395655743e708873617c229b8b522a70bbb0c5fb93f7edd5eff29671488a2c",
+    "official_api_evidence.json": "4f22860b88e39b35ebc128835f8329126431f189a9c09b12768970b22b5b0cef",
+    "pooled_predictions.parquet": "ed9ad0a533b493a9a6de812e2599f4ca8808264cf0f319403b1a03eb397bc8dc",
+    "pooled_provenance.json": "c5537e738fae952fce3b65a77b2af844d34a19fd4d3ef8deb68256d0135a55df",
+    "pooled_report.json": "a21c62cefe272250b1bdc2b712d842c5e045f46615124d27e9b208abda52e2f0",
+    "prospective_calibrators.joblib": "cc7127903e33a957ca286859d21a2230418d2da99e7efa2b9cc96285393c064a",
+    "prospective_calibrators.json": "6f9ce30994086f893141ba496729f924fcefc2a8a66265aebfa8d49389d66fec",
+    "prospective_runtime.json": "bb3ee81e4b84ceae40b914673cce5800bea5be9c3d8fd80842c45b9ebb801ab9",
+    "quota_postcheck.json": "aeacd9f997881f1d490c3693b37fd2805251b7a8a4ea2c043fa9430735e595dc",
+    "quota_read_only_evidence.json": "3f4714e0943a530a6fe1f30d43276d7433d315e803e3c5858451a0fd307492c5",
+    "ranking_uncertainty.json": "39844c565a92e98be627389d1f3e01ed3593503564bc84fac56e0623f87b227d",
+    "roof_source_access.json": "98e1704196ba2dff56fcfc53e525bfcd32a560d1b371f97c94cd2096418fa050",
+    "roof_source_audit.json": "cc214ccd89b9af1fdc9ceef8038c5fb617b23a1bd7ffa56ee958c68b18ac2ed2",
+    "source_receipts.json": "d1cd026f3d46f3ac59fc81b4c9e70be3a50ad8d4f935021970f7f859338a2f9d",
+    "validation.json": "c996c1b44b2a2f94c6ab0b92038138a468b828ffd2f0f6d38a5b9606e13fa292"
+  }
+}

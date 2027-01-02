@@ -1,0 +1,9 @@
+{
+  "files": {
+    "report.json": "33bd6f53582a65f266af6ecefa84728c9805f25b2b4cda084b6f756477d5ca75",
+    "scored.parquet": "f6dbcb2f9f0509198c4980bd4f92308fee5f754384ee455be3c1158b998674b9"
+  },
+  "id": "settle-052ddbcd2f93aa01-113f6d94e328261b",
+  "kind": "roof_pooling_evaluations",
+  "schema": 1
+}

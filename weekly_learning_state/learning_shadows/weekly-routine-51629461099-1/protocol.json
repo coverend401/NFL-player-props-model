@@ -1,0 +1,131 @@
+{
+  "champion_changed": false,
+  "code_sha256": "0062d61a96cea8cbfafd6d9c1754a707b6cec4fcef7a2688bcaa0e8d2b4f0dd5",
+  "details": [
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "completions",
+      "status": "shadow_only",
+      "training_rows": 113,
+      "training_weeks": 5
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "passing_attempts",
+      "status": "shadow_only",
+      "training_rows": 113,
+      "training_weeks": 5
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "passing_yards",
+      "status": "shadow_only",
+      "training_rows": 113,
+      "training_weeks": 5
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "qb_rushing_attempts",
+      "status": "shadow_only",
+      "training_rows": 113,
+      "training_weeks": 5
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "qb_rushing_yards",
+      "status": "shadow_only",
+      "training_rows": 113,
+      "training_weeks": 5
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "receiving_yards",
+      "status": "shadow_only",
+      "training_rows": 881,
+      "training_weeks": 5
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "receptions",
+      "status": "shadow_only",
+      "training_rows": 886,
+      "training_weeks": 5
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "rushing_attempts",
+      "status": "shadow_only",
+      "training_rows": 280,
+      "training_weeks": 5
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "rushing_yards",
+      "status": "shadow_only",
+      "training_rows": 280,
+      "training_weeks": 5
+    }
+  ],
+  "frozen_at": "2026-12-24T16:59:54.254054+00:00",
+  "parent_manifest_sha256": "356f5066983eabbda6676d63e0f87218ae74a02315c979494cb6db61e8054d2b",
+  "policy": {
+    "bias_prior_rows": 100,
+    "families": [
+      "shrunk_market_bias",
+      "role_residual_ridge"
+    ],
+    "minimum_training_rows": 100,
+    "minimum_training_weeks": 2,
+    "promotion": "Never automatic; requires >=8 prospectively frozen test weeks, paired uncertainty, multiplicity control, probability/selection validation and no important-market regression",
+    "ridge_alpha": 10,
+    "shadow_precision_decimals": 8,
+    "version": "prospective-corrections-v2-deterministic-evidence"
+  },
+  "release_id": "weekly-routine-51629461099-1",
+  "training_sha256": "9c942f49e91e3711c4ead070dcac24407348120f84756294b47c6a4ba9cad4f1"
+}

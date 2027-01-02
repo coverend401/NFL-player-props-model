@@ -1,0 +1,168 @@
+{
+  "conclusion": "Absence originates upstream, not the evaluation filter or local default. Actual all-closed versus upstream coding/default cannot be established from these sources. Weather missingness cannot confirm a roof state.",
+  "confirmed_recovered_roof_labels": 0,
+  "explicit_retractable_venue_ids": [
+    "ATL97",
+    "DAL00",
+    "HOU00",
+    "IND00",
+    "PHO00"
+  ],
+  "independent_source_check": "2024 PIT-IND verified ESPN event had no explicit roof/weather fields; PFR was proxy-blocked; official team RSS probes were proxy-blocked",
+  "missing_roof_values": 0,
+  "no_2026_outcomes_read": true,
+  "no_open_2024_2025_in_entire_upstream_schedule": true,
+  "old_parent_and_certified_source_match": true,
+  "publisher_release_workflow": "nflverse/nfldata .github/workflows/release_games.yml copies/upserts games.rds; no roof default in that release step",
+  "raw_labels_modified": false,
+  "retractable_open_games": 41,
+  "retractable_open_weather_rows": 0,
+  "roof_counts": [
+    {
+      "games": 39,
+      "roof": "closed",
+      "season": 2018
+    },
+    {
+      "games": 26,
+      "roof": "dome",
+      "season": 2018
+    },
+    {
+      "games": 4,
+      "roof": "open",
+      "season": 2018
+    },
+    {
+      "games": 198,
+      "roof": "outdoors",
+      "season": 2018
+    },
+    {
+      "games": 36,
+      "roof": "closed",
+      "season": 2019
+    },
+    {
+      "games": 25,
+      "roof": "dome",
+      "season": 2019
+    },
+    {
+      "games": 5,
+      "roof": "open",
+      "season": 2019
+    },
+    {
+      "games": 201,
+      "roof": "outdoors",
+      "season": 2019
+    },
+    {
+      "games": 43,
+      "roof": "closed",
+      "season": 2020
+    },
+    {
+      "games": 50,
+      "roof": "dome",
+      "season": 2020
+    },
+    {
+      "games": 176,
+      "roof": "outdoors",
+      "season": 2020
+    },
+    {
+      "games": 31,
+      "roof": "closed",
+      "season": 2021
+    },
+    {
+      "games": 52,
+      "roof": "dome",
+      "season": 2021
+    },
+    {
+      "games": 11,
+      "roof": "open",
+      "season": 2021
+    },
+    {
+      "games": 191,
+      "roof": "outdoors",
+      "season": 2021
+    },
+    {
+      "games": 33,
+      "roof": "closed",
+      "season": 2022
+    },
+    {
+      "games": 53,
+      "roof": "dome",
+      "season": 2022
+    },
+    {
+      "games": 10,
+      "roof": "open",
+      "season": 2022
+    },
+    {
+      "games": 188,
+      "roof": "outdoors",
+      "season": 2022
+    },
+    {
+      "games": 33,
+      "roof": "closed",
+      "season": 2023
+    },
+    {
+      "games": 53,
+      "roof": "dome",
+      "season": 2023
+    },
+    {
+      "games": 11,
+      "roof": "open",
+      "season": 2023
+    },
+    {
+      "games": 188,
+      "roof": "outdoors",
+      "season": 2023
+    },
+    {
+      "games": 45,
+      "roof": "closed",
+      "season": 2024
+    },
+    {
+      "games": 53,
+      "roof": "dome",
+      "season": 2024
+    },
+    {
+      "games": 187,
+      "roof": "outdoors",
+      "season": 2024
+    },
+    {
+      "games": 42,
+      "roof": "closed",
+      "season": 2025
+    },
+    {
+      "games": 50,
+      "roof": "dome",
+      "season": 2025
+    },
+    {
+      "games": 193,
+      "roof": "outdoors",
+      "season": 2025
+    }
+  ],
+  "source": "fresh NFLverse source metadata only; season 2018-2025"
+}

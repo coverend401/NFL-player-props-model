@@ -1,0 +1,101 @@
+{
+  "rankings": [
+    {
+      "engine": "top_picks",
+      "genuine_bookmaker_prices": false,
+      "hypothetical_hit_rate": 0.8186119873817035,
+      "joint_probability": null,
+      "method": "partial_roof",
+      "n": 634,
+      "ranking": "uncalibrated_same_pool",
+      "roi": null,
+      "weekly_sd": 0.12311225756695282,
+      "weekly_worst": 0.5
+    },
+    {
+      "engine": "top_picks",
+      "genuine_bookmaker_prices": false,
+      "hypothetical_hit_rate": 0.804416403785489,
+      "joint_probability": null,
+      "method": "partial_roof",
+      "n": 634,
+      "ranking": "calibrated_conservative",
+      "roi": null,
+      "weekly_sd": 0.11996932226260061,
+      "weekly_worst": 0.5
+    },
+    {
+      "engine": "top_two",
+      "genuine_bookmaker_prices": false,
+      "hypothetical_hit_rate": 0.8503937007874016,
+      "joint_probability": null,
+      "method": "partial_roof",
+      "n": 254,
+      "ranking": "uncalibrated_same_pool",
+      "roi": null,
+      "weekly_sd": 0.18579039717376886,
+      "weekly_worst": 0.5
+    },
+    {
+      "engine": "top_two",
+      "genuine_bookmaker_prices": false,
+      "hypothetical_hit_rate": 0.8464566929133859,
+      "joint_probability": null,
+      "method": "partial_roof",
+      "n": 254,
+      "ranking": "calibrated_conservative",
+      "roi": null,
+      "weekly_sd": 0.18408319073043705,
+      "weekly_worst": 0.5
+    },
+    {
+      "engine": "top_picks",
+      "genuine_bookmaker_prices": false,
+      "hypothetical_hit_rate": 0.8186119873817035,
+      "joint_probability": null,
+      "method": "pooled",
+      "n": 634,
+      "ranking": "uncalibrated_same_pool",
+      "roi": null,
+      "weekly_sd": 0.12311225756695282,
+      "weekly_worst": 0.5
+    },
+    {
+      "engine": "top_picks",
+      "genuine_bookmaker_prices": false,
+      "hypothetical_hit_rate": 0.807570977917981,
+      "joint_probability": null,
+      "method": "pooled",
+      "n": 634,
+      "ranking": "calibrated_conservative",
+      "roi": null,
+      "weekly_sd": 0.12069802493692099,
+      "weekly_worst": 0.5
+    },
+    {
+      "engine": "top_two",
+      "genuine_bookmaker_prices": false,
+      "hypothetical_hit_rate": 0.8503937007874016,
+      "joint_probability": null,
+      "method": "pooled",
+      "n": 254,
+      "ranking": "uncalibrated_same_pool",
+      "roi": null,
+      "weekly_sd": 0.18579039717376886,
+      "weekly_worst": 0.5
+    },
+    {
+      "engine": "top_two",
+      "genuine_bookmaker_prices": false,
+      "hypothetical_hit_rate": 0.8543307086614174,
+      "joint_probability": null,
+      "method": "pooled",
+      "n": 254,
+      "ranking": "calibrated_conservative",
+      "roi": null,
+      "weekly_sd": 0.19162945832648026,
+      "weekly_worst": 0.5
+    }
+  ],
+  "scope": "conditional same candidate pool/count; hypothetical thresholds; no pricing or accumulator return claim"
+}

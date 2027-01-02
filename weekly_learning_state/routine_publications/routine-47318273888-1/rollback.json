@@ -1,0 +1,62 @@
+{
+  "active": {
+    "certificate_sha256": "04af2be0c3345f8dfb2f356ea0726741a694d3eb1a7fa21d5a4dbf49e4984ec7",
+    "profile": "research_runtime_profiles/routine-weekly-week13-restore-20261203",
+    "release_id": "weekly-week13-restore-20261203"
+  },
+  "catalog": {
+    "releases": {
+      "research_runtime_profiles/routine-weekly-routine-initial-20261127": {
+        "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+        "certificate_sha256": "9dd9404d7fb7eb8decdbf7cd606adb7d77c4ab15b05396806540dbbbcd83dd44",
+        "code_revision": "3f9e96a7480bf1a572ac814a72b361c6b536ac27",
+        "manifest_sha256": "31e61ccb5ad2f71cb575eca27cca1213e20fd9e3b40e8b4c4693706a2ec828a0",
+        "path": "research_inference_releases/weekly-routine-initial-20261127",
+        "profile": "research_runtime_profiles/routine-weekly-routine-initial-20261127",
+        "published_at": "2026-11-27T16:44:40.911467+00:00",
+        "release_id": "weekly-routine-initial-20261127",
+        "storage": {
+          "mode": "forecast_only",
+          "reason": "Private quoted-selection storage is not configured",
+          "verified": false
+        }
+      },
+      "research_runtime_profiles/routine-weekly-week13-restore-20261203": {
+        "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+        "certificate_sha256": "04af2be0c3345f8dfb2f356ea0726741a694d3eb1a7fa21d5a4dbf49e4984ec7",
+        "code_revision": "7fa26f65091e8c4512c436bb68a6d7914897dcbd",
+        "manifest_sha256": "3b062527133c59777136eb3563b4202486d3d3979804363074fa61912f0015ad",
+        "path": "research_inference_releases/weekly-week13-restore-20261203",
+        "profile": "research_runtime_profiles/routine-weekly-week13-restore-20261203",
+        "published_at": "2026-12-03T11:50:49.219123+00:00",
+        "release_id": "weekly-week13-restore-20261203",
+        "storage": {
+          "mode": "forecast_only",
+          "reason": "Private quoted-selection storage is not configured",
+          "verified": false
+        }
+      }
+    },
+    "schema": 1
+  },
+  "operational": {
+    "checks": {
+      "complete_rows": 649,
+      "eligibility_counts": {
+        "eligible": 392,
+        "ineligible": 62,
+        "unresolved": 130
+      },
+      "exact_replay": true,
+      "fixtures": 14,
+      "forecast_rows": 735,
+      "models_verified": 9,
+      "top_picks": 24,
+      "top_two_rows": 24
+    },
+    "manifest_sha256": "3b062527133c59777136eb3563b4202486d3d3979804363074fa61912f0015ad",
+    "path": "research_inference_releases/weekly-week13-restore-20261203",
+    "release_id": "weekly-week13-restore-20261203",
+    "selected_at": "2026-12-03T11:50:49.219123+00:00"
+  }
+}

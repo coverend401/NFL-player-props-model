@@ -1,0 +1,326 @@
+{
+  "all_prior_quota_evidence_unchanged": true,
+  "authority": "owner-existing-key-routine-activation-20261205",
+  "collection_policy_enabled": false,
+  "cutover": {
+    "historical_records_preserved": true,
+    "status": "reviewed_routine_v2_cutover"
+  },
+  "diagnostic_reservations_preserved": 12,
+  "fresh_prices": {
+    "books": [
+      "betmgm",
+      "draftkings",
+      "fanduel"
+    ],
+    "checked_at": "2026-12-05T08:54:17.169775+00:00",
+    "ev_math_replay": "PASS",
+    "fixture": "2026_13_GB_NO",
+    "frozen_selections_created": 0,
+    "genuine_quote_rows": 23,
+    "journal_writes": 0,
+    "markets": [
+      "Receiving Yards",
+      "Receptions",
+      "Rushing Attempts",
+      "Rushing Yards"
+    ],
+    "matched_probability_rows": 23,
+    "paired_rows": 22,
+    "priced_selection_eligibility": false,
+    "provider_usage_before_price": {
+      "per-day": {
+        "end": null,
+        "max_entities": 3000000,
+        "max_requests": 500000,
+        "used_entities": 7,
+        "used_requests": 7
+      },
+      "per-hour": {
+        "end": null,
+        "max_entities": 250000,
+        "max_requests": 50000,
+        "used_entities": 2,
+        "used_requests": 2
+      },
+      "per-minute": {
+        "end": null,
+        "max_entities": "unlimited",
+        "max_requests": 10,
+        "used_entities": null,
+        "used_requests": 0
+      },
+      "per-month": {
+        "end": null,
+        "max_entities": 2500,
+        "max_requests": "unlimited",
+        "used_entities": 32,
+        "used_requests": null
+      }
+    },
+    "response_checks": [
+      {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "raw_sha256": "3e2f272b61f88a0b6f76b4f1b0aae2ee9f4a7815692a6f3567a42c56402dcaea",
+        "response_bytes_observed": 645,
+        "size_exceeded": false
+      },
+      {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "raw_sha256": "da24005a546f29465d3db9ae8892633af822a774e1d570daddbbeb8cf73d81db",
+        "response_bytes_observed": 16162,
+        "size_exceeded": false
+      }
+    ],
+    "settlement_rules_verified": false
+  },
+  "historical_objects": 81,
+  "historical_records": 11,
+  "hosted_acceptance": {
+    "checked_at": "2026-12-05T08:49:10.662Z",
+    "deployed_commit": "fc2a4cde0dac9e728603d85ce6219aabbe62cf16",
+    "fixtures": 13,
+    "release_id": "weekly-routine-47318273888-1",
+    "selection_storage_in_app": "READ_AVAILABLE",
+    "status": "PASS",
+    "workspaces": 9
+  },
+  "key_rotation_asserted": false,
+  "legacy_history_sha256": "c65e80cad149287028d76c95c51117629292978dc6d99b5b427c3f89cb4a08a4",
+  "live_followup": {
+    "coverage": [
+      {
+        "books_with_quotes": [],
+        "comparison_restrictions": [],
+        "issues": 0,
+        "matched_model_markets": [],
+        "normalised_quotes": 0,
+        "query": "uk_brand_query",
+        "requested_books": [
+          "williamhill",
+          "unibet"
+        ],
+        "returned_event_count": 1,
+        "selections_recorded": 0,
+        "settlement_rules_verified": false,
+        "uk_jurisdiction_verified": false
+      },
+      {
+        "books_with_quotes": [],
+        "comparison_restrictions": [],
+        "issues": 0,
+        "matched_model_markets": [],
+        "normalised_quotes": 0,
+        "query": "qb_rushing_attempts",
+        "requested_books": [
+          "fanduel",
+          "draftkings",
+          "betmgm"
+        ],
+        "returned_event_count": 1,
+        "selections_recorded": 0,
+        "settlement_rules_verified": false,
+        "uk_jurisdiction_verified": false
+      }
+    ],
+    "final_limits": {
+      "per-day": {
+        "end": null,
+        "max_entities": 3000000,
+        "max_requests": 500000,
+        "used_entities": 7,
+        "used_requests": 7
+      },
+      "per-hour": {
+        "end": null,
+        "max_entities": 250000,
+        "max_requests": 50000,
+        "used_entities": 2,
+        "used_requests": 2
+      },
+      "per-minute": {
+        "end": null,
+        "max_entities": "unlimited",
+        "max_requests": 10,
+        "used_entities": null,
+        "used_requests": 2
+      },
+      "per-month": {
+        "end": null,
+        "max_entities": 2500,
+        "max_requests": "unlimited",
+        "used_entities": 32,
+        "used_requests": null
+      }
+    },
+    "fixture": "2026_13_GB_NO",
+    "initial_limits": {
+      "per-day": {
+        "end": null,
+        "max_entities": 3000000,
+        "max_requests": 500000,
+        "used_entities": 5,
+        "used_requests": 5
+      },
+      "per-hour": {
+        "end": null,
+        "max_entities": 250000,
+        "max_requests": 50000,
+        "used_entities": 0,
+        "used_requests": 0
+      },
+      "per-minute": {
+        "end": null,
+        "max_entities": "unlimited",
+        "max_requests": 10,
+        "used_entities": null,
+        "used_requests": 0
+      },
+      "per-month": {
+        "end": null,
+        "max_entities": 2500,
+        "max_requests": "unlimited",
+        "used_entities": 30,
+        "used_requests": null
+      }
+    },
+    "ledger": {
+      "all_v2_attempts": 18,
+      "all_v2_objects_reserved": 18,
+      "halt": null,
+      "legacy_records": 11,
+      "legacy_reserved_objects": 81,
+      "mode": "period_accounting_v2"
+    },
+    "provider_requests": [
+      {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "path": "/account/usage",
+        "raw_sha256": "9ec7725dc300d1d837600a0aa79e050123effdd1dcf154575cf30b9c720165d3",
+        "response_bytes_observed": 645,
+        "size_exceeded": false
+      },
+      {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "path": "/account/usage",
+        "raw_sha256": "9ec7725dc300d1d837600a0aa79e050123effdd1dcf154575cf30b9c720165d3",
+        "response_bytes_observed": 645,
+        "size_exceeded": false
+      },
+      {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "path": "/events",
+        "raw_sha256": "1cd583627c3c1625b7e1910b49f98e227a674cf40d5f7852a4ce2462c609af02",
+        "response_bytes_observed": 7010,
+        "size_exceeded": false
+      },
+      {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "path": "/account/usage",
+        "raw_sha256": "864df99225edf4c0ec800b2902a0142072e2ef6d50914840ca6f207d75de4f71",
+        "response_bytes_observed": 645,
+        "size_exceeded": false
+      },
+      {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "path": "/events",
+        "raw_sha256": "5b77901c5105983772c82b745749c4ff5f22dbe19beb038fba8577cad719c261",
+        "response_bytes_observed": 7084,
+        "size_exceeded": false
+      },
+      {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "path": "/account/usage",
+        "raw_sha256": "e86dca5ff8d005fd56bebe2636c76eb9c46ca0a30a7f43b06d684a5f3cf126be",
+        "response_bytes_observed": 645,
+        "size_exceeded": false
+      }
+    ]
+  },
+  "new_provider_calls": 0,
+  "original_incident_resolved": false,
+  "remaining_configuration": [
+    "Apply saved official-rule domains to running environment",
+    "Confirm existing SGO Actions secrets",
+    "Enable Actions variable after configuration; policy remains disabled pending verified rules"
+  ],
+  "routine_refresh": {
+    "hosted_acceptance": "PASS / 9 workspaces / 13 fixtures",
+    "release_id": "weekly-routine-47501351698-1",
+    "run": 47501351698,
+    "status": "success",
+    "storage_healthcheck": "conditional write and two readbacks; zero selections"
+  },
+  "scheduler": {
+    "automatic_collection_enabled": false,
+    "bookmaker_pin": "eea1b9830cc51714c36314a7d0587d311b37157b",
+    "merge_commit": "330eb9f840643be2bfef045377468f0b1078a3d1",
+    "only_changed_file": ".github/workflows/scheduled_research.yml",
+    "state": "active"
+  },
+  "usage": {
+    "active_amateur": true,
+    "all_attempts_reserved": 21,
+    "checked_at": "2026-12-05T08:55:41.776133+00:00",
+    "halt": null,
+    "historical_objects": 81,
+    "historical_records": 11,
+    "initial_diagnostic_attempts_preserved": 12,
+    "limits": {
+      "per-day": {
+        "end": null,
+        "max_entities": 3000000,
+        "max_requests": 500000,
+        "used_entities": 8,
+        "used_requests": 8
+      },
+      "per-hour": {
+        "end": null,
+        "max_entities": 250000,
+        "max_requests": 50000,
+        "used_entities": 3,
+        "used_requests": 3
+      },
+      "per-minute": {
+        "end": null,
+        "max_entities": "unlimited",
+        "max_requests": 10,
+        "used_entities": null,
+        "used_requests": 0
+      },
+      "per-month": {
+        "end": null,
+        "max_entities": 2500,
+        "max_requests": "unlimited",
+        "used_entities": 33,
+        "used_requests": null
+      }
+    },
+    "mode": "period_accounting_v2",
+    "new_operational_attempts": 9,
+    "security": {
+      "credential_echo": false,
+      "credential_scan_complete": true,
+      "http_status": 200,
+      "raw_sha256": "24de986d1af3e2488cf406e7e568104452cfc2c851241d2b33d85e657346a11a",
+      "response_bytes_observed": 645,
+      "size_exceeded": false
+    }
+  }
+}

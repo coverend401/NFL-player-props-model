@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-31T17:40:46.013617+00:00",
+  "details": {
+    "id": "settle-0191c6000cd1f9b3-c180fbef6e45c4df",
+    "kind": "private_settlements",
+    "manifest_sha256": "9751fdd4871e9522a727a88ad8f88164f5e98d880eda2bfe00dddf85cf37f476"
+  },
+  "previous_sha256": "a41ec22e6f4712d390073dd8320f7108fc4f41e7a7983baae2daec6695f9902f"
+}

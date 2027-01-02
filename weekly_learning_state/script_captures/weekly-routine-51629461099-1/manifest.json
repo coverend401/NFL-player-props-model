@@ -1,0 +1,11 @@
+{
+  "files": {
+    "capture.json": "1819319fe8d1140bc99c8f6ae396951f656f311f06ae39d41581c9c4f37cf5cc",
+    "coherence.parquet": "3fa396be155afbd867704622f9760c4fd4029a2f37719e869d6f9ae91fb823b8",
+    "predictions.parquet": "7f73d5107f5a54882a6c09330debd00808b0a957d9a1b9b9e01e5b4f06c421f4",
+    "teams.parquet": "2d36de77e4dc0357a5ec692e7dd97e2703d0c4af692beba9fffedea7971ca962"
+  },
+  "id": "weekly-routine-51629461099-1",
+  "kind": "script_captures",
+  "schema": 1
+}

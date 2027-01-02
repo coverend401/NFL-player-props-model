@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-04T10:57:36.845928+00:00",
+  "details": {
+    "id": "scheduler-cutover-20261204",
+    "kind": "operational_checks",
+    "manifest_sha256": "4812b7fc4c009689819da0f53313d49ba18a5c78e85073983e2a06eb3cbf8ffa"
+  },
+  "previous_sha256": "a5cb3a104b322cf534ce5688affd0b9d5b60a780d34d3135b2ee0da624d1246c"
+}

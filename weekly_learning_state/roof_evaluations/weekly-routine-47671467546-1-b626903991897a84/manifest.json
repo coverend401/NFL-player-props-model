@@ -1,0 +1,10 @@
+{
+  "files": {
+    "observed.parquet": "93bfc05105c1e98d733492856b0f2d5e96d7c0e1cab6e98dae609c536b9aea77",
+    "receipt.json": "c7fe2d43b851982362fc277d7441642455795851948dd5fa2ae7ba92237dfd2e",
+    "report.json": "d607d166f15fefade305bcaeda278be0c7bf79ae3f98ffc0099d1dd66ac51368"
+  },
+  "id": "weekly-routine-47671467546-1-b626903991897a84",
+  "kind": "roof_evaluations",
+  "schema": 1
+}

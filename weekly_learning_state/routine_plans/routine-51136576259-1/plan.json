@@ -1,0 +1,96 @@
+{
+  "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+  "directory": "research_inference_releases/weekly-routine-51136576259-1",
+  "manifest_sha256": "eeb9df9db5fd4b8d4c739e236a1d9dff902f3e7671d6b4d4596336afb7163511",
+  "prepared_at": "2026-12-22T18:35:36.497338+00:00",
+  "profile": "research_runtime_profiles/routine-weekly-routine-51136576259-1",
+  "release_id": "weekly-routine-51136576259-1",
+  "roof_challenger": {
+    "path": "roof_shadows/weekly-routine-51136576259-1",
+    "selection_promotion": false,
+    "status": "captured_shadow_only"
+  },
+  "run_id": "routine-51136576259-1",
+  "scheduler": {
+    "checked_at": "2026-12-22T18:35:36.499041+00:00",
+    "cron_utc": [
+      "0 12 * * 2",
+      "0 14 * * 2",
+      "0 10 * * 4",
+      "0 10 * * 5",
+      "0 16 * * 3",
+      "0 14 * * 6",
+      "35 23 * * 1",
+      "35 23 * * 4",
+      "0 7 * * 0",
+      "35 16 * * 0",
+      "35 19 * * 0",
+      "20 15 * * 0",
+      "25 18 * * 0",
+      "40 22 * * 0",
+      "50 23 * * 0",
+      "35 22 * * 1",
+      "30 22 * * 4",
+      "45 11 * * 0",
+      "0 13 * * 0"
+    ],
+    "next_window_utc": "2026-12-23T16:00:00+00:00",
+    "status": "registered_active",
+    "timing": "GitHub schedule windows are best effort, not guaranteed start times"
+  },
+  "settlement": {
+    "availability": {
+      "records": 800,
+      "status": "availability_recorded",
+      "unmatched": 0
+    },
+    "completed_cycles": [
+      "settle-f0b6327ce96f3d7b-4a66fb1edee9c57b",
+      "settle-8b49f76168f0f903-09b3d5d6724e6da3",
+      "settle-674d9207152e6793-09b3d5d6724e6da3",
+      "settle-a0b56e854dc0f309-09b3d5d6724e6da3",
+      "settle-8df70dda0fb4db3f-e63fe11b841162d9",
+      "settle-8bc1be9034ae861c-e63fe11b841162d9",
+      "settle-62f13f0a27d9e5d1-e63fe11b841162d9",
+      "settle-38680862fa406f29-e63fe11b841162d9",
+      "settle-4f848744031dbc70-36ba31b5c021fe05",
+      "settle-3f6a65e22e886b3b-36ba31b5c021fe05",
+      "settle-766fd0ebe9d17fe6-36ba31b5c021fe05",
+      "settle-de6ad71286d7ff51-36ba31b5c021fe05",
+      "settle-836d403225c14ebb-7fa4179adef8ef02",
+      "settle-c614d25ac268b127-7fa4179adef8ef02",
+      "settle-3a8f89527fb388fe-7fa4179adef8ef02",
+      "settle-0191c6000cd1f9b3-7fa4179adef8ef02"
+    ],
+    "performance_baseline": {
+      "commercial_scope": "Private quote journal required; forecast accuracy is not betting hit rate",
+      "path": "weekly_learning_state/performance_baselines/0a187d625a19e9a16cfca261",
+      "scored_rows": 2892,
+      "status": "updated"
+    },
+    "private_settlement": [
+      {
+        "cycle": "settle-0191c6000cd1f9b3-7fa4179adef8ef02",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-38680862fa406f29-e63fe11b841162d9",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-3a8f89527fb388fe-7fa4179adef8ef02",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-3f6a65e22e886b3b-36ba31b5c021fe05",
+        "status": "no_frozen_selections"
+      },
+      {
+        "champion_retained": true,
+        "status": "no_native_frozen_selections"
+      }
+    ],
+    "waiting_for_authorised_cutoff": []
+  },
+  "status": "prepared_not_published"
+}

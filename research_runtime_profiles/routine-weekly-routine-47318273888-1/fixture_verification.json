@@ -1,0 +1,81 @@
+{
+  "fixtures_verified": [
+    {
+      "game_id": "2026_13_KC_LA",
+      "kickoff_at": "2026-12-04T01:15:00+00:00",
+      "provider_event_id": "401873096"
+    },
+    {
+      "game_id": "2026_13_DET_ATL",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "provider_event_id": "401873098"
+    },
+    {
+      "game_id": "2026_13_JAX_CHI",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "provider_event_id": "401873100"
+    },
+    {
+      "game_id": "2026_13_CIN_CLE",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "provider_event_id": "401873097"
+    },
+    {
+      "game_id": "2026_13_WAS_TEN",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "provider_event_id": "401873102"
+    },
+    {
+      "game_id": "2026_13_GB_NO",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "provider_event_id": "401873099"
+    },
+    {
+      "game_id": "2026_13_SF_NYG",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "provider_event_id": "401873095"
+    },
+    {
+      "game_id": "2026_13_LAC_TB",
+      "kickoff_at": "2026-12-06T18:00:00+00:00",
+      "provider_event_id": "401873101"
+    },
+    {
+      "game_id": "2026_13_MIA_DEN",
+      "kickoff_at": "2026-12-06T21:05:00+00:00",
+      "provider_event_id": "401873103"
+    },
+    {
+      "game_id": "2026_13_PHI_ARI",
+      "kickoff_at": "2026-12-06T21:05:00+00:00",
+      "provider_event_id": "401873104"
+    },
+    {
+      "game_id": "2026_13_CAR_MIN",
+      "kickoff_at": "2026-12-06T21:25:00+00:00",
+      "provider_event_id": "401873106"
+    },
+    {
+      "game_id": "2026_13_BUF_NE",
+      "kickoff_at": "2026-12-06T21:25:00+00:00",
+      "provider_event_id": "401873105"
+    },
+    {
+      "game_id": "2026_13_HOU_PIT",
+      "kickoff_at": "2026-12-07T01:20:00+00:00",
+      "provider_event_id": "401873107"
+    },
+    {
+      "game_id": "2026_13_DAL_SEA",
+      "kickoff_at": "2026-12-08T01:15:00+00:00",
+      "provider_event_id": "401873108"
+    }
+  ],
+  "outcomes_decoded": false,
+  "response_sha256": "9c7c7ef26b0475aeecda1535e9a528ad76e6e209fec94445334006ed2df936eb",
+  "retrieved_at": "2026-12-04T10:43:39.930463+00:00",
+  "season": 2026,
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+  "status": "PASS",
+  "week": 13
+}

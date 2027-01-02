@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2027-01-01T18:02:05.791637+00:00",
+  "details": {
+    "id": "settle-9ffc063d405fe2a2-9935aa3f31f66289",
+    "kind": "cycles",
+    "manifest_sha256": "fb5f5e37002ed2c051bdeec6bc86cd9bfb9a157ef957d10dfaa45b6ad175f5c9"
+  },
+  "previous_sha256": "2181eb4ecfcf3e2a21187b7ffab79e60a2b83d9c943206b55e245957572525dd"
+}

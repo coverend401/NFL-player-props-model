@@ -1,0 +1,101 @@
+{
+  "champion_changed": false,
+  "code_sha256": "0062d61a96cea8cbfafd6d9c1754a707b6cec4fcef7a2688bcaa0e8d2b4f0dd5",
+  "details": [
+    {
+      "market": "completions",
+      "status": "insufficient_prior_prospective_data",
+      "training_rows": 38,
+      "training_weeks": 2
+    },
+    {
+      "market": "passing_attempts",
+      "status": "insufficient_prior_prospective_data",
+      "training_rows": 38,
+      "training_weeks": 2
+    },
+    {
+      "market": "passing_yards",
+      "status": "insufficient_prior_prospective_data",
+      "training_rows": 38,
+      "training_weeks": 2
+    },
+    {
+      "market": "qb_rushing_attempts",
+      "status": "insufficient_prior_prospective_data",
+      "training_rows": 38,
+      "training_weeks": 2
+    },
+    {
+      "market": "qb_rushing_yards",
+      "status": "insufficient_prior_prospective_data",
+      "training_rows": 38,
+      "training_weeks": 2
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "receiving_yards",
+      "status": "shadow_only",
+      "training_rows": 316,
+      "training_weeks": 2
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "receptions",
+      "status": "shadow_only",
+      "training_rows": 317,
+      "training_weeks": 2
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "rushing_attempts",
+      "status": "shadow_only",
+      "training_rows": 100,
+      "training_weeks": 2
+    },
+    {
+      "features": [
+        "projection",
+        "career_avg",
+        "recent_form",
+        "games_played_prior"
+      ],
+      "market": "rushing_yards",
+      "status": "shadow_only",
+      "training_rows": 100,
+      "training_weeks": 2
+    }
+  ],
+  "frozen_at": "2026-12-05T08:54:55.642407+00:00",
+  "parent_manifest_sha256": "1a3e35ea06a1af238f100b22d478098c9ba2abfe059b16130cf2ebfaa94df447",
+  "policy": {
+    "bias_prior_rows": 100,
+    "families": [
+      "shrunk_market_bias",
+      "role_residual_ridge"
+    ],
+    "minimum_training_rows": 100,
+    "minimum_training_weeks": 2,
+    "promotion": "Never automatic; requires >=8 prospectively frozen test weeks, paired uncertainty, multiplicity control, probability/selection validation and no important-market regression",
+    "ridge_alpha": 10,
+    "shadow_precision_decimals": 8,
+    "version": "prospective-corrections-v2-deterministic-evidence"
+  },
+  "release_id": "weekly-routine-47501351698-1",
+  "training_sha256": "1b4d231301a6d65aad6ee9f36babefef2bbe91d50bfc7297f08c391b78a16314"
+}

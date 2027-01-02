@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-17T16:15:56.410383+00:00",
+  "details": {
+    "id": "host-50097436675-1",
+    "kind": "deployment_verifications",
+    "manifest_sha256": "5fc4496782eb33886b85c425fce5c9ea11dffd4a3abb248903bdb7092b68679c"
+  },
+  "previous_sha256": "94a7a5f81d0e97d75fcdeafbff80643f132b90e8cf76809367ef7d2aa061543a"
+}

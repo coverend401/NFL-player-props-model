@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-04T21:10:05.999514+00:00",
+  "historical_objects": 81,
+  "historical_records": 11,
+  "diagnostic_reserved_objects": 12,
+  "provider_http_attempts": 12,
+  "maximum_observed_requests_in_rolling_60_seconds": 5,
+  "all_attempts_completed": true,
+  "mode_unchanged": true,
+  "original_halt": "manual_review_required",
+  "diagnostic_status": "completed",
+  "original_incident_resolved": false,
+  "provider_monthly_used_last_observation": 30,
+  "provider_monthly_remaining_at_observation": 2470,
+  "conservative_local_exposure": 147,
+  "conservative_local_headroom": 1853,
+  "internal_reservations_refunded": 0,
+  "key_or_account_identity_retained": false
+}

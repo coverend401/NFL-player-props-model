@@ -1,0 +1,13 @@
+{
+  "files": {
+    "capture.json": "04c6733b0ddbe5b8099f40606abc221af80191e8052ebf9b68b5177c2ad57a4a",
+    "experimental_context.parquet": "7061d2d691e1cf7a0367352da0f308f7eb0935cec79871cafecf1683661ebad9",
+    "forecasts.parquet": "b1f28489c3a190e59a3a0a7e32a10487b03351b909bb25a85b7a4ab33ec3acd1",
+    "game_script.json": "75252067a108060eb8ceed65d46cc7435aa56aab40d165b453a928ddf2741ebb",
+    "release_manifest.json": "2c38006cb0839f56217211b0c846f2696d3ca88965e7745178a69807d5fc63a0",
+    "top_picks.parquet": "012d4ade96db2fb899fe4bfbb1f0ef732c3e71df7ce1e207208d6ea620eb90ae"
+  },
+  "id": "weekly-routine-49738996487-1",
+  "kind": "captures",
+  "schema": 1
+}

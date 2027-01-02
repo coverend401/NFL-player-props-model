@@ -1,0 +1,237 @@
+{
+  "account_response_proof": {
+    "credential_echo": false,
+    "credential_scan_complete": true,
+    "http_status": 200,
+    "raw_sha256": "6d61a7342cd22dc99274747800c0a63ae9a032e19dc7eadca8731f0d7f407358",
+    "response_bytes_observed": 649,
+    "size_exceeded": false
+  },
+  "completed_tasks": 5,
+  "fixtures_matched": 7,
+  "full_fixture_coverage_claimed": false,
+  "metadata_events_returned": 8,
+  "metadata_partial": true,
+  "model_forecasts_preserved": true,
+  "provider_usage": {
+    "per-day": {
+      "end": null,
+      "max_entities": 3000000,
+      "max_requests": 500000,
+      "used_entities": 23,
+      "used_requests": 11
+    },
+    "per-hour": {
+      "end": null,
+      "max_entities": 250000,
+      "max_requests": 50000,
+      "used_entities": 17,
+      "used_requests": 10
+    },
+    "per-minute": {
+      "end": null,
+      "max_entities": "unlimited",
+      "max_requests": 10,
+      "used_entities": null,
+      "used_requests": 1
+    },
+    "per-month": {
+      "end": null,
+      "max_entities": 2500,
+      "max_requests": "unlimited",
+      "used_entities": 56,
+      "used_requests": null
+    }
+  },
+  "rate_wait_seconds": 23.977632999999997,
+  "release_id": "weekly-routine-48702269437-1",
+  "results": [
+    {
+      "bookmakers": [
+        "betmgm",
+        "draftkings",
+        "fanduel"
+      ],
+      "fixture": "2026_14_CHI_MIA",
+      "markets": [
+        "Completions",
+        "Passing Attempts",
+        "Passing Yards",
+        "Receiving Yards",
+        "Receptions",
+        "Rushing Attempts",
+        "Rushing Yards"
+      ],
+      "quote_cache": {
+        "events": 1,
+        "status": "private_cache_verified"
+      },
+      "quote_sides": 54,
+      "recording": {
+        "new_selections": 0,
+        "status": "no_admitted_propositions"
+      },
+      "response_security": {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "raw_sha256": "edc334c4f43761b74f04a7c345e467089b96080038567923043023404167cefb",
+        "response_bytes_observed": 47597,
+        "size_exceeded": false
+      },
+      "status": "collected",
+      "unmatched_or_restricted": 66
+    },
+    {
+      "bookmakers": [
+        "betmgm",
+        "draftkings",
+        "fanduel"
+      ],
+      "fixture": "2026_14_DEN_NYJ",
+      "markets": [
+        "Completions",
+        "Passing Attempts",
+        "Passing Yards",
+        "Receiving Yards",
+        "Receptions",
+        "Rushing Attempts",
+        "Rushing Yards"
+      ],
+      "quote_cache": {
+        "events": 1,
+        "status": "private_cache_verified"
+      },
+      "quote_sides": 120,
+      "recording": {
+        "new_selections": 0,
+        "status": "no_admitted_propositions"
+      },
+      "response_security": {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "raw_sha256": "ecb651e9e7333fcac609817ee93bf718fd450e3328fed6b2e8780d5ba6886be8",
+        "response_bytes_observed": 64691,
+        "size_exceeded": false
+      },
+      "status": "collected",
+      "unmatched_or_restricted": 120
+    },
+    {
+      "bookmakers": [
+        "betmgm",
+        "draftkings",
+        "fanduel"
+      ],
+      "fixture": "2026_14_HOU_WAS",
+      "markets": [
+        "Completions",
+        "Passing Attempts",
+        "Passing Yards",
+        "Receiving Yards",
+        "Receptions",
+        "Rushing Attempts",
+        "Rushing Yards"
+      ],
+      "quote_cache": {
+        "events": 1,
+        "status": "private_cache_verified"
+      },
+      "quote_sides": 94,
+      "recording": {
+        "new_selections": 0,
+        "status": "no_admitted_propositions"
+      },
+      "response_security": {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "raw_sha256": "601e33a6a79c096516de089dcf900f92a4205ecb6a3f4e79e08443c69503f8f0",
+        "response_bytes_observed": 58967,
+        "size_exceeded": false
+      },
+      "status": "collected",
+      "unmatched_or_restricted": 104
+    },
+    {
+      "bookmakers": [
+        "betmgm",
+        "draftkings",
+        "fanduel"
+      ],
+      "fixture": "2026_14_IND_PHI",
+      "markets": [
+        "Completions",
+        "Passing Attempts",
+        "Passing Yards",
+        "Receiving Yards",
+        "Receptions",
+        "Rushing Attempts",
+        "Rushing Yards"
+      ],
+      "quote_cache": {
+        "events": 1,
+        "status": "private_cache_verified"
+      },
+      "quote_sides": 89,
+      "recording": {
+        "new_selections": 0,
+        "status": "no_admitted_propositions"
+      },
+      "response_security": {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "raw_sha256": "5f07a10d6956a788feae6c34f37747384de2f67aa9798997e97ac4746b6875ac",
+        "response_bytes_observed": 51765,
+        "size_exceeded": false
+      },
+      "status": "collected",
+      "unmatched_or_restricted": 99
+    },
+    {
+      "bookmakers": [
+        "betmgm",
+        "draftkings",
+        "fanduel"
+      ],
+      "fixture": "2026_14_KC_CIN",
+      "markets": [
+        "Completions",
+        "Passing Attempts",
+        "Passing Yards",
+        "Receiving Yards",
+        "Receptions",
+        "Rushing Attempts",
+        "Rushing Yards"
+      ],
+      "quote_cache": {
+        "events": 1,
+        "status": "private_cache_verified"
+      },
+      "quote_sides": 126,
+      "recording": {
+        "new_selections": 0,
+        "status": "no_admitted_propositions"
+      },
+      "response_security": {
+        "credential_echo": false,
+        "credential_scan_complete": true,
+        "http_status": 200,
+        "raw_sha256": "ed4d8c3f711ced2c5553003ac6fbc75de820c31b0d78c43233dfdbc314d96d1e",
+        "response_bytes_observed": 64479,
+        "size_exceeded": false
+      },
+      "status": "collected",
+      "unmatched_or_restricted": 126
+    },
+    {
+      "code": "OPTIONAL_ODDS_STAGE_FAILED_CLOSED",
+      "fixture": "2026_14_NO_CAR",
+      "status": "blocked"
+    }
+  ],
+  "status": "bounded_window",
+  "uncompleted_tasks": 2
+}

@@ -1,0 +1,19 @@
+{
+  "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+  "certificate_sha256": "8f70f408a7ebf8abc77517a9867377fab08bdd1a9631ab2999a3d3e68676c2ad",
+  "code_revision": "1bfb5bc2a7cc2230f3464b2de3d7ceb47d251a41",
+  "manifest_sha256": "eeb9df9db5fd4b8d4c739e236a1d9dff902f3e7671d6b4d4596336afb7163511",
+  "path": "research_inference_releases/weekly-routine-51136576259-1",
+  "profile": "research_runtime_profiles/routine-weekly-routine-51136576259-1",
+  "published_at": "2026-12-22T20:18:31.375270+00:00",
+  "release_id": "weekly-routine-51136576259-1",
+  "storage": {
+    "checked_at": "2026-12-22T20:18:29.802533+00:00",
+    "conditional_write": true,
+    "mode": "quoted_research_enabled",
+    "private": true,
+    "read_backs": 2,
+    "selection_records_created": 0,
+    "verified": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "reason": "Empty or mixed inference forecasts",
+  "reason_type": "ValueError",
+  "status": "blocked",
+  "target_week": 14
+}

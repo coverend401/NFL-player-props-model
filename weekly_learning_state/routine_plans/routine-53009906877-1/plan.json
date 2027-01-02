@@ -1,0 +1,80 @@
+{
+  "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+  "directory": "research_inference_releases/weekly-routine-53009906877-1",
+  "manifest_sha256": "8e977e12925ad06ab1c51af2726181c109c886b39d232486900509c7a5271e83",
+  "prepared_at": "2026-12-31T17:42:56.196390+00:00",
+  "profile": "research_runtime_profiles/routine-weekly-routine-53009906877-1",
+  "release_id": "weekly-routine-53009906877-1",
+  "roof_challenger": {
+    "path": "roof_shadows/weekly-routine-53009906877-1",
+    "selection_promotion": false,
+    "status": "captured_shadow_only"
+  },
+  "run_id": "routine-53009906877-1",
+  "scheduler": {
+    "checked_at": "2026-12-31T17:42:56.197697+00:00",
+    "next_window_utc": null,
+    "status": "unverified"
+  },
+  "settlement": {
+    "availability": {
+      "records": 799,
+      "status": "availability_recorded",
+      "unmatched": 1
+    },
+    "completed_cycles": [
+      "settle-f0b6327ce96f3d7b-7b2921cffd8ef526",
+      "settle-8b49f76168f0f903-87846f7846aaf12d",
+      "settle-674d9207152e6793-87846f7846aaf12d",
+      "settle-a0b56e854dc0f309-87846f7846aaf12d",
+      "settle-8df70dda0fb4db3f-9b6ccb97a68e1a45",
+      "settle-8bc1be9034ae861c-9b6ccb97a68e1a45",
+      "settle-62f13f0a27d9e5d1-9b6ccb97a68e1a45",
+      "settle-38680862fa406f29-9b6ccb97a68e1a45",
+      "settle-4f848744031dbc70-72e0bb60b48ba94f",
+      "settle-3f6a65e22e886b3b-72e0bb60b48ba94f",
+      "settle-766fd0ebe9d17fe6-72e0bb60b48ba94f",
+      "settle-de6ad71286d7ff51-72e0bb60b48ba94f",
+      "settle-836d403225c14ebb-c180fbef6e45c4df",
+      "settle-c614d25ac268b127-c180fbef6e45c4df",
+      "settle-3a8f89527fb388fe-c180fbef6e45c4df",
+      "settle-0191c6000cd1f9b3-c180fbef6e45c4df",
+      "settle-052ddbcd2f93aa01-65decbd866b3a86f",
+      "settle-2806faf2b97cc96a-65decbd866b3a86f",
+      "settle-9ffc063d405fe2a2-65decbd866b3a86f",
+      "settle-8dcbfe0478bca2ff-65decbd866b3a86f"
+    ],
+    "performance_baseline": {
+      "commercial_scope": "Private quote journal required; forecast accuracy is not betting hit rate",
+      "path": "weekly_learning_state/performance_baselines/34c13ea89042af1c52a1a674",
+      "scored_rows": 3501,
+      "status": "updated"
+    },
+    "private_settlement": [
+      {
+        "cycle": "settle-0191c6000cd1f9b3-c180fbef6e45c4df",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-052ddbcd2f93aa01-65decbd866b3a86f",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-2806faf2b97cc96a-65decbd866b3a86f",
+        "status": "no_frozen_selections"
+      },
+      {
+        "cycle": "settle-38680862fa406f29-9b6ccb97a68e1a45",
+        "status": "no_frozen_selections"
+      },
+      {
+        "champion_retained": true,
+        "status": "no_native_frozen_selections"
+      }
+    ],
+    "waiting_for_authorised_cutoff": [
+      "weekly-routine-52595647435-1"
+    ]
+  },
+  "status": "prepared_not_published"
+}

@@ -1,0 +1,8 @@
+{
+  "same_ledger_sha256": true,
+  "historical_objects": 81,
+  "historical_records": 11,
+  "halt": "manual_review_required",
+  "provider_calls": 0,
+  "quota_writes": 0
+}

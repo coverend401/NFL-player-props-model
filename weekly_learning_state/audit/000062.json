@@ -1,0 +1,11 @@
+{
+  "action": "routine_forecast_published",
+  "at": "2026-12-03T11:50:49.225463+00:00",
+  "details": {
+    "authority": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+    "code_revision": "7fa26f65091e8c4512c436bb68a6d7914897dcbd",
+    "model_promoted": false,
+    "release_id": "weekly-week13-restore-20261203"
+  },
+  "previous_sha256": "4ac4f7a46daac2be0ace3c5c6e44f8d02e63948b09546206511674b8366eb3d8"
+}

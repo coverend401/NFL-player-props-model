@@ -1,0 +1,15 @@
+{
+  "after": {
+    "certificate_sha256": "04af2be0c3345f8dfb2f356ea0726741a694d3eb1a7fa21d5a4dbf49e4984ec7",
+    "profile": "research_runtime_profiles/routine-weekly-week13-restore-20261203",
+    "release_id": "weekly-week13-restore-20261203"
+  },
+  "before": {
+    "certificate_sha256": "76593affa5ec1bcf04c4721d9bbb4d4a6df9a0502b7252a2f6dceffba7e8c1ea",
+    "profile": "research_runtime_profiles/routine-weekly-week13-restore-20261203",
+    "release_id": "weekly-week13-restore-20261203"
+  },
+  "forecast_values_changed": false,
+  "models_changed": false,
+  "reason": "Final validated cumulative and matched-pair analysis; frozen forecasts and models unchanged"
+}

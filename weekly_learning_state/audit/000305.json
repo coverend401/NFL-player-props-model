@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-11T11:25:58.092981+00:00",
+  "details": {
+    "id": "preview-48772299515-1",
+    "kind": "bookmaker_checks",
+    "manifest_sha256": "691fa8ea097478f0f2a56cb746887a931d247569f5ece78655e0db65df451fb5"
+  },
+  "previous_sha256": "4457edbb7a8a52230dd0bd221825362d3e185301bc43f45abf434e3c6d347591"
+}

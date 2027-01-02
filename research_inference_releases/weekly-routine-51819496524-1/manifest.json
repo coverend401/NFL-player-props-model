@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "release_type": "prospective_frozen_model_inference_v2",
+  "release_id": "weekly-routine-51819496524-1",
+  "model_parent": {
+    "path": "release_candidates/stage1a-20261113-py314-arrow24-r2",
+    "release_id": "stage1a-20261113-py314-arrow24-r2",
+    "manifest_sha256": "507f5cf07c7613ea9b4c1d0c4ff4c8397f399a150091bfebfb33d46ab3e3ddd2"
+  },
+  "models": {
+    "passing_yards": {
+      "sha256": "d249135ca74add185f9d35bbb10478bf2dd9c4ccfff71cd853116a311f190823",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "passing_attempts": {
+      "sha256": "e021d5913a84a5901eb81c42a384cf014baf33fa8b349133284433d165effe5e",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "completions": {
+      "sha256": "70cd548f6bb3662e6b4608097cfc8ac2e9d53e781cc4fc19589fe6bc27abb093",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "rushing_yards": {
+      "sha256": "7535c2e27ff1b5799d213f8d6a39fd2b7566476b7858d0eb8355ff7edce540b3",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "rushing_attempts": {
+      "sha256": "04f27a3625e81ee02a2d0e38edbd4c9457cc98536a119c8ae7937e67e411b4fd",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "qb_rushing_yards": {
+      "sha256": "07ae40c7b118cbb8af7e4aaa946a1f9f9ce987050c00820b2ef7cfc42424d2c5",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "qb_rushing_attempts": {
+      "sha256": "0bee97eeae85e7ff3375a5f353b3f07b8bad11dfefc4e168cea4da02483684a3",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "receiving_yards": {
+      "sha256": "9925344a77f52a3e9dc58bad6105f6aca7c168b594d4184e8cd1844cd93b8e49",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    },
+    "receptions": {
+      "sha256": "577caa4992b0bb50ac71f6f627d7b99ae215ae9534bb7413f2dd7d414c113b00",
+      "training_as_of": "2026-11-13T17:09:40.909923+00:00",
+      "training_cutoff": "2026-11-13T09:15:00+00:00"
+    }
+  },
+  "forecast_build_started_at": "2026-12-25T17:10:26.216782+00:00",
+  "prediction_at": "2026-12-25T17:10:26.611891+00:00",
+  "feature_data_cutoff": "2026-12-25T17:10:23.501765+00:00",
+  "created_at": "2026-12-25T17:10:36.261110+00:00",
+  "runtime": {
+    "python_minor": "3.14",
+    "python_build": "3.14.11",
+    "packages": {
+      "altair": "6.3.0",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "certifi": "2026.10.23",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.2",
+      "cryptography": "50.0.2",
+      "deprecation": "2.1.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "hyperframe": "6.1.0",
+      "idna": "3.20",
+      "itsdangerous": "2.2.0",
+      "Jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "MarkupSafe": "3.0.4",
+      "multidict": "7.2.1",
+      "narwhals": "2.28.0",
+      "nflreadpy": "0.1.5",
+      "numpy": "2.5.4",
+      "packaging": "26.3",
+      "pandas": "3.1.1",
+      "pillow": "13.0.0",
+      "platformdirs": "4.14.5",
+      "polars": "2.1.0",
+      "polars-runtime-32": "2.1.0",
+      "postgrest": "2.34.1",
+      "propcache": "0.5.4",
+      "protobuf": "7.36.2",
+      "pyarrow": "24.0.0",
+      "pycparser": "3.12",
+      "pydantic": "2.14.3",
+      "pydantic-settings": "2.16.2",
+      "pydantic_core": "2.50.4",
+      "pydeck": "0.9.3",
+      "PyJWT": "2.15.1",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "python-multipart": "0.0.33",
+      "realtime": "2.34.1",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "rpds-py": "2026.9.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "starlette": "1.10.0",
+      "storage3": "2.34.1",
+      "streamlit": "1.67.0",
+      "supabase": "2.34.1",
+      "supabase-auth": "2.34.1",
+      "supabase-functions": "2.34.1",
+      "threadpoolctl": "3.8.0",
+      "tqdm": "4.70.1",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "uvicorn": "0.54.0",
+      "watchdog": "7.1.0",
+      "websockets": "15.0.1",
+      "yarl": "1.25.1"
+    }
+  },
+  "source_sha256": {
+    "research_platform/inference_builder.py": "4fa36ec63590b2456e77e3cd7e56ead251f6d8ae1651ad80f18b9f744ca1e33f",
+    "research_platform/inference_release.py": "e96d8077daa9af4cc0e1164b4fd2c1d0fcffd66d675aca0692ab4211a00292b6",
+    "scripts/prepare_research_inference.py": "96d7cefe5bfbc8497cdb7c014d05fc873d4c93415f97ac8b365fcf8ef22f22c7",
+    "odds_value_research.py": "b10e20e4b10207bfba08fd0be02348f1f8ca60acb655acf9f782b20a4e94a338",
+    "weekly_learning/contract.py": "6ec0e7e7e02b10b5ff425775e1324910f63de38b0a2520729c77fb9165dafbbb",
+    "weekly_learning/admission.py": "925f0314dd24bc9e4ee61f1b7317fa8c325c2b43137b70d2e068500e7571b8df",
+    "weekly_learning/build_release.py": "31d0feee5024e5b87a2f3974d8f4ea217bb7f1ef3d3843e839f838350e6cd181",
+    "weekly_learning/forecast.py": "fa69aaae15d16b9f234b965876f186b125637ca0ebc19ef6ca82534f65b2d9c0",
+    "weekly_learning/sources.py": "ca80023583f8057494b4fc2fdcba2c67d4542244bd07c3b045e14f35f6d32b74",
+    "weekly_learning/policy.json": "6c11959081e22a962588e49d36e16bb760d63d8752af4392a6869bebc0076224",
+    "weekly_learning/game_script.py": "3452851c554af7427caffc04a2521953444e3996a72a50a3b3ab88c64030df5d"
+  },
+  "files": {
+    "admission.json": {
+      "sha256": "14e6a5b5eee0ed75217ae90d0d93fdd273cf08525f50454e7a2c2b671b8db825",
+      "bytes": 42903
+    },
+    "eligibility.json": {
+      "sha256": "e76b24e0585967c07ab8719881bb2ee4bf7237a56def0f45f3a0145ccb02d254",
+      "bytes": 446051
+    },
+    "features.parquet": {
+      "sha256": "f4126bb77c2368c3f64d445fde77b3485b2696e16c9b84e19a9796e4a7db0311",
+      "bytes": 21710563
+    },
+    "game_script.json": {
+      "sha256": "9e07fa2e90bf4bae74f7cd7ee2f3244609f3180a2755d54fbe12d29d821b595f",
+      "bytes": 32415
+    },
+    "qb_starters.json": {
+      "sha256": "9e43b707b5ae16559412d68b5166d4e70059a504c1d40358371ce129a509e84e",
+      "bytes": 862
+    },
+    "roster_evidence.csv": {
+      "sha256": "ff44c4b6f77e73365cf314a900e43a4a95e9903b8b9145312a71640466229c07",
+      "bytes": 16400
+    },
+    "schedule.parquet": {
+      "sha256": "e262e19d9486a54828fb9c7d6cf917ff4051ca5b761edfc997f920570b73af17",
+      "bytes": 592612
+    },
+    "slate.parquet": {
+      "sha256": "686c9983ac3b985e4dff4d220b1d050c219800d7c09c986a57cc32821f1d8a7d",
+      "bytes": 35620
+    },
+    "sources.json": {
+      "sha256": "aded418e826b67603f434e2672e71713090ec01c37896ecbc7fed34a046dcacb",
+      "bytes": 6936
+    },
+    "top_picks.parquet": {
+      "sha256": "357faae489b621d88ab6f23f80e340fee60e36e799637fbdf07696737de94e36",
+      "bytes": 18461
+    },
+    "top_two.parquet": {
+      "sha256": "b6f397f91824847e1ca343e05cb64ed24f51667e9cafa8fa19b94b8131e213d4",
+      "bytes": 22058
+    }
+  },
+  "fixture_slate": {
+    "season": 2026,
+    "week": 16,
+    "game_ids": [
+      "2026_16_ARI_NO",
+      "2026_16_BUF_DEN",
+      "2026_16_CAR_PIT",
+      "2026_16_CIN_IND",
+      "2026_16_CLE_BAL",
+      "2026_16_JAX_DAL",
+      "2026_16_LAC_MIA",
+      "2026_16_LA_SEA",
+      "2026_16_NE_NYJ",
+      "2026_16_NYG_DET",
+      "2026_16_SF_KC",
+      "2026_16_TB_ATL",
+      "2026_16_TEN_LV",
+      "2026_16_WAS_MIN"
+    ]
+  },
+  "game_kickoffs": {
+    "2026_16_ARI_NO": "2026-12-27T18:00:00+00:00",
+    "2026_16_BUF_DEN": "2026-12-25T21:30:00+00:00",
+    "2026_16_CAR_PIT": "2026-12-27T18:00:00+00:00",
+    "2026_16_CIN_IND": "2026-12-26T21:30:00+00:00",
+    "2026_16_CLE_BAL": "2026-12-27T18:00:00+00:00",
+    "2026_16_JAX_DAL": "2026-12-28T01:20:00+00:00",
+    "2026_16_LAC_MIA": "2026-12-27T18:00:00+00:00",
+    "2026_16_LA_SEA": "2026-12-26T01:15:00+00:00",
+    "2026_16_NE_NYJ": "2026-12-27T18:00:00+00:00",
+    "2026_16_NYG_DET": "2026-12-29T01:15:00+00:00",
+    "2026_16_SF_KC": "2026-12-27T21:25:00+00:00",
+    "2026_16_TB_ATL": "2026-12-27T18:00:00+00:00",
+    "2026_16_TEN_LV": "2026-12-27T21:05:00+00:00",
+    "2026_16_WAS_MIN": "2026-12-27T01:00:00+00:00"
+  },
+  "certification": {
+    "status": "passed",
+    "contract": "prospective_frozen_model_inference_v2",
+    "checks": {
+      "forecast_rows": 744,
+      "complete_rows": 597,
+      "fixtures": 14,
+      "top_picks": 22,
+      "top_two_rows": 22,
+      "models_verified": 9,
+      "exact_replay": true,
+      "eligibility_counts": {
+        "eligible": 397,
+        "ineligible": 120,
+        "unresolved": 95
+      }
+    },
+    "certified_at": "2026-12-25T17:10:46.615279+00:00"
+  }
+}

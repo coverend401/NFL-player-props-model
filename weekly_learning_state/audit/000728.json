@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-24T16:58:09.903285+00:00",
+  "details": {
+    "id": "settle-8bc1be9034ae861c-6eea53f4945244e1",
+    "kind": "roof_pooling_evaluations",
+    "manifest_sha256": "36acb4dfba114744583285b5329da01d04b4034b6f7233b49763eebd3c7bdef2"
+  },
+  "previous_sha256": "c580d3a57e4b6474caf78dfdd5868ff1245cf773f1af0882443ce732ad6c7a5c"
+}

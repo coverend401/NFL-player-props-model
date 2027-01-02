@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-17T15:44:15.620050+00:00",
+  "details": {
+    "id": "settle-8bc1be9034ae861c-6ad1309a45d2c53c",
+    "kind": "learning_evaluations",
+    "manifest_sha256": "8547e228910c1c8603e76515b36c4ef4a9ee877f94af26f9986fb36854b9093b"
+  },
+  "previous_sha256": "0f4f29fb394854f79e892fe4d21a48a690eb7c65e3a01372cc1c47be673fcb20"
+}

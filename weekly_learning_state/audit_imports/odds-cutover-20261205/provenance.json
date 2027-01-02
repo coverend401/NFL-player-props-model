@@ -1,0 +1,5 @@
+{
+  "reason": "Concurrent diagnostic evidence and approved availability refresh used the same next audit number. Preserve the live chain unchanged and retain this branch event verbatim in an immutable import.",
+  "source_revision": "a6eb4595ed117a524ef82bd84d934656e399c7a9",
+  "source_sha256": "57534072368dbcec8b8d45e38389c57f73bcfda93e084585a48d9e20d5dbaddb"
+}

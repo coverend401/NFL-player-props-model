@@ -1,0 +1,10 @@
+{
+  "action": "bundle_committed",
+  "at": "2026-12-17T00:41:03.843119+00:00",
+  "details": {
+    "id": "rollover-recovery-20261216",
+    "kind": "routine_publications",
+    "manifest_sha256": "1b5b0165868a9ecdd3804b69c10bf35d929ce00cbab89dc01916b06362107a43"
+  },
+  "previous_sha256": "ae2fd9b46cfd105a3cdd2f57d66179ab41f53f81555574a5fda4fbc30f679306"
+}

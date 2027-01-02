@@ -1,0 +1,21 @@
+{
+  "authority": "owner-approved-existing-key-research-activation-20261205",
+  "collection_enabled": false,
+  "focused_tests": 39,
+  "integration_commit": "555c581f78aac5b55efdfad7e25e5bbfae5461f0",
+  "main_and_production_unchanged": true,
+  "original_and_cloud_exact_replay": "PASS",
+  "original_model_forecasts_probabilities_preserved": true,
+  "previous_research_ref": "c59a8d83a400054f67d9dd5c820129beffeb031f",
+  "probability_shadows": 172,
+  "probability_shadows_sha256": "9771b9cd9c5bb2186160a6ba6339aa5a3d02ca69de39954b99a0d48eac17acfc",
+  "protected_release_diff_empty": true,
+  "provider_calls_in_preflight": 0,
+  "quota_cutover_executed": false,
+  "real_cloud_entrypoint": "PASS 9 workspaces / 592 complete rows / 13 fixtures",
+  "release_id": "weekly-routine-47318273888-1",
+  "reviewed_code": "eea1b9830cc51714c36314a7d0587d311b37157b",
+  "rollback_ref": "research-before-odds-20261205",
+  "rollback_reverse_patch_check": "PASS",
+  "roof_restrictions_preserved": true
+}

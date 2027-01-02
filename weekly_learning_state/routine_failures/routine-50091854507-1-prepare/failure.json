@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-17T15:46:14.268274+00:00",
+  "error_type": "FileNotFoundError",
+  "last_release_preserved": true,
+  "reason": "[Errno 2] No such file or directory: '/tmp/frozen-research-build-yizw_2g5/admission.json'",
+  "stage": "prepare"
+}

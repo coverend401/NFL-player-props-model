@@ -1,0 +1,21 @@
+{
+  "hosted": {
+    "checked_at": "2026-12-04T18:51:37.144Z",
+    "code": "AUTHENTICATED_RELEASE_VERIFIED",
+    "credentials_submitted": true,
+    "deployed_commit": "99bdfdf408a8f624d1d748fef963761a07067074",
+    "fixtures": 13,
+    "host": "https://nfl-props-research.streamlit.app",
+    "release_id": "weekly-routine-47318273888-1",
+    "selection_storage_in_app": "READ_AVAILABLE",
+    "status": "PASS",
+    "workspaces": 9
+  },
+  "real_outcomes_accessed": false,
+  "real_selections_created": false,
+  "storage": {
+    "code": "NO_PROVIDER_OR_STORAGE_RETRY",
+    "status": "NOT_REQUESTED"
+  },
+  "verified_source_commit": "99bdfdf408a8f624d1d748fef963761a07067074"
+}

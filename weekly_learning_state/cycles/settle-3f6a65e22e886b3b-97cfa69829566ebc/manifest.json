@@ -1,0 +1,9 @@
+{
+  "files": {
+    "reconciled.parquet": "2eb513d0bc16dec4933b822c59e922162647a81bbe384ae8ac4d620a093c9022",
+    "report.json": "044b44c2521180662a2f216beabab092aa230ac2f7e10e8ca380c0edaabc377b"
+  },
+  "id": "settle-3f6a65e22e886b3b-97cfa69829566ebc",
+  "kind": "cycles",
+  "schema": 1
+}

@@ -1,0 +1,119 @@
+{
+  "active": {
+    "certificate_sha256": "da388e4a4b84761d4d5255a5ca85f8d1d23a2efe4113c8ccfcc30d92ed9d037c",
+    "profile": "research_runtime_profiles/routine-weekly-routine-47671467546-1",
+    "release_id": "weekly-routine-47671467546-1"
+  },
+  "catalog": {
+    "releases": {
+      "research_runtime_profiles/routine-weekly-routine-47318273888-1": {
+        "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+        "certificate_sha256": "b37aa8290c1e41c913ba4ed50c847eddc9e1de66a75358e473207e1f51f9072f",
+        "code_revision": "8948aa4c41997a4d6c527155d29be0be1a6e6f6c",
+        "manifest_sha256": "c43409c51299395e949836d1302c257eaf247c96dda89afff5f4fc99b365fe6e",
+        "path": "research_inference_releases/weekly-routine-47318273888-1",
+        "profile": "research_runtime_profiles/routine-weekly-routine-47318273888-1",
+        "published_at": "2026-12-04T10:44:48.995117+00:00",
+        "release_id": "weekly-routine-47318273888-1",
+        "storage": {
+          "checked_at": "2026-12-04T10:44:47.595394+00:00",
+          "conditional_write": true,
+          "mode": "quoted_research_enabled",
+          "private": true,
+          "read_backs": 2,
+          "selection_records_created": 0,
+          "verified": true
+        }
+      },
+      "research_runtime_profiles/routine-weekly-routine-47501351698-1": {
+        "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+        "certificate_sha256": "f6e8d8bd01a140ada58dea0396ee02deee74beb8d0f47d79f1fac6393df2c915",
+        "code_revision": "eea1b9830cc51714c36314a7d0587d311b37157b",
+        "manifest_sha256": "1a3e35ea06a1af238f100b22d478098c9ba2abfe059b16130cf2ebfaa94df447",
+        "path": "research_inference_releases/weekly-routine-47501351698-1",
+        "profile": "research_runtime_profiles/routine-weekly-routine-47501351698-1",
+        "published_at": "2026-12-05T08:55:48.701789+00:00",
+        "release_id": "weekly-routine-47501351698-1",
+        "storage": {
+          "checked_at": "2026-12-05T08:55:47.164693+00:00",
+          "conditional_write": true,
+          "mode": "quoted_research_enabled",
+          "private": true,
+          "read_backs": 2,
+          "selection_records_created": 0,
+          "verified": true
+        }
+      },
+      "research_runtime_profiles/routine-weekly-routine-47671467546-1": {
+        "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+        "certificate_sha256": "da388e4a4b84761d4d5255a5ca85f8d1d23a2efe4113c8ccfcc30d92ed9d037c",
+        "code_revision": "ece43cc443a1941e2cac637fb7619a80404452d6",
+        "manifest_sha256": "5985608f354bf6d4bd7908dfbf408759d84dd338bd07f9b9ecc490768cfa9c36",
+        "path": "research_inference_releases/weekly-routine-47671467546-1",
+        "profile": "research_runtime_profiles/routine-weekly-routine-47671467546-1",
+        "published_at": "2026-12-06T16:14:21.711846+00:00",
+        "release_id": "weekly-routine-47671467546-1",
+        "storage": {
+          "checked_at": "2026-12-06T16:14:19.982469+00:00",
+          "conditional_write": true,
+          "mode": "quoted_research_enabled",
+          "private": true,
+          "read_backs": 2,
+          "selection_records_created": 0,
+          "verified": true
+        }
+      },
+      "research_runtime_profiles/routine-weekly-routine-initial-20261127": {
+        "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+        "certificate_sha256": "9dd9404d7fb7eb8decdbf7cd606adb7d77c4ab15b05396806540dbbbcd83dd44",
+        "code_revision": "3f9e96a7480bf1a572ac814a72b361c6b536ac27",
+        "manifest_sha256": "31e61ccb5ad2f71cb575eca27cca1213e20fd9e3b40e8b4c4693706a2ec828a0",
+        "path": "research_inference_releases/weekly-routine-initial-20261127",
+        "profile": "research_runtime_profiles/routine-weekly-routine-initial-20261127",
+        "published_at": "2026-11-27T16:44:40.911467+00:00",
+        "release_id": "weekly-routine-initial-20261127",
+        "storage": {
+          "mode": "forecast_only",
+          "reason": "Private quoted-selection storage is not configured",
+          "verified": false
+        }
+      },
+      "research_runtime_profiles/routine-weekly-week13-restore-20261203": {
+        "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+        "certificate_sha256": "04af2be0c3345f8dfb2f356ea0726741a694d3eb1a7fa21d5a4dbf49e4984ec7",
+        "code_revision": "7fa26f65091e8c4512c436bb68a6d7914897dcbd",
+        "manifest_sha256": "3b062527133c59777136eb3563b4202486d3d3979804363074fa61912f0015ad",
+        "path": "research_inference_releases/weekly-week13-restore-20261203",
+        "profile": "research_runtime_profiles/routine-weekly-week13-restore-20261203",
+        "published_at": "2026-12-03T11:50:49.219123+00:00",
+        "release_id": "weekly-week13-restore-20261203",
+        "storage": {
+          "mode": "forecast_only",
+          "reason": "Private quoted-selection storage is not configured",
+          "verified": false
+        }
+      }
+    },
+    "schema": 1
+  },
+  "operational": {
+    "checks": {
+      "complete_rows": 592,
+      "eligibility_counts": {
+        "eligible": 368,
+        "ineligible": 86,
+        "unresolved": 130
+      },
+      "exact_replay": true,
+      "fixtures": 13,
+      "forecast_rows": 678,
+      "models_verified": 9,
+      "top_picks": 22,
+      "top_two_rows": 22
+    },
+    "manifest_sha256": "5985608f354bf6d4bd7908dfbf408759d84dd338bd07f9b9ecc490768cfa9c36",
+    "path": "research_inference_releases/weekly-routine-47671467546-1",
+    "release_id": "weekly-routine-47671467546-1",
+    "selected_at": "2026-12-06T16:14:21.711846+00:00"
+  }
+}

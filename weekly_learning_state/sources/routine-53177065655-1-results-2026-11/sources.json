@@ -1,0 +1,98 @@
+{
+  "depth": {
+    "bytes": 4301307,
+    "download_sha256": "ad440b08af37b70230ea9e592fc872d15c77a4252c65fc45d2a9e48a13d694e5",
+    "last_modified": "Fri, 01 Jan 2027 17:01:33 GMT",
+    "materialized_through_week": 11,
+    "retrieval_started_at": "2027-01-01T18:00:47.666433+00:00",
+    "retrieved_at": "2027-01-01T18:00:47.887371+00:00",
+    "scoped_at": "2027-01-01T18:00:48.295021+00:00",
+    "sha256": "ea7c7481c36cfb7a9a36caed07d118042dec35e4e7c92e49dddbca76376736cf",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet"
+  },
+  "ngs": {
+    "bytes": 60590,
+    "download_sha256": "358f92ea9065ac480a3bc320e56dbd448a036067128352dc12467d7e8e686079",
+    "last_modified": "Fri, 01 Jan 2027 07:00:59 GMT",
+    "materialized_through_week": 11,
+    "retrieval_started_at": "2027-01-01T18:00:47.482569+00:00",
+    "retrieved_at": "2027-01-01T18:00:47.665553+00:00",
+    "scoped_at": "2027-01-01T18:00:48.295021+00:00",
+    "sha256": "1c9fbfd1e9195fc69800a440b0142fe8946371f53a4f65a7c82d9e6ffa0179a3",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet"
+  },
+  "opportunity": {
+    "bytes": 746858,
+    "download_sha256": "9e7eb7d638b8be75b002cbfd9f1ff24986818119c0804a3ffa7e3e2ef3c0a19a",
+    "last_modified": "Fri, 01 Jan 2027 13:59:25 GMT",
+    "materialized_through_week": 11,
+    "retrieval_started_at": "2027-01-01T18:00:48.068005+00:00",
+    "retrieved_at": "2027-01-01T18:00:48.264644+00:00",
+    "scoped_at": "2027-01-01T18:00:48.295021+00:00",
+    "sha256": "70fcb88ab144f5c1ed47102531b09a6fb9a3e7a6cb56a2739372f59888ff5202",
+    "url": "https://github.com/ffverse/ffopportunity/releases/download/latest-data/ep_weekly_2026.parquet"
+  },
+  "player_stats": {
+    "bytes": 599785,
+    "download_sha256": "01b3bf2669daf7e43d707b5a0842d324828d74b4210d2c2fb0f728be59f2c998",
+    "last_modified": "Fri, 01 Jan 2027 14:55:12 GMT",
+    "materialized_through_week": 11,
+    "retrieval_started_at": "2027-01-01T18:00:46.725129+00:00",
+    "retrieved_at": "2027-01-01T18:00:46.902473+00:00",
+    "scoped_at": "2027-01-01T18:00:48.295021+00:00",
+    "sha256": "af849af831a2c59269893d3983571ee19819f3bdbe22d038d70bf2a581af9c88",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.parquet"
+  },
+  "players": {
+    "bytes": 3579402,
+    "last_modified": "Fri, 01 Jan 2027 11:31:09 GMT",
+    "retrieval_started_at": "2027-01-01T18:00:47.275644+00:00",
+    "retrieved_at": "2027-01-01T18:00:47.478447+00:00",
+    "sha256": "63919ed50ed9239abe0c11ee60ef129bf28f0640a93868846f494bcd4bd7e9bb",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/players/players.parquet"
+  },
+  "roster": {
+    "bytes": 95278,
+    "download_sha256": "2f82a9c556528a184a3d937a92c1177076d1ecde21248a3281dd2c5a6b6709fe",
+    "last_modified": "Fri, 01 Jan 2027 17:04:03 GMT",
+    "materialized_through_week": 11,
+    "retrieval_started_at": "2027-01-01T18:00:47.892077+00:00",
+    "retrieved_at": "2027-01-01T18:00:48.067193+00:00",
+    "scoped_at": "2027-01-01T18:00:48.295021+00:00",
+    "sha256": "693b7a2b23623dd90e98ab2a2ef52bff98042cd2c5216847c558045716ca9f7a",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.parquet"
+  },
+  "schedule": {
+    "bytes": 528383,
+    "download_sha256": "c6915c1ae971978b080bfba7a1b06988febfa378a60c20bba4776c8135c6d932",
+    "last_modified": "Fri, 01 Jan 2027 17:46:00 GMT",
+    "materialized_through_week": 11,
+    "retrieval_started_at": "2027-01-01T18:00:46.390279+00:00",
+    "retrieved_at": "2027-01-01T18:00:46.563950+00:00",
+    "scoped_at": "2027-01-01T18:00:48.295021+00:00",
+    "sha256": "592e7cedf26f646470807ec3d8c15add86518411c209d7bca5dc119615e01146",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet"
+  },
+  "snaps": {
+    "bytes": 154576,
+    "download_sha256": "5cea65ff482228e3c242948fd108f3ca01f0f5afd4bc0d1e6d4a4d159c76aef5",
+    "last_modified": "Fri, 01 Jan 2027 12:01:03 GMT",
+    "materialized_through_week": 11,
+    "retrieval_started_at": "2027-01-01T18:00:47.072944+00:00",
+    "retrieved_at": "2027-01-01T18:00:47.275085+00:00",
+    "scoped_at": "2027-01-01T18:00:48.295021+00:00",
+    "sha256": "c07654c78bd6fbecd037acf831474763f6dcf066c0abec70a297eeb0964e9ffb",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet"
+  },
+  "team_stats": {
+    "bytes": 127017,
+    "download_sha256": "c751a90322bb733d70e8ac105b51991767c7de0b5250b539f14bb67bdc95614a",
+    "last_modified": "Fri, 01 Jan 2027 14:55:14 GMT",
+    "materialized_through_week": 11,
+    "retrieval_started_at": "2027-01-01T18:00:46.903237+00:00",
+    "retrieved_at": "2027-01-01T18:00:47.072489+00:00",
+    "scoped_at": "2027-01-01T18:00:48.295021+00:00",
+    "sha256": "4c2687edd738177aac6f4030ceb3963aeb8ce4fa44bfdb576cc5839b2a82ea4d",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.parquet"
+  }
+}

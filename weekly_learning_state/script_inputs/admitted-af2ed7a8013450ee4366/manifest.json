@@ -1,0 +1,10 @@
+{
+  "files": {
+    "cells.parquet": "24f376621c5ec05d01fd091e59bc20245120f746bbdf361c9ca5c8f04de83940",
+    "games.parquet": "5ab601977f4a27a98abaa9c180b45c6d87796e5ffb04ab1bd29c8250ae55c29a",
+    "source.json": "8c92956b489847c84aa14638e94573c48f58d68c50c08f445efbb56f19bad1f5"
+  },
+  "id": "admitted-af2ed7a8013450ee4366",
+  "kind": "script_inputs",
+  "schema": 1
+}

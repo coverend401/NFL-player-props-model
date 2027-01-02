@@ -1,0 +1,15 @@
+{
+  "authority_sha256": "9a4d0b2bc161adfb5e955d5d68789047f08b59e5addf9c777c872d1c16ff1119",
+  "directory": "research_inference_releases/weekly-week13-restore-20261203",
+  "manifest_sha256": "3b062527133c59777136eb3563b4202486d3d3979804363074fa61912f0015ad",
+  "prepared_at": "2026-12-03T11:28:49.160159+00:00",
+  "profile": "research_runtime_profiles/routine-weekly-week13-restore-20261203",
+  "release_id": "weekly-week13-restore-20261203",
+  "run_id": "week13-restore-20261203",
+  "settlement": {
+    "novel_challenger_fitting": false,
+    "reason": "Restoration only; existing frozen serving methods reused",
+    "status": "completed_existing_champion_retained"
+  },
+  "status": "prepared_not_published"
+}

@@ -1,0 +1,91 @@
+{
+  "fixtures_verified": [
+    {
+      "game_id": "2026_15_SF_LAC",
+      "kickoff_at": "2026-12-18T01:15:00+00:00",
+      "provider_event_id": "401873124"
+    },
+    {
+      "game_id": "2026_15_SEA_PHI",
+      "kickoff_at": "2026-12-19T22:00:00+00:00",
+      "provider_event_id": "401873125"
+    },
+    {
+      "game_id": "2026_15_CHI_BUF",
+      "kickoff_at": "2026-12-20T01:20:00+00:00",
+      "provider_event_id": "401873126"
+    },
+    {
+      "game_id": "2026_15_MIA_GB",
+      "kickoff_at": "2026-12-20T18:00:00+00:00",
+      "provider_event_id": "401873133"
+    },
+    {
+      "game_id": "2026_15_IND_TEN",
+      "kickoff_at": "2026-12-20T18:00:00+00:00",
+      "provider_event_id": "401873131"
+    },
+    {
+      "game_id": "2026_15_CLE_NYG",
+      "kickoff_at": "2026-12-20T18:00:00+00:00",
+      "provider_event_id": "401873130"
+    },
+    {
+      "game_id": "2026_15_BAL_PIT",
+      "kickoff_at": "2026-12-20T18:00:00+00:00",
+      "provider_event_id": "401873128"
+    },
+    {
+      "game_id": "2026_15_NO_TB",
+      "kickoff_at": "2026-12-20T18:00:00+00:00",
+      "provider_event_id": "401873134"
+    },
+    {
+      "game_id": "2026_15_ATL_WAS",
+      "kickoff_at": "2026-12-20T18:00:00+00:00",
+      "provider_event_id": "401873127"
+    },
+    {
+      "game_id": "2026_15_CIN_CAR",
+      "kickoff_at": "2026-12-20T18:00:00+00:00",
+      "provider_event_id": "401873129"
+    },
+    {
+      "game_id": "2026_15_JAX_HOU",
+      "kickoff_at": "2026-12-20T18:00:00+00:00",
+      "provider_event_id": "401873132"
+    },
+    {
+      "game_id": "2026_15_NYJ_ARI",
+      "kickoff_at": "2026-12-20T21:05:00+00:00",
+      "provider_event_id": "401873135"
+    },
+    {
+      "game_id": "2026_15_DEN_LV",
+      "kickoff_at": "2026-12-20T21:25:00+00:00",
+      "provider_event_id": "401873137"
+    },
+    {
+      "game_id": "2026_15_DAL_LA",
+      "kickoff_at": "2026-12-20T21:25:00+00:00",
+      "provider_event_id": "401873136"
+    },
+    {
+      "game_id": "2026_15_DET_MIN",
+      "kickoff_at": "2026-12-21T01:20:00+00:00",
+      "provider_event_id": "401873138"
+    },
+    {
+      "game_id": "2026_15_NE_KC",
+      "kickoff_at": "2026-12-22T01:15:00+00:00",
+      "provider_event_id": "401873139"
+    }
+  ],
+  "outcomes_decoded": false,
+  "response_sha256": "ac23e5b64a73d51501f7f5ea13ce32af1a93457b807286d6a5f0d6dcf77f1bc9",
+  "retrieved_at": "2026-12-17T15:45:53.375511+00:00",
+  "season": 2026,
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+  "status": "PASS",
+  "week": 15
+}
